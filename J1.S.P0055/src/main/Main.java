@@ -3,7 +3,7 @@ package main;
 import constants.Constants;
 import constants.Message;
 import controller.DoctorController;
-import dto.DoctorDto;
+import dto.DoctorRequestDTO;
 import exception.InvalidInputException;
 import exception.OutOfRangeException;
 import java.util.Scanner;
@@ -12,10 +12,11 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Entry point coordinating menu input, DTO creation, and controller calls.
+     * Entry point coordinating menu input, RequestDTO creation, and controller calls.
      */
     public static void main(String [] argsArray) {
         DoctorController doctorController = new DoctorController();
+        DoctorRequestDTO requestDto = null;
         int menuChoice = 0;
 
         // Open scanner with try-with-resources to close resource safely.
@@ -23,33 +24,30 @@ public class Main {
 
             // Run menu loop until user selects Exit.
             while (menuChoice != Constants.MENU_EXIT) {
-                doctorController.showMainMenu();
+                System.out.println(Message.MAIN_MENU);
                 menuChoice = Main.readIntInRange(
                         inputScanner,
                         Constants.MENU_ADD_DOCTOR,
                         Constants.MENU_EXIT
                 );
 
-                // Route selected option to the corresponding controller flow.
+                // Route selected option to a single controller call per workflow.
                 switch (menuChoice) {
                     case Constants.MENU_ADD_DOCTOR:
-                        DoctorDto addDto = Main.readAddDoctorDto(inputScanner);
-                        doctorController.handleAddDoctor(addDto);
+                        requestDto = Main.readAddDoctorRequestDto(inputScanner);
+                        doctorController.handleAddDoctor(requestDto);
                         break;
                     case Constants.MENU_UPDATE_DOCTOR:
-                        DoctorDto updateDto = Main.readUpdateDoctorDto(
-                                inputScanner,
-                                doctorController
-                        );
-                        doctorController.handleUpdateDoctor(updateDto);
+                        requestDto = Main.readUpdateDoctorRequestDto(inputScanner);
+                        doctorController.handleUpdateDoctor(requestDto);
                         break;
                     case Constants.MENU_DELETE_DOCTOR:
-                        DoctorDto deleteDto = Main.readDeleteDoctorDto(inputScanner);
-                        doctorController.handleDeleteDoctor(deleteDto);
+                        requestDto = Main.readDeleteDoctorRequestDto(inputScanner);
+                        doctorController.handleDeleteDoctor(requestDto);
                         break;
                     case Constants.MENU_SEARCH_DOCTOR:
-                        DoctorDto searchDto = Main.readSearchDoctorDto(inputScanner);
-                        doctorController.handleSearchDoctor(searchDto);
+                        requestDto = Main.readSearchDoctorRequestDto(inputScanner);
+                        doctorController.handleSearchDoctor(requestDto);
                         break;
                     case Constants.MENU_EXIT:
                         break;
@@ -63,8 +61,8 @@ public class Main {
     /**
      * Reads and validates all fields required to add a new doctor.
      */
-    private static DoctorDto readAddDoctorDto(Scanner inputScanner) {
-        DoctorDto addDto = new DoctorDto();
+    private static DoctorRequestDTO readAddDoctorRequestDto(Scanner inputScanner) {
+        DoctorRequestDTO addRequestDto = new DoctorRequestDTO();
         String code = "";
         String name = "";
         String specialization = "";
@@ -87,21 +85,20 @@ public class Main {
                 Integer.MAX_VALUE
         );
 
-        // Populate DTO with normalized values.
-        addDto.setCode(code);
-        addDto.setName(Validation.formatProperText(name));
-        addDto.setSpecialization(Validation.formatProperText(specialization));
-        addDto.setAvailability(Integer.valueOf(availability));
+        // Populate request DTO with normalized values.
+        addRequestDto.setCode(code);
+        addRequestDto.setName(Validation.formatProperText(name));
+        addRequestDto.setSpecialization(Validation.formatProperText(specialization));
+        addRequestDto.setAvailability(Integer.valueOf(availability));
 
-        return addDto;
+        return addRequestDto;
     }
 
     /**
      * Reads code and optional replacement fields for updating a doctor.
      */
-    private static DoctorDto readUpdateDoctorDto(Scanner inputScanner,
-            DoctorController doctorController) {
-        DoctorDto updateDto = new DoctorDto();
+    private static DoctorRequestDTO readUpdateDoctorRequestDto(Scanner inputScanner) {
+        DoctorRequestDTO updateRequestDto = new DoctorRequestDTO();
         String code = "";
         String rawName = "";
         String rawSpecialization = "";
@@ -110,64 +107,64 @@ public class Main {
         // Print header and read target doctor code.
         System.out.println(Message.HEADER_UPDATE);
         code = Main.readNonEmptyText(inputScanner, Message.PROMPT_CODE).toUpperCase();
-        updateDto.setCode(code);
+        updateRequestDto.setCode(code);
 
-        // Skip optional fields when target code does not exist.
-        if (!doctorController.existsByCode(code)) {
-            return updateDto;
-        }
-
-        // Read optional name and specialization (blank keeps old value).
+        // Read optional name (blank keeps existing value).
         System.out.println(Message.PROMPT_UPDATE_NAME);
         rawName = inputScanner.nextLine().trim();
 
+        // Format and store name only when user enters a replacement.
         if (!rawName.isEmpty()) {
-            updateDto.setName(Validation.formatProperText(rawName));
+            updateRequestDto.setName(Validation.formatProperText(rawName));
         }
 
+        // Read optional specialization (blank keeps existing value).
         System.out.println(Message.PROMPT_UPDATE_SPEC);
         rawSpecialization = inputScanner.nextLine().trim();
 
+        // Format and store specialization only when user enters a replacement.
         if (!rawSpecialization.isEmpty()) {
-            updateDto.setSpecialization(Validation.formatProperText(rawSpecialization));
+            updateRequestDto.setSpecialization(
+                    Validation.formatProperText(rawSpecialization)
+            );
         }
 
         // Read optional non-negative availability.
         newAvailability = Main.readOptionalAvailability(inputScanner);
-        updateDto.setAvailability(newAvailability);
+        updateRequestDto.setAvailability(newAvailability);
 
-        return updateDto;
+        return updateRequestDto;
     }
 
     /**
-     * Reads the doctor code to be deleted and wraps it in a DTO.
+     * Reads the doctor code to be deleted and wraps it in a RequestDTO.
      */
-    private static DoctorDto readDeleteDoctorDto(Scanner inputScanner) {
-        DoctorDto deleteDto = new DoctorDto();
+    private static DoctorRequestDTO readDeleteDoctorRequestDto(Scanner inputScanner) {
+        DoctorRequestDTO deleteRequestDto = new DoctorRequestDTO();
         String code = "";
 
         // Print header and read required code.
         System.out.println(Message.HEADER_DELETE);
         code = Main.readNonEmptyText(inputScanner, Message.PROMPT_CODE).toUpperCase();
-        deleteDto.setCode(code);
+        deleteRequestDto.setCode(code);
 
-        return deleteDto;
+        return deleteRequestDto;
     }
 
     /**
-     * Reads search text (blank allowed to list all doctors) into a DTO.
+     * Reads search text (blank allowed to list all doctors) into a RequestDTO.
      */
-    private static DoctorDto readSearchDoctorDto(Scanner inputScanner) {
-        DoctorDto searchDto = new DoctorDto();
+    private static DoctorRequestDTO readSearchDoctorRequestDto(Scanner inputScanner) {
+        DoctorRequestDTO searchRequestDto = new DoctorRequestDTO();
         String keyword = "";
 
         // Print header and read keyword without rejecting empty string.
         System.out.println(Message.HEADER_SEARCH);
         System.out.println(Message.PROMPT_SEARCH_TEXT);
         keyword = inputScanner.nextLine().trim();
-        searchDto.setSearchText(keyword);
+        searchRequestDto.setSearchText(keyword);
 
-        return searchDto;
+        return searchRequestDto;
     }
 
     /**
@@ -183,6 +180,7 @@ public class Main {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();
 
+            // Validate non-empty text and report input error if blank.
             try {
                 resultText = Validation.parseNonEmptyString(rawInput);
                 isValid = true;
@@ -206,6 +204,7 @@ public class Main {
         while (!isValid) {
             rawInput = inputScanner.nextLine();
 
+            // Parse and validate range, printing error message on failure.
             try {
                 resultValue = Validation.parseIntInRange(rawInput, minValue, maxValue);
                 isValid = true;
@@ -230,6 +229,7 @@ public class Main {
             System.out.println(Message.PROMPT_UPDATE_AVAIL);
             rawInput = inputScanner.nextLine();
 
+            // Validate optional integer and report errors until valid.
             try {
                 resultValue = Validation.parseOptionalIntInRange(
                         rawInput,

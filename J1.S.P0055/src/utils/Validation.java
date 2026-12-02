@@ -82,10 +82,12 @@ public final class Validation {
         for (int index = 0; index < wordArray.length; index++) {
             textBuilder.append(Character.toUpperCase(wordArray[index].charAt(0)));
 
+            // Append remaining lowercase letters when word has more than 1 char.
             if (wordArray[index].length() > 1) {
                 textBuilder.append(wordArray[index].substring(1));
             }
 
+            // Insert single space between adjacent words.
             if (index < (wordArray.length - 1)) {
                 textBuilder.append(" ");
             }

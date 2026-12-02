@@ -41,6 +41,20 @@ public class Task {
     }
 
     /**
+     * Returns the requirement name.
+     */
+    public String getRequirementName() {
+        return this.requirementName;
+    }
+
+    /**
+     * Returns the task type enum.
+     */
+    public TaskType getTaskType() {
+        return this.taskType;
+    }
+
+    /**
      * Returns the task date.
      */
     public LocalDate getTaskDate() {
@@ -66,6 +80,13 @@ public class Task {
      */
     public String getAssignee() {
         return this.assignee;
+    }
+
+    /**
+     * Returns the reviewer name.
+     */
+    public String getReviewer() {
+        return this.reviewer;
     }
 
     /**

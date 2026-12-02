@@ -1,38 +1,29 @@
 package service;
 
-import dto.DoctorDto;
+import dto.DoctorRequestDTO;
+import dto.DoctorResponseDTO;
 import exception.DoctorException;
 import java.util.Map;
-import model.Doctor;
 
 public interface IDoctorService {
 
     /**
-     * Checks whether a doctor code already exists in the map.
+     * Validates and adds a new doctor through the repository.
      */
-    boolean existsByCode(Map<String, Doctor> doctorMap, String targetCode);
+    boolean addDoctor(DoctorRequestDTO requestDto) throws DoctorException;
 
     /**
-     * Validates and adds a new doctor into the map.
+     * Validates and updates an existing doctor through the repository.
      */
-    boolean addDoctor(Map<String, Doctor> doctorMap, DoctorDto inputDto)
-            throws DoctorException;
+    boolean updateDoctor(DoctorRequestDTO requestDto) throws DoctorException;
 
     /**
-     * Validates and updates an existing doctor in the map.
+     * Validates and deletes an existing doctor by code.
      */
-    boolean updateDoctor(Map<String, Doctor> doctorMap, DoctorDto inputDto)
-            throws DoctorException;
-
-    /**
-     * Validates and deletes an existing doctor by code from the map.
-     */
-    boolean deleteDoctor(Map<String, Doctor> doctorMap, String targetCode)
-            throws DoctorException;
+    boolean deleteDoctor(String targetCode) throws DoctorException;
 
     /**
      * Searches doctors whose fields contain the keyword (case-insensitive).
      */
-    Map<String, Doctor> searchDoctor(Map<String, Doctor> doctorMap, String keyword)
-            throws DoctorException;
+    Map<String, DoctorResponseDTO> searchDoctor(String keyword) throws DoctorException;
 }

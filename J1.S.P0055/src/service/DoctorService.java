@@ -1,13 +1,25 @@
 package service;
 
 import constants.Message;
-import dto.DoctorDto;
+import dto.DoctorRequestDTO;
+import dto.DoctorResponseDTO;
 import exception.DoctorException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import model.Doctor;
+import repository.IDoctorRepository;
 
 public class DoctorService implements IDoctorService {
+
+    private final IDoctorRepository doctorRepository;
+
+    /**
+     * Constructs DoctorService with an injected repository dependency.
+     */
+    public DoctorService(IDoctorRepository newDoctorRepository) {
+        // Store repository reference to decouple business logic from storage.
+        this.doctorRepository = newDoctorRepository;
+    }
 
     /**
      * Normalizes a doctor code into an uppercase lookup key.
@@ -18,59 +30,42 @@ public class DoctorService implements IDoctorService {
     }
 
     /**
-     * Checks whether a doctor with the given code exists in doctorMap.
+     * Validates repository, request DTO, and duplicate code before adding doctor.
      */
     @Override
-    public boolean existsByCode(Map<String, Doctor> doctorMap, String targetCode) {
-        boolean isFound = false;
-        String codeKey = "";
-
-        // Return false immediately if map or code is invalid.
-        if ((doctorMap != null) && (targetCode != null) && !targetCode.trim().isEmpty()) {
-            codeKey = this.normalizeCodeKey(targetCode);
-            isFound = doctorMap.containsKey(codeKey);
-        }
-
-        return isFound;
-    }
-
-    /**
-     * Validates database, input DTO, and duplicate code before adding doctor.
-     */
-    @Override
-    public boolean addDoctor(Map<String, Doctor> doctorMap, DoctorDto inputDto)
-            throws DoctorException {
+    public boolean addDoctor(DoctorRequestDTO requestDto) throws DoctorException {
         String codeKey = "";
         StringBuilder errorBuilder = new StringBuilder();
         Doctor createdDoctor = null;
 
-        // Ensure storage map and input DTO exist before processing.
-        if (doctorMap == null) {
+        // Ensure repository exists before processing.
+        if (this.doctorRepository == null) {
             throw new DoctorException(Message.ERROR_DB_NOT_EXIST);
         }
 
-        if ((inputDto == null) || (inputDto.getAvailability() == null)) {
+        // Ensure request DTO and availability are provided.
+        if ((requestDto == null) || (requestDto.getAvailability() == null)) {
             throw new DoctorException(Message.ERROR_DATA_NOT_EXIST);
         }
 
-        codeKey = this.normalizeCodeKey(inputDto.getCode());
+        codeKey = this.normalizeCodeKey(requestDto.getCode());
 
         // Reject duplicate doctor code regardless of letter case.
-        if (doctorMap.containsKey(codeKey)) {
+        if (this.doctorRepository.existsByCode(codeKey)) {
             errorBuilder.append(Message.ERROR_CODE_DUPLICATE_PREFIX);
-            errorBuilder.append(inputDto.getCode());
+            errorBuilder.append(requestDto.getCode());
             errorBuilder.append(Message.ERROR_CODE_DUPLICATE_SUFFIX);
             throw new DoctorException(errorBuilder.toString());
         }
 
-        // Create doctor entity and store it in the map.
+        // Create doctor entity and persist it through the repository.
         createdDoctor = new Doctor(
-                inputDto.getCode().trim(),
-                inputDto.getName(),
-                inputDto.getSpecialization(),
-                inputDto.getAvailability()
+                requestDto.getCode().trim(),
+                requestDto.getName(),
+                requestDto.getSpecialization(),
+                requestDto.getAvailability()
         );
-        doctorMap.put(codeKey, createdDoctor);
+        this.doctorRepository.saveDoctor(codeKey, createdDoctor);
 
         return true;
     }
@@ -79,100 +74,113 @@ public class DoctorService implements IDoctorService {
      * Updates non-blank fields of an existing doctor while keeping blank ones.
      */
     @Override
-    public boolean updateDoctor(Map<String, Doctor> doctorMap, DoctorDto inputDto)
-            throws DoctorException {
+    public boolean updateDoctor(DoctorRequestDTO requestDto) throws DoctorException {
         String codeKey = "";
         Doctor existingDoctor = null;
 
-        // Validate database and input DTO before updating.
-        if (doctorMap == null) {
+        // Validate repository exists before updating.
+        if (this.doctorRepository == null) {
             throw new DoctorException(Message.ERROR_DB_NOT_EXIST);
         }
 
-        if (inputDto == null) {
+        // Validate request DTO is not null.
+        if (requestDto == null) {
             throw new DoctorException(Message.ERROR_DATA_NOT_EXIST);
         }
 
-        codeKey = this.normalizeCodeKey(inputDto.getCode());
+        codeKey = this.normalizeCodeKey(requestDto.getCode());
+        existingDoctor = this.doctorRepository.findByCode(codeKey);
 
-        // Ensure target doctor code exists in database.
-        if (!doctorMap.containsKey(codeKey)) {
+        // Ensure target doctor code exists in storage.
+        if (existingDoctor == null) {
             throw new DoctorException(Message.ERROR_CODE_NOT_EXIST);
         }
 
-        existingDoctor = doctorMap.get(codeKey);
-
-        // Update only fields that were provided by the user.
-        if ((inputDto.getName() != null) && !inputDto.getName().isEmpty()) {
-            existingDoctor.setName(inputDto.getName());
+        // Update name only when a non-blank replacement was provided.
+        if ((requestDto.getName() != null) && !requestDto.getName().isEmpty()) {
+            existingDoctor.setName(requestDto.getName());
         }
 
-        if ((inputDto.getSpecialization() != null)
-                && !inputDto.getSpecialization().isEmpty()) {
-            existingDoctor.setSpecialization(inputDto.getSpecialization());
+        // Update specialization only when a non-blank replacement was provided.
+        if ((requestDto.getSpecialization() != null)
+                && !requestDto.getSpecialization().isEmpty()) {
+            existingDoctor.setSpecialization(requestDto.getSpecialization());
         }
 
-        if (inputDto.getAvailability() != null) {
-            existingDoctor.setAvailability(inputDto.getAvailability());
+        // Update availability only when user entered a new number.
+        if (requestDto.getAvailability() != null) {
+            existingDoctor.setAvailability(requestDto.getAvailability());
         }
+
+        // Persist updated doctor entity back into the repository.
+        this.doctorRepository.saveDoctor(codeKey, existingDoctor);
 
         return true;
     }
 
     /**
-     * Removes a doctor by code from doctorMap if present.
+     * Removes a doctor by code from storage if present.
      */
     @Override
-    public boolean deleteDoctor(Map<String, Doctor> doctorMap, String targetCode)
-            throws DoctorException {
+    public boolean deleteDoctor(String targetCode) throws DoctorException {
         String codeKey = "";
+        boolean isDeleted = false;
 
-        // Validate database and target code before deleting.
-        if (doctorMap == null) {
+        // Validate repository exists before deleting.
+        if (this.doctorRepository == null) {
             throw new DoctorException(Message.ERROR_DB_NOT_EXIST);
         }
 
+        // Validate target code is non-blank.
         if ((targetCode == null) || targetCode.trim().isEmpty()) {
             throw new DoctorException(Message.ERROR_DATA_NOT_EXIST);
         }
 
         codeKey = this.normalizeCodeKey(targetCode);
+        isDeleted = this.doctorRepository.deleteByCode(codeKey);
 
         // Throw exception if doctor code is not found.
-        if (!doctorMap.containsKey(codeKey)) {
+        if (!isDeleted) {
             throw new DoctorException(Message.ERROR_CODE_NOT_EXIST);
         }
 
-        doctorMap.remove(codeKey);
         return true;
     }
 
     /**
-     * Filters doctors matching keyword across code, name, specialization, or availability.
+     * Filters doctors matching keyword and maps them to DoctorResponseDTO entries.
      */
     @Override
-    public Map<String, Doctor> searchDoctor(Map<String, Doctor> doctorMap, String keyword)
+    public Map<String, DoctorResponseDTO> searchDoctor(String keyword)
             throws DoctorException {
-        Map<String, Doctor> matchedDoctorMap = new LinkedHashMap<>();
+        Map<String, Doctor> sourceDoctorMap = null;
+        Map<String, DoctorResponseDTO> matchedDoctorMap = new LinkedHashMap<>();
         String normalizedKeyword = "";
         boolean isMatched = false;
 
-        // Validate database exists before searching.
-        if (doctorMap == null) {
+        // Validate repository exists before searching.
+        if (this.doctorRepository == null) {
             throw new DoctorException(Message.ERROR_DB_NOT_EXIST);
         }
 
+        // Normalize keyword to lowercase for case-insensitive matching.
         if (keyword != null) {
             normalizedKeyword = keyword.trim().toLowerCase();
         }
 
+        sourceDoctorMap = this.doctorRepository.findAllDoctorMap();
+
         // Check every doctor record against the normalized keyword.
-        for (Map.Entry<String, Doctor> entry : doctorMap.entrySet()) {
+        for (Map.Entry<String, Doctor> entry : sourceDoctorMap.entrySet()) {
             Doctor currentDoctor = entry.getValue();
             isMatched = this.matchesKeyword(currentDoctor, normalizedKeyword);
 
+            // Convert matched doctor to ResponseDTO and preserve order.
             if (isMatched) {
-                matchedDoctorMap.put(entry.getKey(), currentDoctor);
+                matchedDoctorMap.put(
+                        entry.getKey(),
+                        this.mapToResponseDto(currentDoctor)
+                );
             }
         }
 
@@ -202,5 +210,18 @@ public class DoctorService implements IDoctorService {
                 .contains(normalizedKeyword);
 
         return (isCodeMatch || isNameMatch || isSpecMatch || isAvailMatch);
+    }
+
+    /**
+     * Converts a Doctor model entity into a DoctorResponseDTO for the view layer.
+     */
+    private DoctorResponseDTO mapToResponseDto(Doctor sourceDoctor) {
+        // Copy display attributes from entity to response DTO.
+        return new DoctorResponseDTO(
+                sourceDoctor.getCode(),
+                sourceDoctor.getName(),
+                sourceDoctor.getSpecialization(),
+                sourceDoctor.getAvailability()
+        );
     }
 }

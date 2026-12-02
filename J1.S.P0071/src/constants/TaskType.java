@@ -41,6 +41,8 @@ public enum TaskType {
 
         // Search all enum values for a matching numeric Id.
         for (TaskType currentType : TaskType.values()) {
+
+            // Stop when enum type Id matches targetTypeId.
             if (currentType.getTypeId() == targetTypeId) {
                 matchedType = currentType;
                 break;

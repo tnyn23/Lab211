@@ -1,9 +1,13 @@
 package service;
 
+import constants.Constants;
 import constants.Message;
-import dto.TaskDto;
+import dto.TaskRequestDTO;
+import dto.TaskResponseDTO;
 import exception.TaskBusinessException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import model.Task;
 import repository.ITaskRepository;
@@ -24,21 +28,21 @@ public class TaskService implements ITaskService {
      * Checks time order and schedule overlap, then persists the new task.
      */
     @Override
-    public int addTask(TaskDto inputDto) throws TaskBusinessException {
+    public int addTask(TaskRequestDTO requestDto) throws TaskBusinessException {
         int assignedId = 0;
         Task createdTask = null;
 
         // Ensure planned start time is strictly before end time.
-        if (inputDto.getPlanFrom() >= inputDto.getPlanTo()) {
+        if (requestDto.getPlanFrom() >= requestDto.getPlanTo()) {
             throw new TaskBusinessException(Message.ERROR_TIME_ORDER);
         }
 
         // Prevent overlapping schedule for the same assignee on the same day.
         if (this.hasScheduleConflict(
-                inputDto.getAssignee(),
-                inputDto.getTaskDate(),
-                inputDto.getPlanFrom(),
-                inputDto.getPlanTo()
+                requestDto.getAssignee(),
+                requestDto.getTaskDate(),
+                requestDto.getPlanFrom(),
+                requestDto.getPlanTo()
         )) {
             throw new TaskBusinessException(Message.ERROR_OVERLAP);
         }
@@ -47,13 +51,13 @@ public class TaskService implements ITaskService {
         assignedId = this.taskRepository.generateNextId();
         createdTask = new Task(
                 assignedId,
-                inputDto.getRequirementName(),
-                inputDto.getTaskType(),
-                inputDto.getTaskDate(),
-                inputDto.getPlanFrom(),
-                inputDto.getPlanTo(),
-                inputDto.getAssignee(),
-                inputDto.getReviewer()
+                requestDto.getRequirementName(),
+                requestDto.getTaskType(),
+                requestDto.getTaskDate(),
+                requestDto.getPlanFrom(),
+                requestDto.getPlanTo(),
+                requestDto.getAssignee(),
+                requestDto.getReviewer()
         );
         this.taskRepository.saveTask(createdTask);
 
@@ -77,12 +81,19 @@ public class TaskService implements ITaskService {
     }
 
     /**
-     * Returns all tasks stored in the repository.
+     * Returns all stored tasks mapped to TaskResponseDTO objects.
      */
     @Override
-    public List<Task> getAllTaskList() {
-        // Delegate retrieval to repository.
-        return this.taskRepository.findAllTaskList();
+    public List<TaskResponseDTO> getAllTaskList() {
+        List<Task> storedTaskList = this.taskRepository.findAllTaskList();
+        List<TaskResponseDTO> responseList = new ArrayList<>();
+
+        // Convert each Task entity to a display-ready TaskResponseDTO.
+        for (Task currentTask : storedTaskList) {
+            responseList.add(this.mapToResponseDto(currentTask));
+        }
+
+        return responseList;
     }
 
     /**
@@ -103,6 +114,7 @@ public class TaskService implements ITaskService {
             isTimeOverlap = (newStart < currentTask.getPlanTo())
                     && (newEnd > currentTask.getPlanFrom());
 
+            // Flag conflict when assignee, date, and interval all overlap.
             if (isSameAssignee && isSameDate && isTimeOverlap) {
                 hasConflict = true;
                 break;
@@ -110,5 +122,28 @@ public class TaskService implements ITaskService {
         }
 
         return hasConflict;
+    }
+
+    /**
+     * Converts a Task model entity into a TaskResponseDTO for the view layer.
+     */
+    private TaskResponseDTO mapToResponseDto(Task sourceTask) {
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern(
+                Constants.DISPLAY_DATE_PATTERN
+        );
+        String formattedDate = "";
+
+        // Format date string before constructing response DTO.
+        formattedDate = sourceTask.getTaskDate().format(dateFormatter);
+
+        return new TaskResponseDTO(
+                sourceTask.getTaskId(),
+                sourceTask.getRequirementName(),
+                sourceTask.getTaskType().getTypeName(),
+                formattedDate,
+                sourceTask.calculateDuration(),
+                sourceTask.getAssignee(),
+                sourceTask.getReviewer()
+        );
     }
 }

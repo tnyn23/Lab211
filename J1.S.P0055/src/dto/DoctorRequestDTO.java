@@ -1,6 +1,6 @@
 package dto;
 
-public class DoctorDto {
+public class DoctorRequestDTO {
 
     private String code = "";
     private String name = "";
@@ -9,20 +9,20 @@ public class DoctorDto {
     private String searchText = "";
 
     /**
-     * Constructs an empty DoctorDto instance.
+     * Constructs an empty DoctorRequestDTO instance.
      */
-    public DoctorDto() {
+    public DoctorRequestDTO() {
     }
 
     /**
-     * Returns the doctor code carried by this DTO.
+     * Returns the doctor code carried by this request DTO.
      */
     public String getCode() {
         return this.code;
     }
 
     /**
-     * Sets the doctor code in this DTO.
+     * Sets the doctor code in this request DTO.
      */
     public void setCode(String newCode) {
         // Store doctor code input.
@@ -30,14 +30,14 @@ public class DoctorDto {
     }
 
     /**
-     * Returns the doctor name carried by this DTO.
+     * Returns the doctor name carried by this request DTO.
      */
     public String getName() {
         return this.name;
     }
 
     /**
-     * Sets the doctor name in this DTO.
+     * Sets the doctor name in this request DTO.
      */
     public void setName(String newName) {
         // Store doctor name input.
@@ -45,14 +45,14 @@ public class DoctorDto {
     }
 
     /**
-     * Returns the specialization carried by this DTO.
+     * Returns the specialization carried by this request DTO.
      */
     public String getSpecialization() {
         return this.specialization;
     }
 
     /**
-     * Sets the specialization in this DTO.
+     * Sets the specialization in this request DTO.
      */
     public void setSpecialization(String newSpecialization) {
         // Store specialization input.
@@ -67,7 +67,7 @@ public class DoctorDto {
     }
 
     /**
-     * Sets the availability value in this DTO.
+     * Sets the availability value in this request DTO.
      */
     public void setAvailability(Integer newAvailability) {
         // Store availability input (null allowed for optional update).
@@ -85,7 +85,7 @@ public class DoctorDto {
      * Sets the keyword used for searching doctors.
      */
     public void setSearchText(String newSearchText) {
-        // Store search text input.
+        // Store search keyword input.
         this.searchText = newSearchText;
     }
 }

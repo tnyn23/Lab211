@@ -37,6 +37,8 @@ public class TaskRepository implements ITaskRepository {
 
         // Iterate through stored tasks to locate matching Id.
         for (Task currentTask : this.taskList) {
+
+            // Stop as soon as the task with matching Id is found.
             if (currentTask.getTaskId() == targetId) {
                 matchedTask = currentTask;
                 break;

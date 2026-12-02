@@ -1,0 +1,232 @@
+package main;
+
+import constants.Constants;
+import constants.Message;
+import controller.WorkerController;
+import dto.SalaryAdjustRequestDTO;
+import dto.WorkerRequestDTO;
+import exception.InvalidInputException;
+import exception.OutOfRangeException;
+import java.util.Scanner;
+import utils.Validation;
+
+public class Main {
+
+    /**
+     * Entry point running the Worker Management menu loop.
+     */
+    public static void main(String [] argsArray) {
+        WorkerController workerController = new WorkerController();
+        int menuChoice = 0;
+
+        // Open Scanner with try-with-resources to guarantee cleanup.
+        try (Scanner inputScanner = new Scanner(System.in)) {
+
+            // Repeat menu loop until user selects Exit.
+            while (menuChoice != Constants.MENU_EXIT) {
+                System.out.println(Message.MAIN_MENU);
+                menuChoice = Main.readIntInRange(
+                        inputScanner,
+                        Constants.MENU_ADD_WORKER,
+                        Constants.MENU_EXIT
+                );
+
+                // Dispatch each workflow to controller exactly once.
+                switch (menuChoice) {
+                    case Constants.MENU_ADD_WORKER:
+                        WorkerRequestDTO addWorkerDto =
+                                Main.readAddWorkerRequest(inputScanner);
+                        workerController.handleAddWorker(addWorkerDto);
+                        break;
+                    case Constants.MENU_UP_SALARY:
+                        SalaryAdjustRequestDTO upSalaryDto =
+                                Main.readSalaryAdjustRequest(
+                                        inputScanner,
+                                        Message.HEADER_UP_SALARY
+                                );
+                        workerController.handleIncreaseSalary(upSalaryDto);
+                        break;
+                    case Constants.MENU_DOWN_SALARY:
+                        SalaryAdjustRequestDTO downSalaryDto =
+                                Main.readSalaryAdjustRequest(
+                                        inputScanner,
+                                        Message.HEADER_DOWN_SALARY
+                                );
+                        workerController.handleDecreaseSalary(downSalaryDto);
+                        break;
+                    case Constants.MENU_DISPLAY_HISTORY:
+                        workerController.handleDisplaySalaryHistory();
+                        break;
+                    case Constants.MENU_EXIT:
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    /**
+     * Reads and validates inputs to construct an add-worker request DTO.
+     */
+    private static WorkerRequestDTO readAddWorkerRequest(Scanner inputScanner) {
+        WorkerRequestDTO requestDto = new WorkerRequestDTO();
+        String workerId = "";
+        String workerName = "";
+        int workerAge = 0;
+        double workerSalary = 0.0;
+        String workLocation = "";
+
+        // Print section header and read validated worker attributes.
+        System.out.println(Message.HEADER_ADD);
+        workerId = Main.readNonEmptyText(inputScanner, Message.PROMPT_ID);
+        workerName = Main.readNonEmptyText(inputScanner, Message.PROMPT_NAME);
+        workerAge = Main.readAgeInRange(inputScanner);
+        workerSalary = Main.readPositiveDouble(inputScanner, Message.PROMPT_SALARY);
+        workLocation = Main.readNonEmptyText(inputScanner, Message.PROMPT_LOCATION);
+
+        // Populate DTO before returning to caller.
+        requestDto.setWorkerId(workerId);
+        requestDto.setWorkerName(workerName);
+        requestDto.setAge(workerAge);
+        requestDto.setSalary(workerSalary);
+        requestDto.setWorkLocation(workLocation);
+
+        return requestDto;
+    }
+
+    /**
+     * Reads and validates inputs to construct a salary adjustment request DTO.
+     */
+    private static SalaryAdjustRequestDTO readSalaryAdjustRequest(
+            Scanner inputScanner,
+            String sectionHeader
+    ) {
+        SalaryAdjustRequestDTO requestDto = new SalaryAdjustRequestDTO();
+        String workerId = "";
+        double adjustAmount = 0.0;
+
+        // Print section header and read target Id and adjustment amount.
+        System.out.println(sectionHeader);
+        workerId = Main.readNonEmptyText(inputScanner, Message.PROMPT_ID);
+        adjustAmount = Main.readPositiveDouble(
+                inputScanner,
+                Message.PROMPT_ADJUST_AMOUNT
+        );
+
+        // Populate DTO before returning to caller.
+        requestDto.setWorkerId(workerId);
+        requestDto.setAdjustAmount(adjustAmount);
+
+        return requestDto;
+    }
+
+    /**
+     * Loops until user enters a valid worker age in [18, 50].
+     */
+    private static int readAgeInRange(Scanner inputScanner) {
+        int resultAge = 0;
+        boolean isValid = false;
+        String rawInput = "";
+
+        // Repeat prompt until age is within [MIN_AGE, MAX_AGE].
+        while (!isValid) {
+            System.out.println(Message.PROMPT_AGE);
+            rawInput = inputScanner.nextLine();
+
+            try {
+                resultAge = Validation.parseIntInRange(
+                        rawInput,
+                        Constants.MIN_AGE,
+                        Constants.MAX_AGE
+                );
+                isValid = true;
+            } catch (InvalidInputException | OutOfRangeException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+        return resultAge;
+    }
+
+    /**
+     * Loops until user enters an integer within [minValue, maxValue].
+     */
+    private static int readIntInRange(
+            Scanner inputScanner,
+            int minValue,
+            int maxValue
+    ) {
+        int resultValue = 0;
+        boolean isValid = false;
+        String rawInput = "";
+
+        // Retry reading until input parses inside allowed bounds.
+        while (!isValid) {
+            rawInput = inputScanner.nextLine();
+
+            try {
+                resultValue = Validation.parseIntInRange(rawInput, minValue, maxValue);
+                isValid = true;
+            } catch (InvalidInputException | OutOfRangeException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+        return resultValue;
+    }
+
+    /**
+     * Loops until user enters a positive double value.
+     */
+    private static double readPositiveDouble(
+            Scanner inputScanner,
+            String promptText
+    ) {
+        double resultValue = 0.0;
+        boolean isValid = false;
+        String rawInput = "";
+
+        // Retry reading until input parses as a positive number.
+        while (!isValid) {
+            System.out.println(promptText);
+            rawInput = inputScanner.nextLine();
+
+            try {
+                resultValue = Validation.parsePositiveDouble(rawInput);
+                isValid = true;
+            } catch (InvalidInputException | OutOfRangeException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+        return resultValue;
+    }
+
+    /**
+     * Loops until user enters a non-empty text value.
+     */
+    private static String readNonEmptyText(
+            Scanner inputScanner,
+            String promptText
+    ) {
+        String resultText = "";
+        boolean isValid = false;
+        String rawInput = "";
+
+        // Retry reading until a non-blank string is entered.
+        while (!isValid) {
+            System.out.println(promptText);
+            rawInput = inputScanner.nextLine();
+
+            try {
+                resultText = Validation.parseNonEmptyString(rawInput);
+                isValid = true;
+            } catch (InvalidInputException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+        return resultText;
+    }
+}

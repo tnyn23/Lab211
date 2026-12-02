@@ -3,7 +3,7 @@ package dto;
 import constants.TaskType;
 import java.time.LocalDate;
 
-public class TaskDto {
+public class TaskRequestDTO {
 
     private int taskId = 0;
     private String requirementName = "";
@@ -15,9 +15,9 @@ public class TaskDto {
     private String reviewer = "";
 
     /**
-     * Constructs an empty TaskDto for carrying user inputs.
+     * Constructs an empty TaskRequestDTO for carrying user inputs.
      */
-    public TaskDto() {
+    public TaskRequestDTO() {
     }
 
     /**

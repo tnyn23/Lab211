@@ -4,29 +4,22 @@ import constants.Constants;
 import constants.Message;
 import constants.TaskType;
 import controller.TaskController;
-import dto.TaskDto;
+import dto.TaskRequestDTO;
 import exception.DateFormatException;
 import exception.InvalidInputException;
 import exception.OutOfRangeException;
 import java.time.LocalDate;
 import java.util.Scanner;
-import repository.ITaskRepository;
-import repository.TaskRepository;
-import service.ITaskService;
-import service.TaskService;
 import utils.Validation;
-import view.TaskView;
 
 public class Main {
 
     /**
-     * Application entry point wiring MVC layers and handling menu loop.
+     * Application entry point coordinating menu input and single controller calls.
      */
     public static void main(String [] argsArray) {
-        ITaskRepository taskRepository = new TaskRepository();
-        ITaskService taskService = new TaskService(taskRepository);
-        TaskView taskView = new TaskView();
-        TaskController taskController = new TaskController(taskService, taskView);
+        TaskController taskController = new TaskController();
+        TaskRequestDTO requestDto = null;
         int menuChoice = 0;
 
         // Open scanner with try-with-resources to guarantee resource closure.
@@ -34,22 +27,22 @@ public class Main {
 
             // Run menu loop until user selects Exit.
             while (menuChoice != Constants.MENU_EXIT) {
-                taskController.showMainMenu();
+                System.out.println(Message.MAIN_MENU);
                 menuChoice = Main.readIntInRange(
                         inputScanner,
                         Constants.MENU_ADD_TASK,
                         Constants.MENU_EXIT
                 );
 
-                // Route user action to the corresponding controller flow.
+                // Route user action to a single controller call per workflow.
                 switch (menuChoice) {
                     case Constants.MENU_ADD_TASK:
-                        TaskDto addTaskDto = Main.readTaskInputDto(inputScanner);
-                        taskController.handleAddTask(addTaskDto);
+                        requestDto = Main.readTaskRequestDto(inputScanner);
+                        taskController.handleAddTask(requestDto);
                         break;
                     case Constants.MENU_DELETE_TASK:
-                        TaskDto deleteTaskDto = Main.readDeleteDto(inputScanner);
-                        taskController.handleDeleteTask(deleteTaskDto);
+                        requestDto = Main.readDeleteRequestDto(inputScanner);
+                        taskController.handleDeleteTask(requestDto);
                         break;
                     case Constants.MENU_DISPLAY_TASK:
                         taskController.handleDisplayTasks();
@@ -64,10 +57,10 @@ public class Main {
     }
 
     /**
-     * Reads and validates all fields required to create a new TaskDto.
+     * Reads and validates all fields required to create a new TaskRequestDTO.
      */
-    private static TaskDto readTaskInputDto(Scanner inputScanner) {
-        TaskDto newTaskDto = new TaskDto();
+    private static TaskRequestDTO readTaskRequestDto(Scanner inputScanner) {
+        TaskRequestDTO newRequestDto = new TaskRequestDTO();
         String requirementName = "";
         String assignee = "";
         String reviewer = "";
@@ -79,7 +72,7 @@ public class Main {
         // Print section header and read requirement name.
         System.out.println(Message.HEADER_ADD);
         requirementName = Main.readNonEmptyText(inputScanner, Message.PROMPT_NAME);
-        newTaskDto.setRequirementName(Validation.formatProperName(requirementName));
+        newRequestDto.setRequirementName(Validation.formatProperName(requirementName));
 
         // Read and map numeric task type to enum.
         System.out.println(Message.PROMPT_TYPE);
@@ -88,17 +81,18 @@ public class Main {
                 Constants.MIN_TASK_TYPE_ID,
                 Constants.MAX_TASK_TYPE_ID
         );
-        newTaskDto.setTaskType(TaskType.fromTypeId(typeId));
+        newRequestDto.setTaskType(TaskType.fromTypeId(typeId));
 
         // Read and validate strict date.
         taskDate = Main.readStrictDate(inputScanner);
-        newTaskDto.setTaskDate(taskDate);
+        newRequestDto.setTaskDate(taskDate);
 
         // Read plan start and end times until From < To.
         while (true) {
             planFrom = Main.readPlanTime(inputScanner, Message.PROMPT_FROM);
             planTo = Main.readPlanTime(inputScanner, Message.PROMPT_TO);
 
+            // Exit loop when start time is strictly earlier than end time.
             if (planFrom < planTo) {
                 break;
             }
@@ -106,23 +100,23 @@ public class Main {
             System.out.println(Message.ERROR_TIME_ORDER);
         }
 
-        newTaskDto.setPlanFrom(planFrom);
-        newTaskDto.setPlanTo(planTo);
+        newRequestDto.setPlanFrom(planFrom);
+        newRequestDto.setPlanTo(planTo);
 
         // Read assignee and reviewer names.
         assignee = Main.readNonEmptyText(inputScanner, Message.PROMPT_ASSIGNEE);
         reviewer = Main.readNonEmptyText(inputScanner, Message.PROMPT_REVIEWER);
-        newTaskDto.setAssignee(Validation.formatProperName(assignee));
-        newTaskDto.setReviewer(Validation.formatProperName(reviewer));
+        newRequestDto.setAssignee(Validation.formatProperName(assignee));
+        newRequestDto.setReviewer(Validation.formatProperName(reviewer));
 
-        return newTaskDto;
+        return newRequestDto;
     }
 
     /**
-     * Reads a validated task Id and packs it into a new TaskDto for deletion.
+     * Reads a validated task Id and packs it into a TaskRequestDTO for deletion.
      */
-    private static TaskDto readDeleteDto(Scanner inputScanner) {
-        TaskDto deleteDto = new TaskDto();
+    private static TaskRequestDTO readDeleteRequestDto(Scanner inputScanner) {
+        TaskRequestDTO deleteRequestDto = new TaskRequestDTO();
         int targetId = 0;
 
         // Prompt for task Id and validate integer range.
@@ -133,9 +127,9 @@ public class Main {
                 Constants.MIN_TASK_ID,
                 Integer.MAX_VALUE
         );
-        deleteDto.setTaskId(targetId);
+        deleteRequestDto.setTaskId(targetId);
 
-        return deleteDto;
+        return deleteRequestDto;
     }
 
     /**
@@ -150,6 +144,7 @@ public class Main {
         while (!isValid) {
             rawInput = inputScanner.nextLine();
 
+            // Parse and validate integer bounds, printing errors on failure.
             try {
                 resultValue = Validation.parseIntInRange(rawInput, minValue, maxValue);
                 isValid = true;
@@ -174,6 +169,7 @@ public class Main {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();
 
+            // Validate non-empty text and print error when blank.
             try {
                 resultText = Validation.parseNonEmptyString(rawInput);
                 isValid = true;
@@ -198,6 +194,7 @@ public class Main {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();
 
+            // Validate range and 0.5-hour step, printing errors on failure.
             try {
                 resultTime = Validation.parsePlanTime(rawInput);
                 isValid = true;
@@ -222,6 +219,7 @@ public class Main {
             System.out.println(Message.PROMPT_DATE);
             rawInput = inputScanner.nextLine();
 
+            // Parse strict date and report format error when invalid.
             try {
                 resultDate = Validation.parseStrictDate(rawInput);
                 isValid = true;

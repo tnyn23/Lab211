@@ -3,7 +3,7 @@ package main;
 import constants.Constants;
 import constants.Message;
 import controller.SearchController;
-import dto.SearchDto;
+import dto.SearchRequestDTO;
 import exception.InvalidInputException;
 import exception.OutOfRangeException;
 import java.util.Scanner;
@@ -12,11 +12,11 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Reads validated user input, packs DTO, and invokes controller.
+     * Reads validated user input, packs RequestDTO, and invokes controller once.
      */
     public static void main(String [] argsArray) {
         SearchController searchController = new SearchController();
-        SearchDto searchDto = new SearchDto();
+        SearchRequestDTO requestDto = new SearchRequestDTO();
         String rawInput = "";
         int arraySize = 0;
         int searchValue = 0;
@@ -31,6 +31,7 @@ public class Main {
                 System.out.println(Message.PROMPT_ARRAY_SIZE);
                 rawInput = inputScanner.nextLine();
 
+                // Parse and verify array size is within allowed bounds.
                 try {
                     arraySize = Validation.parseIntInRange(
                             rawInput,
@@ -48,6 +49,7 @@ public class Main {
                 System.out.println(Message.PROMPT_SEARCH_VALUE);
                 rawInput = inputScanner.nextLine();
 
+                // Parse integer search value and display error if invalid.
                 try {
                     searchValue = Validation.parseInt(rawInput);
                     isValueValid = true;
@@ -56,10 +58,10 @@ public class Main {
                 }
             }
 
-            // Pack validated inputs into DTO and execute search flow.
-            searchDto.setArraySize(arraySize);
-            searchDto.setSearchValue(searchValue);
-            searchController.processLinearSearch(searchDto);
+            // Pack validated inputs into RequestDTO and call controller once.
+            requestDto.setArraySize(arraySize);
+            requestDto.setSearchValue(searchValue);
+            searchController.processLinearSearch(requestDto);
         }
     }
 }

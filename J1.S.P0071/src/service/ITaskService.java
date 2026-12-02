@@ -1,16 +1,16 @@
 package service;
 
-import dto.TaskDto;
+import dto.TaskRequestDTO;
+import dto.TaskResponseDTO;
 import exception.TaskBusinessException;
 import java.util.List;
-import model.Task;
 
 public interface ITaskService {
 
     /**
      * Validates business rules and adds a new task, returning its assigned Id.
      */
-    int addTask(TaskDto inputDto) throws TaskBusinessException;
+    int addTask(TaskRequestDTO requestDto) throws TaskBusinessException;
 
     /**
      * Deletes an existing task by Id or throws if not found.
@@ -18,7 +18,7 @@ public interface ITaskService {
     void deleteTaskById(int targetId) throws TaskBusinessException;
 
     /**
-     * Retrieves all stored tasks from the repository.
+     * Retrieves all stored tasks mapped to TaskResponseDTO objects.
      */
-    List<Task> getAllTaskList();
+    List<TaskResponseDTO> getAllTaskList();
 }

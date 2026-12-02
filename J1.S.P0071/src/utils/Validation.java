@@ -88,6 +88,7 @@ public final class Validation {
         // Check that time is an exact multiple of 0.5.
         remainder = (parsedTime * Constants.TIME_STEP_MULTIPLIER) % 1.0;
 
+        // Reject values that do not fall on a 0.5-hour boundary.
         if (remainder != Constants.ZERO_REMAINDER) {
             throw new InvalidInputException(Message.ERROR_TIME_STEP);
         }
@@ -130,10 +131,12 @@ public final class Validation {
         for (int index = 0; index < wordArray.length; index++) {
             nameBuilder.append(Character.toUpperCase(wordArray[index].charAt(0)));
 
+            // Append remaining lowercase letters when word has more than 1 char.
             if (wordArray[index].length() > 1) {
                 nameBuilder.append(wordArray[index].substring(1));
             }
 
+            // Insert a single space between adjacent words.
             if (index < (wordArray.length - 1)) {
                 nameBuilder.append(" ");
             }

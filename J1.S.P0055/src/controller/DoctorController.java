@@ -1,125 +1,115 @@
 package controller;
 
 import constants.Message;
-import dto.DoctorDto;
+import dto.DoctorRequestDTO;
+import dto.DoctorResponseDTO;
 import exception.DoctorException;
-import java.util.LinkedHashMap;
 import java.util.Map;
-import model.Doctor;
+import repository.DoctorRepository;
 import service.DoctorService;
 import service.IDoctorService;
 import view.DoctorView;
 
 public class DoctorController {
 
-    private final Map<String, Doctor> doctorMap = new LinkedHashMap<>();
-    private final IDoctorService doctorService = new DoctorService();
-    private final DoctorView doctorView = new DoctorView();
+    private final IDoctorService doctorService;
+    private final DoctorView doctorView;
 
     /**
-     * Displays the main menu once via DoctorView.
+     * Constructs DoctorController with default Repository, Service, and View.
      */
-    public void showMainMenu() {
-        // Assign menu text to view attribute and render once.
-        this.doctorView.setDisplayContent(Message.MAIN_MENU);
-        this.doctorView.render();
+    public DoctorController() {
+        this(new DoctorService(new DoctorRepository()), new DoctorView());
     }
 
     /**
-     * Checks whether a doctor code currently exists in doctorMap.
+     * Constructs DoctorController with injected Service and View dependencies.
      */
-    public boolean existsByCode(String targetCode) {
-        // Delegate existence check to service layer.
-        return this.doctorService.existsByCode(this.doctorMap, targetCode);
+    public DoctorController(IDoctorService newDoctorService, DoctorView newDoctorView) {
+        // Store injected service and view instances.
+        this.doctorService = newDoctorService;
+        this.doctorView = newDoctorView;
     }
 
     /**
      * Processes adding a new doctor and renders outcome once.
      */
-    public void handleAddDoctor(DoctorDto inputDto) {
+    public void handleAddDoctor(DoctorRequestDTO requestDto) {
         String outputText = "";
 
         // Delegate add logic to service and capture status message.
         try {
-            this.doctorService.addDoctor(this.doctorMap, inputDto);
+            this.doctorService.addDoctor(requestDto);
             outputText = Message.SUCCESS_ADD;
         } catch (DoctorException ex) {
             outputText = ex.getMessage();
         }
 
-        // Send output via view attribute and render once.
-        this.doctorView.setDisplayContent(outputText);
+        // Send output via view attributes and render exactly once.
+        this.doctorView.setDoctorResponseMap(null);
+        this.doctorView.setStatusMessage(outputText);
         this.doctorView.render();
     }
 
     /**
      * Processes updating an existing doctor and renders outcome once.
      */
-    public void handleUpdateDoctor(DoctorDto inputDto) {
+    public void handleUpdateDoctor(DoctorRequestDTO requestDto) {
         String outputText = "";
 
         // Delegate update logic to service and capture status message.
         try {
-            this.doctorService.updateDoctor(this.doctorMap, inputDto);
+            this.doctorService.updateDoctor(requestDto);
             outputText = Message.SUCCESS_UPDATE;
         } catch (DoctorException ex) {
             outputText = ex.getMessage();
         }
 
-        // Send output via view attribute and render once.
-        this.doctorView.setDisplayContent(outputText);
+        // Send output via view attributes and render exactly once.
+        this.doctorView.setDoctorResponseMap(null);
+        this.doctorView.setStatusMessage(outputText);
         this.doctorView.render();
     }
 
     /**
      * Processes deleting a doctor by code and renders outcome once.
      */
-    public void handleDeleteDoctor(DoctorDto inputDto) {
+    public void handleDeleteDoctor(DoctorRequestDTO requestDto) {
         String outputText = "";
 
         // Delegate delete logic to service and capture status message.
         try {
-            this.doctorService.deleteDoctor(this.doctorMap, inputDto.getCode());
+            this.doctorService.deleteDoctor(requestDto.getCode());
             outputText = Message.SUCCESS_DELETE;
         } catch (DoctorException ex) {
             outputText = ex.getMessage();
         }
 
-        // Send output via view attribute and render once.
-        this.doctorView.setDisplayContent(outputText);
+        // Send output via view attributes and render exactly once.
+        this.doctorView.setDoctorResponseMap(null);
+        this.doctorView.setStatusMessage(outputText);
         this.doctorView.render();
     }
 
     /**
      * Searches doctors matching keyword and renders the result table once.
      */
-    public void handleSearchDoctor(DoctorDto inputDto) {
-        StringBuilder outputBuilder = new StringBuilder();
-        Map<String, Doctor> matchedDoctorMap = null;
+    public void handleSearchDoctor(DoctorRequestDTO requestDto) {
+        Map<String, DoctorResponseDTO> matchedDoctorMap = null;
+        String errorMessage = "";
 
-        // Execute search and format matched doctors using StringBuilder.
+        // Execute search and retrieve response DTO map from service.
         try {
             matchedDoctorMap = this.doctorService.searchDoctor(
-                    this.doctorMap,
-                    inputDto.getSearchText()
+                    requestDto.getSearchText()
             );
-
-            if (matchedDoctorMap.isEmpty()) {
-                outputBuilder.append(Message.INFO_NO_RESULT);
-            } else {
-                outputBuilder.append(Message.TABLE_HEADER);
-
-                for (Doctor currentDoctor : matchedDoctorMap.values()) {
-                    outputBuilder.append("\n");
-                    outputBuilder.append(currentDoctor.toString());
-                }
-            }
         } catch (DoctorException ex) {
-            outputBuilder.append(ex.getMessage());
+            errorMessage = ex.getMessage();
         }
 
-        // Pass formatted table to view attribute and render exactly once.
-        this.doctorView.setDisplayContent(outputBuilder.toString());
+        // Pass response data to view attributes and render exactly once.
+        this.doctorView.setDoctorResponseMap(matchedDoctorMap);
+        this.doctorView.setStatusMessage(errorMessage);
         this.doctorView.render();
     }
 }

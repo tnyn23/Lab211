@@ -1,11 +1,13 @@
 package controller;
 
 import constants.Message;
-import dto.TaskDto;
+import dto.TaskRequestDTO;
+import dto.TaskResponseDTO;
 import exception.TaskBusinessException;
 import java.util.List;
-import model.Task;
+import repository.TaskRepository;
 import service.ITaskService;
+import service.TaskService;
 import view.TaskView;
 
 public class TaskController {
@@ -14,7 +16,14 @@ public class TaskController {
     private final TaskView taskView;
 
     /**
-     * Constructs TaskController with service and view dependencies.
+     * Constructs TaskController with default Repository, Service, and View.
+     */
+    public TaskController() {
+        this(new TaskService(new TaskRepository()), new TaskView());
+    }
+
+    /**
+     * Constructs TaskController with injected service and view dependencies.
      */
     public TaskController(ITaskService newTaskService, TaskView newTaskView) {
         // Store injected service and view instances.
@@ -23,75 +32,56 @@ public class TaskController {
     }
 
     /**
-     * Displays the main menu once via view.
-     */
-    public void showMainMenu() {
-        // Set menu text via view attribute and render once.
-        this.taskView.setDisplayContent(Message.MAIN_MENU);
-        this.taskView.render();
-    }
-
-    /**
      * Processes adding a task and renders the outcome once.
      */
-    public void handleAddTask(TaskDto inputDto) {
+    public void handleAddTask(TaskRequestDTO requestDto) {
         StringBuilder outputBuilder = new StringBuilder();
         int createdTaskId = 0;
 
         // Invoke service to validate business rules and save task.
         try {
-            createdTaskId = this.taskService.addTask(inputDto);
+            createdTaskId = this.taskService.addTask(requestDto);
             outputBuilder.append(Message.SUCCESS_ADD);
             outputBuilder.append(createdTaskId);
         } catch (TaskBusinessException ex) {
             outputBuilder.append(ex.getMessage());
         }
 
-        // Send result to view attribute and render exactly once.
-        this.taskView.setDisplayContent(outputBuilder.toString());
+        // Send result to view attributes and render exactly once.
+        this.taskView.setTaskResponseList(null);
+        this.taskView.setStatusMessage(outputBuilder.toString());
         this.taskView.render();
     }
 
     /**
      * Processes deleting a task by Id and renders the outcome once.
      */
-    public void handleDeleteTask(TaskDto inputDto) {
+    public void handleDeleteTask(TaskRequestDTO requestDto) {
         String outputText = "";
 
         // Invoke service to delete task and capture result message.
         try {
-            this.taskService.deleteTaskById(inputDto.getTaskId());
+            this.taskService.deleteTaskById(requestDto.getTaskId());
             outputText = Message.SUCCESS_DELETE;
         } catch (TaskBusinessException ex) {
             outputText = ex.getMessage();
         }
 
-        // Send result to view attribute and render exactly once.
-        this.taskView.setDisplayContent(outputText);
+        // Send result to view attributes and render exactly once.
+        this.taskView.setTaskResponseList(null);
+        this.taskView.setStatusMessage(outputText);
         this.taskView.render();
     }
 
     /**
-     * Retrieves all tasks, builds table output, and renders once.
+     * Retrieves all task response DTOs and renders the table once.
      */
     public void handleDisplayTasks() {
-        List<Task> taskList = this.taskService.getAllTaskList();
-        StringBuilder outputBuilder = new StringBuilder();
+        List<TaskResponseDTO> taskResponseList = this.taskService.getAllTaskList();
 
-        // Build empty notice or formatted table rows using StringBuilder.
-        if (taskList.isEmpty()) {
-            outputBuilder.append(Message.INFO_EMPTY_LIST);
-        } else {
-            outputBuilder.append(Message.HEADER_LIST);
-
-            for (Task currentTask : taskList) {
-                outputBuilder.append("\n");
-                outputBuilder.append(currentTask.toString());
-            }
-        }
-
-        // Pass complete table text to view attribute and render once.
-        this.taskView.setDisplayContent(outputBuilder.toString());
+        // Pass task response list to view attributes and render once.
+        this.taskView.setTaskResponseList(taskResponseList);
+        this.taskView.setStatusMessage("");
         this.taskView.render();
     }
 }

@@ -1,14 +1,14 @@
 package dto;
 
-public class SearchDto {
+public class SearchRequestDTO {
 
     private int arraySize = 0;
     private int searchValue = 0;
 
     /**
-     * Constructs an empty SearchDto instance.
+     * Constructs an empty SearchRequestDTO instance.
      */
-    public SearchDto() {
+    public SearchRequestDTO() {
     }
 
     /**
@@ -22,7 +22,7 @@ public class SearchDto {
      * Sets the requested array size.
      */
     public void setArraySize(int newArraySize) {
-        // Assign validated array size to DTO.
+        // Assign validated array size to request DTO.
         this.arraySize = newArraySize;
     }
 
@@ -37,7 +37,7 @@ public class SearchDto {
      * Sets the target integer value to search for.
      */
     public void setSearchValue(int newSearchValue) {
-        // Assign validated search value to DTO.
+        // Assign validated search value to request DTO.
         this.searchValue = newSearchValue;
     }
 }
