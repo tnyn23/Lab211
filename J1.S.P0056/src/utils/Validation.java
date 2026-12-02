@@ -10,20 +10,20 @@ import java.time.format.DateTimeFormatter;
 public final class Validation {
 
     /**
-     * Prevents instantiation of the validation utility class.
+     * Ngan khoi tao doi tuong cua lop tien ich kiem tra du lieu.
      */
     private Validation() {
-        // Utility class should not be instantiated.
+        // Khong cho phep khoi tao lop tien ich.
     }
 
     /**
-     * Validates non-empty string input and returns trimmed text.
+     * Kiem tra chuoi dau vao khong rong va tra ve chuoi da cat khoang trang.
      */
     public static String parseNonEmptyString(String rawInput)
             throws InvalidInputException {
         String trimmedInput = "";
 
-        // Reject null or whitespace-only text.
+        // Tu choi chuoi bi null hoac chi chua khoang trang.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             throw new InvalidInputException(Message.ERROR_EMPTY);
         }
@@ -33,24 +33,24 @@ public final class Validation {
     }
 
     /**
-     * Parses an integer and checks inclusive bounds [minValue, maxValue].
+     * Chuyen chuoi sang so nguyen va kiem tra gioi han [minValue, maxValue].
      */
     public static int parseIntInRange(String rawInput, int minValue, int maxValue)
             throws InvalidInputException, OutOfRangeException {
         String trimmedInput = "";
         int parsedNumber = 0;
 
-        // Ensure input is non-empty before parsing integer.
+        // Dam bao chuoi dau vao khong rong truoc khi chuyen sang so nguyen.
         trimmedInput = Validation.parseNonEmptyString(rawInput);
 
-        // Parse string into integer value.
+        // Chuyen chuoi thanh gia tri so nguyen.
         try {
             parsedNumber = Integer.parseInt(trimmedInput);
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(Message.ERROR_INT);
         }
 
-        // Verify inclusive lower and upper bounds.
+        // Kiem tra gioi han duoi va tren bao gom hai dau mut.
         if ((parsedNumber < minValue) || (parsedNumber > maxValue)) {
             throw new OutOfRangeException(Message.ERROR_RANGE);
         }
@@ -59,29 +59,29 @@ public final class Validation {
     }
 
     /**
-     * Parses a finite double value strictly greater than 0.
+     * Chuyen chuoi sang so thuc huu han lon hon 0.
      */
     public static double parsePositiveDouble(String rawInput)
             throws InvalidInputException, OutOfRangeException {
         String trimmedInput = "";
         double parsedValue = 0.0;
 
-        // Ensure input is non-empty before numeric parsing.
+        // Dam bao chuoi dau vao khong rong truoc khi chuyen sang so.
         trimmedInput = Validation.parseNonEmptyString(rawInput);
 
-        // Parse string into double value.
+        // Chuyen chuoi thanh gia tri so thuc.
         try {
             parsedValue = Double.parseDouble(trimmedInput);
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(Message.ERROR_DOUBLE);
         }
 
-        // Reject NaN and infinite floating-point literals.
+        // Tu choi cac gia tri NaN va vo cuc.
         if (Double.isNaN(parsedValue) || Double.isInfinite(parsedValue)) {
             throw new InvalidInputException(Message.ERROR_DOUBLE);
         }
 
-        // Reject zero or negative values.
+        // Tu choi gia tri bang 0 hoac am.
         if (parsedValue <= Constants.MIN_SALARY) {
             throw new OutOfRangeException(Message.ERROR_SALARY_POSITIVE);
         }
@@ -90,14 +90,14 @@ public final class Validation {
     }
 
     /**
-     * Formats a LocalDate using the dd/MM/yyyy display pattern.
+     * Dinh dang LocalDate theo mau hien thi dd/MM/yyyy.
      */
     public static String formatDate(LocalDate targetDate) {
         DateTimeFormatter displayFormatter =
                 DateTimeFormatter.ofPattern(Constants.DATE_DISPLAY_PATTERN);
         String formattedDate = "";
 
-        // Format date when non-null.
+        // Dinh dang ngay khi tham so khac null.
         if (targetDate != null) {
             formattedDate = targetDate.format(displayFormatter);
         }

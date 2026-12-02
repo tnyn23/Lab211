@@ -8,14 +8,14 @@ public class CountryResponseDTO {
     private String countryTerrain;
 
     /**
-     * Constructs a CountryResponseDTO with display-ready country data.
+     * Khoi tao CountryResponseDTO voi du lieu quoc gia san sang hien thi.
      */
     public CountryResponseDTO(
             String newCountryCode,
             String newCountryName,
             double newTotalArea,
             String newCountryTerrain) {
-        // Store country attributes transferred to the presentation layer.
+        // Luu cac thuoc tinh quoc gia de truyen sang tang hien thi.
         this.countryCode = newCountryCode;
         this.countryName = newCountryName;
         this.totalArea = newTotalArea;
@@ -23,66 +23,66 @@ public class CountryResponseDTO {
     }
 
     /**
-     * Returns the country code.
+     * Tra ve ma quoc gia.
      */
     public String getCountryCode() {
-        // Return stored country code.
+        // Tra ve ma quoc gia da luu.
         return this.countryCode;
     }
 
     /**
-     * Updates the country code.
+     * Cap nhat ma quoc gia.
      */
     public void setCountryCode(String newCountryCode) {
-        // Assign updated country code.
+        // Gan ma quoc gia moi.
         this.countryCode = newCountryCode;
     }
 
     /**
-     * Returns the country name.
+     * Tra ve ten quoc gia.
      */
     public String getCountryName() {
-        // Return stored country name.
+        // Tra ve ten quoc gia da luu.
         return this.countryName;
     }
 
     /**
-     * Updates the country name.
+     * Cap nhat ten quoc gia.
      */
     public void setCountryName(String newCountryName) {
-        // Assign updated country name.
+        // Gan ten quoc gia moi.
         this.countryName = newCountryName;
     }
 
     /**
-     * Returns the total area.
+     * Tra ve tong dien tich.
      */
     public double getTotalArea() {
-        // Return stored total area.
+        // Tra ve tong dien tich da luu.
         return this.totalArea;
     }
 
     /**
-     * Updates the total area.
+     * Cap nhat tong dien tich.
      */
     public void setTotalArea(double newTotalArea) {
-        // Assign updated total area.
+        // Gan tong dien tich moi.
         this.totalArea = newTotalArea;
     }
 
     /**
-     * Returns the country terrain.
+     * Tra ve dia hinh quoc gia.
      */
     public String getCountryTerrain() {
-        // Return stored country terrain.
+        // Tra ve dia hinh quoc gia da luu.
         return this.countryTerrain;
     }
 
     /**
-     * Updates the country terrain.
+     * Cap nhat dia hinh quoc gia.
      */
     public void setCountryTerrain(String newCountryTerrain) {
-        // Assign updated country terrain.
+        // Gan dia hinh quoc gia moi.
         this.countryTerrain = newCountryTerrain;
     }
 }

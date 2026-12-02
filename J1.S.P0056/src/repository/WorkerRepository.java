@@ -11,29 +11,29 @@ public class WorkerRepository implements IWorkerRepository {
     private final List<SalaryHistory> historyList = new ArrayList<>();
 
     /**
-     * Saves a new Worker entity into the in-memory worker list.
+     * Luu mot doi tuong Worker moi vao danh sach cong nhan trong bo nho.
      */
     @Override
     public void saveWorker(Worker newWorker) {
-        // Store worker entity when non-null.
+        // Luu doi tuong cong nhan khi khac null.
         if (newWorker != null) {
             this.workerList.add(newWorker);
         }
     }
 
     /**
-     * Searches for a Worker matching targetId without case sensitivity.
+     * Tim kiem Worker khop targetId khong phan biet hoa thuong.
      */
     @Override
     public Worker findWorkerById(String targetId) {
         Worker foundWorker = null;
 
-        // Return null immediately when targetId is missing.
+        // Tra ve null ngay khi targetId bi thieu.
         if (targetId == null) {
             return foundWorker;
         }
 
-        // Scan worker list for case-insensitive Id match.
+        // Duyet danh sach cong nhan de tim Id khop khong phan biet hoa thuong.
         for (Worker currentWorker : this.workerList) {
             if (currentWorker.getWorkerId().equalsIgnoreCase(targetId)) {
                 foundWorker = currentWorker;
@@ -45,33 +45,33 @@ public class WorkerRepository implements IWorkerRepository {
     }
 
     /**
-     * Checks whether any stored Worker has an Id matching targetId.
+     * Kiem tra co Worker nao luu tru khop Id voi targetId hay khong.
      */
     @Override
     public boolean existsById(String targetId) {
         Worker matchedWorker = this.findWorkerById(targetId);
 
-        // Return true when a matching worker exists.
+        // Tra ve true khi tim thay cong nhan trung khop.
         return matchedWorker != null;
     }
 
     /**
-     * Appends a SalaryHistory record into the in-memory history list.
+     * Them mot ban ghi SalaryHistory vao cuoi danh sach lich su trong bo nho.
      */
     @Override
     public void saveSalaryHistory(SalaryHistory newHistory) {
-        // Store salary history entry when non-null.
+        // Luu ban ghi lich su luong khi khac null.
         if (newHistory != null) {
             this.historyList.add(newHistory);
         }
     }
 
     /**
-     * Returns a defensive copy of all SalaryHistory records.
+     * Tra ve ban sao phong ve cua tat ca ban ghi SalaryHistory.
      */
     @Override
     public List<SalaryHistory> findAllHistoryList() {
-        // Return a fresh copy so callers cannot mutate internal storage.
+        // Tra ve ban sao moi de ben goi khong sua doi bo luu tru noi bo.
         return new ArrayList<>(this.historyList);
     }
 }

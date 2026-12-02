@@ -11,38 +11,38 @@ public enum TaskType {
     private final String typeName;
 
     /**
-     * Constructs a TaskType enum item with Id and display name.
+     * Khoi tao mot phan tu TaskType voi Id va ten hien thi.
      */
     TaskType(int newTypeId, String newTypeName) {
-        // Store enum numeric code and readable label.
+        // Luu ma so va ten hien thi cua loai cong viec.
         this.typeId = newTypeId;
         this.typeName = newTypeName;
     }
 
     /**
-     * Returns the numeric Id of the task type.
+     * Tra ve ma so Id cua loai cong viec.
      */
     public int getTypeId() {
         return this.typeId;
     }
 
     /**
-     * Returns the display name of the task type.
+     * Tra ve ten hien thi cua loai cong viec.
      */
     public String getTypeName() {
         return this.typeName;
     }
 
     /**
-     * Resolves a TaskType from its numeric Id.
+     * Tim TaskType tuong ung voi ma so Id.
      */
     public static TaskType fromTypeId(int targetTypeId) {
         TaskType matchedType = null;
 
-        // Search all enum values for a matching numeric Id.
+        // Duyet tat ca gia tri enum de tim ma Id trung khop.
         for (TaskType currentType : TaskType.values()) {
 
-            // Stop when enum type Id matches targetTypeId.
+            // Dung tim kiem khi ma Id cua enum khop targetTypeId.
             if (currentType.getTypeId() == targetTypeId) {
                 matchedType = currentType;
                 break;

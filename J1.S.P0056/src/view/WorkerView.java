@@ -13,19 +13,19 @@ public class WorkerView {
     private List<SalaryHistoryResponseDTO> historyList = null;
 
     /**
-     * Sets a status or error message to render on the next render call.
+     * Gan thong bao trang thai hoac loi de hien thi o lan render tiep theo.
      */
     public void setMessage(String newMessage) {
-        // Store message and clear any previously stored history list.
+        // Luu thong bao va xoa danh sach lich su da luu truoc do.
         this.message = newMessage;
         this.historyList = null;
     }
 
     /**
-     * Sets the salary history list to render on the next render call.
+     * Gan danh sach lich su luong de hien thi o lan render tiep theo.
      */
     public void setHistoryList(List<SalaryHistoryResponseDTO> newHistoryList) {
-        // Store defensive copy of history list and clear plain message.
+        // Luu ban sao phong ve cua danh sach lich su va xoa thong bao van ban.
         if (newHistoryList != null) {
             this.historyList = new ArrayList<>(newHistoryList);
         } else {
@@ -36,12 +36,12 @@ public class WorkerView {
     }
 
     /**
-     * Builds the complete output with StringBuilder and prints it once.
+     * Ghep toan bo noi dung hien thi bang StringBuilder va in mot lan.
      */
     public void render() {
         StringBuilder outputBuilder = new StringBuilder();
 
-        // Format history table when historyList is set, otherwise render message.
+        // Dinh dang bang lich su khi co historyList, nguoc lai in thong bao.
         if (this.historyList != null) {
             outputBuilder.append(Message.HEADER_HISTORY);
             outputBuilder.append("\n");
@@ -69,7 +69,7 @@ public class WorkerView {
             outputBuilder.append(this.message);
         }
 
-        // Print the prepared view output once.
+        // In toan bo ket qua view da chuan bi mot lan duy nhat.
         System.out.println(outputBuilder.toString());
     }
 }

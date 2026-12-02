@@ -16,29 +16,29 @@ public class TaskController {
     private final TaskView taskView;
 
     /**
-     * Constructs TaskController with default Repository, Service, and View.
+     * Khoi tao TaskController voi Repository, Service va View mac dinh.
      */
     public TaskController() {
         this(new TaskService(new TaskRepository()), new TaskView());
     }
 
     /**
-     * Constructs TaskController with injected service and view dependencies.
+     * Khoi tao TaskController voi service va view duoc truyen vao.
      */
     public TaskController(ITaskService newTaskService, TaskView newTaskView) {
-        // Store injected service and view instances.
+        // Luu cac phu thuoc service va view duoc tiem vao.
         this.taskService = newTaskService;
         this.taskView = newTaskView;
     }
 
     /**
-     * Processes adding a task and renders the outcome once.
+     * Xu ly them cong viec moi va hien thi ket qua mot lan.
      */
     public void handleAddTask(TaskRequestDTO requestDto) {
         StringBuilder outputBuilder = new StringBuilder();
         int createdTaskId = 0;
 
-        // Invoke service to validate business rules and save task.
+        // Goi service kiem tra nghiep vu va luu cong viec moi.
         try {
             createdTaskId = this.taskService.addTask(requestDto);
             outputBuilder.append(Message.SUCCESS_ADD);
@@ -47,19 +47,19 @@ public class TaskController {
             outputBuilder.append(ex.getMessage());
         }
 
-        // Send result to view attributes and render exactly once.
+        // Truyen ket qua qua thuoc tinh cua view va hien thi mot lan.
         this.taskView.setTaskResponseList(null);
         this.taskView.setStatusMessage(outputBuilder.toString());
         this.taskView.render();
     }
 
     /**
-     * Processes deleting a task by Id and renders the outcome once.
+     * Xu ly xoa cong viec theo Id va hien thi ket qua mot lan.
      */
     public void handleDeleteTask(TaskRequestDTO requestDto) {
         String outputText = "";
 
-        // Invoke service to delete task and capture result message.
+        // Goi service xoa cong viec va ghi nhan thong bao ket qua.
         try {
             this.taskService.deleteTaskById(requestDto.getTaskId());
             outputText = Message.SUCCESS_DELETE;
@@ -67,19 +67,19 @@ public class TaskController {
             outputText = ex.getMessage();
         }
 
-        // Send result to view attributes and render exactly once.
+        // Truyen ket qua qua thuoc tinh cua view va hien thi mot lan.
         this.taskView.setTaskResponseList(null);
         this.taskView.setStatusMessage(outputText);
         this.taskView.render();
     }
 
     /**
-     * Retrieves all task response DTOs and renders the table once.
+     * Lay tat ca DTO cong viec va hien thi bang danh sach mot lan.
      */
     public void handleDisplayTasks() {
         List<TaskResponseDTO> taskResponseList = this.taskService.getAllTaskList();
 
-        // Pass task response list to view attributes and render once.
+        // Truyen danh sach DTO cho view va hien thi mot lan.
         this.taskView.setTaskResponseList(taskResponseList);
         this.taskView.setStatusMessage("");
         this.taskView.render();

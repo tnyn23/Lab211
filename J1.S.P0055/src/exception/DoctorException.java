@@ -5,7 +5,7 @@ public class DoctorException extends Exception {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Constructs a DoctorException for doctor business rule violations.
+     * Khoi tao DoctorException khi vi pham quy tac nghiep vu bac si.
      */
     public DoctorException(String errorMessage) {
         super(errorMessage);

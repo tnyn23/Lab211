@@ -22,9 +22,9 @@ public final class Constants {
     public static final String BUNDLE_BASE_NAME = "resources.language";
 
     /**
-     * Prevents instantiation of this utility constants class.
+     * Ngan khoi tao lop tien ich hang so.
      */
     private Constants() {
-        // Utility class constructor intentionally kept private.
+        // Giu constructor private cho lop tien ich.
     }
 }

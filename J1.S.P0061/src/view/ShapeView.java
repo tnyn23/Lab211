@@ -11,19 +11,19 @@ public class ShapeView {
     private String statusMessage;
 
     /**
-     * Constructs a ShapeView with empty output state.
+     * Khoi tao ShapeView voi trang thai hien thi rong.
      */
     public ShapeView() {
-        // Initialize view state attributes to safe non-null defaults.
+        // Khoi tao cac thuoc tinh trang thai view ve gia tri mac dinh an toan.
         this.shapeResponseList = new ArrayList<>();
         this.statusMessage = "";
     }
 
     /**
-     * Sets the list of shape response DTOs to be rendered.
+     * Gan danh sach ShapeResponseDTO de view hien thi.
      */
     public void setShapeResponseList(List<ShapeResponseDTO> newShapeResponseList) {
-        // Copy incoming list or fall back to empty list if null.
+        // Sao chep danh sach dau vao hoac dung danh sach rong neu la null.
         if (newShapeResponseList == null) {
             this.shapeResponseList = new ArrayList<>();
         } else {
@@ -32,10 +32,10 @@ public class ShapeView {
     }
 
     /**
-     * Sets the status or error message to be rendered.
+     * Gan thong bao trang thai hoac loi de view hien thi.
      */
     public void setStatusMessage(String newStatusMessage) {
-        // Normalize null status message to empty string.
+        // Chuan hoa thong bao trang thai null thanh chuoi rong.
         if (newStatusMessage == null) {
             this.statusMessage = "";
         } else {
@@ -44,7 +44,7 @@ public class ShapeView {
     }
 
     /**
-     * Renders the prepared shape details and status message once to the console.
+     * Hien thi chi tiet cac hinh va thong bao trang thai ra console mot lan.
      */
     public void render() {
         StringBuilder outputBuilder = new StringBuilder();
@@ -52,7 +52,7 @@ public class ShapeView {
 
         totalShapes = this.shapeResponseList.size();
 
-        // Build either formatted shape details or an empty/error notice.
+        // Ghep chi tiet cac hinh da dinh dang hoac thong bao rong/loi.
         if (totalShapes == 0) {
             if (this.statusMessage.isEmpty()) {
                 outputBuilder.append(Message.INFO_NO_SHAPES);
@@ -60,7 +60,7 @@ public class ShapeView {
                 outputBuilder.append(this.statusMessage);
             }
         } else {
-            // Append each shape's formatted details block in order.
+            // Noi khoi chi tiet da dinh dang cua tung hinh theo dung thu tu.
             for (int index = 0; index < totalShapes; index++) {
                 ShapeResponseDTO currentResponse = this.shapeResponseList.get(index);
                 outputBuilder.append(currentResponse.getDetails());
@@ -70,14 +70,14 @@ public class ShapeView {
                 }
             }
 
-            // Append optional status message after all shape details.
+            // Noi thong bao trang thai tuy chon sau khi het chi tiet cac hinh.
             if (!this.statusMessage.isEmpty()) {
                 outputBuilder.append("\n");
                 outputBuilder.append(this.statusMessage);
             }
         }
 
-        // Output the complete view content in a single console call.
+        // In toan bo noi dung view bang mot lenh xuat console duy nhat.
         System.out.println(outputBuilder.toString());
     }
 }

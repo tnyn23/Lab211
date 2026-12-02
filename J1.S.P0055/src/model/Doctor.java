@@ -8,11 +8,11 @@ public class Doctor {
     private int availability = 0;
 
     /**
-     * Constructs a Doctor entity with all required fields.
+     * Khoi tao thuc the Doctor voi day du cac truong bat buoc.
      */
     public Doctor(String newCode, String newName, String newSpecialization,
             int newAvailability) {
-        // Initialize doctor entity attributes.
+        // Khoi tao cac thuoc tinh cho thuc the bac si.
         this.code = newCode;
         this.name = newName;
         this.specialization = newSpecialization;
@@ -20,63 +20,63 @@ public class Doctor {
     }
 
     /**
-     * Returns the unique doctor code.
+     * Tra ve ma dinh danh duy nhat cua bac si.
      */
     public String getCode() {
         return this.code;
     }
 
     /**
-     * Returns the doctor name.
+     * Tra ve ten cua bac si.
      */
     public String getName() {
         return this.name;
     }
 
     /**
-     * Updates the doctor name.
+     * Cap nhat ten cua bac si.
      */
     public void setName(String newName) {
-        // Store updated doctor name.
+        // Luu ten bac si moi.
         this.name = newName;
     }
 
     /**
-     * Returns the doctor specialization.
+     * Tra ve chuyen khoa cua bac si.
      */
     public String getSpecialization() {
         return this.specialization;
     }
 
     /**
-     * Updates the doctor specialization.
+     * Cap nhat chuyen khoa cua bac si.
      */
     public void setSpecialization(String newSpecialization) {
-        // Store updated specialization.
+        // Luu chuyen khoa moi.
         this.specialization = newSpecialization;
     }
 
     /**
-     * Returns the doctor availability count.
+     * Tra ve so ca truc cua bac si.
      */
     public int getAvailability() {
         return this.availability;
     }
 
     /**
-     * Updates the doctor availability count.
+     * Cap nhat so ca truc cua bac si.
      */
     public void setAvailability(int newAvailability) {
-        // Store updated availability count.
+        // Luu so ca truc moi.
         this.availability = newAvailability;
     }
 
     /**
-     * Formats the doctor record as an aligned table row.
+     * Dinh dang ban ghi bac si thanh mot dong can le theo bang.
      */
     @Override
     public String toString() {
-        // Build aligned row matching Message.TABLE_HEADER columns.
+        // Tao dong can le khop voi cac cot cua Message.TABLE_HEADER.
         return String.format(
                 "%-10s %-18s %-20s %-12d",
                 this.code,

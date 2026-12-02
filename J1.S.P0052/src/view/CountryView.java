@@ -13,19 +13,19 @@ public class CountryView {
     private String statusMessage;
 
     /**
-     * Constructs a CountryView with empty display state.
+     * Khoi tao CountryView voi trang thai hien thi rong.
      */
     public CountryView() {
-        // Initialize view fields to safe non-null defaults.
+        // Khoi tao cac truong hien thi voi gia tri khac null an toan.
         this.countryResponseList = new ArrayList<>();
         this.statusMessage = "";
     }
 
     /**
-     * Sets the list of country response DTOs to be rendered.
+     * Gan danh sach CountryResponseDTO can hien thi.
      */
     public void setCountryResponseList(List<CountryResponseDTO> newCountryResponseList) {
-        // Copy incoming list or reset to an empty list when null.
+        // Sao chep danh sach truyen vao hoac dat rong neu bi null.
         if (newCountryResponseList == null) {
             this.countryResponseList = new ArrayList<>();
         } else {
@@ -34,10 +34,10 @@ public class CountryView {
     }
 
     /**
-     * Sets the status or feedback message to be rendered.
+     * Gan thong bao trang thai hoac phan hoi can hien thi.
      */
     public void setStatusMessage(String newStatusMessage) {
-        // Normalize null status message to empty string.
+        // Chuan hoa thong bao null thanh chuoi rong.
         if (newStatusMessage == null) {
             this.statusMessage = "";
         } else {
@@ -46,13 +46,13 @@ public class CountryView {
     }
 
     /**
-     * Formats either the country table or status notice and prints once to console.
+     * Dinh dang bang quoc gia hoac thong bao trang thai va in ra man hinh mot lan.
      */
     public void render() {
         StringBuilder outputBuilder = new StringBuilder();
         String headerLine = "";
 
-        // Build formatted table when country records exist, otherwise show status message.
+        // Tao bang khi co ban ghi quoc gia, nguoc lai hien thi thong bao trang thai.
         if (this.countryResponseList.isEmpty()) {
             outputBuilder.append(this.statusMessage);
         } else {
@@ -65,7 +65,7 @@ public class CountryView {
                     Message.HEADER_TERRAIN);
             outputBuilder.append(headerLine);
 
-            // Append one aligned table row per country DTO.
+            // Noi tung dong du lieu da can cot cho moi DTO quoc gia.
             for (CountryResponseDTO currentCountry : this.countryResponseList) {
                 String rowLine = String.format(
                         Locale.US,
@@ -78,14 +78,14 @@ public class CountryView {
                 outputBuilder.append(rowLine);
             }
 
-            // Append optional status text below the table when provided.
+            // Noi them thong bao trang thai ben duoi bang neu co.
             if (!this.statusMessage.isEmpty()) {
                 outputBuilder.append("\n");
                 outputBuilder.append(this.statusMessage);
             }
         }
 
-        // Emit complete output in a single console print statement.
+        // In toan bo ket qua trong mot lenh xuat console duy nhat.
         System.out.println(outputBuilder.toString());
     }
 }

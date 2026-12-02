@@ -16,28 +16,28 @@ public class DoctorController {
     private final DoctorView doctorView;
 
     /**
-     * Constructs DoctorController with default Repository, Service, and View.
+     * Khoi tao DoctorController voi Repository, Service va View mac dinh.
      */
     public DoctorController() {
         this(new DoctorService(new DoctorRepository()), new DoctorView());
     }
 
     /**
-     * Constructs DoctorController with injected Service and View dependencies.
+     * Khoi tao DoctorController voi Service va View duoc truyen vao.
      */
     public DoctorController(IDoctorService newDoctorService, DoctorView newDoctorView) {
-        // Store injected service and view instances.
+        // Luu tham chieu service va view duoc truyen vao.
         this.doctorService = newDoctorService;
         this.doctorView = newDoctorView;
     }
 
     /**
-     * Processes adding a new doctor and renders outcome once.
+     * Xu ly them bac si moi va hien thi ket qua mot lan duy nhat.
      */
     public void handleAddDoctor(DoctorRequestDTO requestDto) {
         String outputText = "";
 
-        // Delegate add logic to service and capture status message.
+        // Goi service xu ly them bac si va lay thong bao ket qua.
         try {
             this.doctorService.addDoctor(requestDto);
             outputText = Message.SUCCESS_ADD;
@@ -45,19 +45,19 @@ public class DoctorController {
             outputText = ex.getMessage();
         }
 
-        // Send output via view attributes and render exactly once.
+        // Truyen ket qua qua thuoc tinh cua view va hien thi dung mot lan.
         this.doctorView.setDoctorResponseMap(null);
         this.doctorView.setStatusMessage(outputText);
         this.doctorView.render();
     }
 
     /**
-     * Processes updating an existing doctor and renders outcome once.
+     * Xu ly cap nhat bac si hien co va hien thi ket qua mot lan duy nhat.
      */
     public void handleUpdateDoctor(DoctorRequestDTO requestDto) {
         String outputText = "";
 
-        // Delegate update logic to service and capture status message.
+        // Goi service xu ly cap nhat bac si va lay thong bao ket qua.
         try {
             this.doctorService.updateDoctor(requestDto);
             outputText = Message.SUCCESS_UPDATE;
@@ -65,19 +65,19 @@ public class DoctorController {
             outputText = ex.getMessage();
         }
 
-        // Send output via view attributes and render exactly once.
+        // Truyen ket qua qua thuoc tinh cua view va hien thi dung mot lan.
         this.doctorView.setDoctorResponseMap(null);
         this.doctorView.setStatusMessage(outputText);
         this.doctorView.render();
     }
 
     /**
-     * Processes deleting a doctor by code and renders outcome once.
+     * Xu ly xoa bac si theo ma va hien thi ket qua mot lan duy nhat.
      */
     public void handleDeleteDoctor(DoctorRequestDTO requestDto) {
         String outputText = "";
 
-        // Delegate delete logic to service and capture status message.
+        // Goi service xu ly xoa bac si va lay thong bao ket qua.
         try {
             this.doctorService.deleteDoctor(requestDto.getCode());
             outputText = Message.SUCCESS_DELETE;
@@ -85,20 +85,20 @@ public class DoctorController {
             outputText = ex.getMessage();
         }
 
-        // Send output via view attributes and render exactly once.
+        // Truyen ket qua qua thuoc tinh cua view va hien thi dung mot lan.
         this.doctorView.setDoctorResponseMap(null);
         this.doctorView.setStatusMessage(outputText);
         this.doctorView.render();
     }
 
     /**
-     * Searches doctors matching keyword and renders the result table once.
+     * Tim kiem bac si theo tu khoa va hien thi bang ket qua mot lan duy nhat.
      */
     public void handleSearchDoctor(DoctorRequestDTO requestDto) {
         Map<String, DoctorResponseDTO> matchedDoctorMap = null;
         String errorMessage = "";
 
-        // Execute search and retrieve response DTO map from service.
+        // Thuc hien tim kiem va nhan map response DTO tu service.
         try {
             matchedDoctorMap = this.doctorService.searchDoctor(
                     requestDto.getSearchText()
@@ -107,7 +107,7 @@ public class DoctorController {
             errorMessage = ex.getMessage();
         }
 
-        // Pass response data to view attributes and render exactly once.
+        // Truyen du lieu ket qua vao thuoc tinh cua view va hien thi dung mot lan.
         this.doctorView.setDoctorResponseMap(matchedDoctorMap);
         this.doctorView.setStatusMessage(errorMessage);
         this.doctorView.render();

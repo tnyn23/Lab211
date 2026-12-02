@@ -6,27 +6,27 @@ import model.Task;
 public interface ITaskRepository {
 
     /**
-     * Generates the next unique sequential task Id.
+     * Sinh ma Id cong viec tiep theo tang dan va duy nhat.
      */
     int generateNextId();
 
     /**
-     * Saves a new task into the repository.
+     * Luu mot cong viec moi vao kho du lieu.
      */
     void saveTask(Task newTask);
 
     /**
-     * Finds a task by its unique Id, or returns null if absent.
+     * Tim cong viec theo ma Id, tra ve null neu khong ton tai.
      */
     Task findById(int targetId);
 
     /**
-     * Deletes a task by its unique Id and returns whether deletion succeeded.
+     * Xoa cong viec theo ma Id va tra ve ket qua xoa thanh cong hay khong.
      */
     boolean deleteById(int targetId);
 
     /**
-     * Returns a copy of all stored tasks.
+     * Tra ve ban sao danh sach tat ca cong viec dang luu tru.
      */
     List<Task> findAllTaskList();
 }

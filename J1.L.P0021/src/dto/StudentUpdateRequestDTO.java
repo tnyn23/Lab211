@@ -14,7 +14,7 @@ public class StudentUpdateRequestDTO {
     private final CourseName updatedCourseName;
 
     /**
-     * Constructs a StudentUpdateRequestDTO for updating an existing enrollment.
+     * Khoi tao StudentUpdateRequestDTO de cap nhat mot ban ghi dang ky.
      */
     public StudentUpdateRequestDTO(
             String newStudentId,
@@ -24,7 +24,7 @@ public class StudentUpdateRequestDTO {
             String newUpdatedStudentName,
             String newUpdatedSemester,
             CourseName newUpdatedCourseName) {
-        // Store target lookup key, action type, and replacement fields.
+        // Luu khoa tra cuu muc tieu, loai thao tac va du lieu thay the.
         this.studentId = newStudentId;
         this.targetSemester = newTargetSemester;
         this.targetCourseName = newTargetCourseName;
@@ -35,13 +35,13 @@ public class StudentUpdateRequestDTO {
     }
 
     /**
-     * Constructs a StudentUpdateRequestDTO for deleting an existing enrollment.
+     * Khoi tao StudentUpdateRequestDTO de xoa mot ban ghi dang ky.
      */
     public StudentUpdateRequestDTO(
             String newStudentId,
             String newTargetSemester,
             CourseName newTargetCourseName) {
-        // Delegate to full constructor with delete action and empty update fields.
+        // Goi constructor day du voi thao tac xoa va cac truong cap nhat rong.
         this(
                 newStudentId,
                 newTargetSemester,
@@ -53,49 +53,49 @@ public class StudentUpdateRequestDTO {
     }
 
     /**
-     * Returns the target student Id.
+     * Tra ve ma sinh vien muc tieu.
      */
     public String getStudentId() {
         return this.studentId;
     }
 
     /**
-     * Returns the target semester used to identify the enrollment record.
+     * Tra ve hoc ky muc tieu dung de dinh danh ban ghi dang ky.
      */
     public String getTargetSemester() {
         return this.targetSemester;
     }
 
     /**
-     * Returns the target course used to identify the enrollment record.
+     * Tra ve khoa hoc muc tieu dung de dinh danh ban ghi dang ky.
      */
     public CourseName getTargetCourseName() {
         return this.targetCourseName;
     }
 
     /**
-     * Returns the action code (U for Update, D for Delete).
+     * Tra ve ma thao tac (U de cap nhat, D de xoa).
      */
     public String getActionType() {
         return this.actionType;
     }
 
     /**
-     * Returns the new student name for update requests.
+     * Tra ve ten sinh vien moi cho yeu cau cap nhat.
      */
     public String getUpdatedStudentName() {
         return this.updatedStudentName;
     }
 
     /**
-     * Returns the new semester for update requests.
+     * Tra ve hoc ky moi cho yeu cau cap nhat.
      */
     public String getUpdatedSemester() {
         return this.updatedSemester;
     }
 
     /**
-     * Returns the new course enum for update requests.
+     * Tra ve enum khoa hoc moi cho yeu cau cap nhat.
      */
     public CourseName getUpdatedCourseName() {
         return this.updatedCourseName;

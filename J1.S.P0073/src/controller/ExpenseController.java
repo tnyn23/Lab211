@@ -17,36 +17,36 @@ public class ExpenseController {
     private final ExpenseView expenseView;
 
     /**
-     * Constructs ExpenseController with default repository, service, and view.
+     * Khoi tao ExpenseController voi repository, service va view mac dinh.
      */
     public ExpenseController() {
         IExpenseRepository defaultRepository = new ExpenseRepository();
 
-        // Wire default MVC layers without exposing lower layers to Main.
+        // Noi cac tang MVC mac dinh ma khong de lo tang duoi cho Main.
         this.expenseService = new ExpenseService(defaultRepository);
         this.expenseView = new ExpenseView();
     }
 
     /**
-     * Constructs ExpenseController with injected service and view dependencies.
+     * Khoi tao ExpenseController voi service va view truyen tu ben ngoai.
      */
     public ExpenseController(
             IExpenseService newExpenseService,
             ExpenseView newExpenseView
     ) {
-        // Store injected dependencies for testability and decoupling.
+        // Luu cac phu thuoc duoc tiem de de kiem thu va tach biet tang.
         this.expenseService = newExpenseService;
         this.expenseView = newExpenseView;
     }
 
     /**
-     * Handles adding a new expense and renders the result once.
+     * Xu ly them khoan chi phi moi va hien thi ket qua mot lan.
      */
     public void handleAddExpense(ExpenseRequestDTO requestDto) {
         StringBuilder messageBuilder = new StringBuilder();
         ExpenseResponseDTO createdDto = null;
 
-        // Invoke service to validate and persist expense.
+        // Goi service de kiem tra hop le va luu khoan chi phi.
         try {
             createdDto = this.expenseService.addExpense(requestDto);
             messageBuilder.append(Message.SUCCESS_ADD);
@@ -55,29 +55,29 @@ public class ExpenseController {
             messageBuilder.append(ex.getMessage());
         }
 
-        // Send result message to view and render once.
+        // Gui thong bao ket qua sang view va hien thi mot lan.
         this.expenseView.setMessage(messageBuilder.toString());
         this.expenseView.render();
     }
 
     /**
-     * Handles displaying all expenses with total amount and renders once.
+     * Xu ly hien thi tat ca khoan chi phi kem tong tien mot lan.
      */
     public void handleDisplayExpenses() {
         ExpenseSummaryResponseDTO summaryDto = this.expenseService.getAllExpenses();
 
-        // Pass summary ResponseDTO to view and render once.
+        // Truyen ResponseDTO tong hop sang view va hien thi mot lan.
         this.expenseView.setSummaryResponse(summaryDto);
         this.expenseView.render();
     }
 
     /**
-     * Handles deleting an expense by Id and renders the outcome once.
+     * Xu ly xoa khoan chi phi theo Id va hien thi ket qua mot lan.
      */
     public void handleDeleteExpense(ExpenseRequestDTO requestDto) {
         String resultMessage = "";
 
-        // Invoke service to remove target expense.
+        // Goi service de xoa khoan chi phi muc tieu.
         try {
             this.expenseService.deleteExpense(requestDto);
             resultMessage = Message.SUCCESS_DELETE;
@@ -85,7 +85,7 @@ public class ExpenseController {
             resultMessage = ex.getMessage();
         }
 
-        // Send outcome message to view and render once.
+        // Gui thong bao ket qua sang view va hien thi mot lan.
         this.expenseView.setMessage(resultMessage);
         this.expenseView.render();
     }

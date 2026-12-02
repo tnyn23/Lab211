@@ -9,46 +9,46 @@ public class CountryRepository implements ICountryRepository {
     private final List<EastAsiaCountries> countryList;
 
     /**
-     * Constructs a CountryRepository with an empty in-memory list.
+     * Khoi tao CountryRepository voi danh sach trong bo nho rong.
      */
     public CountryRepository() {
-        // Initialize in-memory country collection.
+        // Khoi tao danh sach luu tru quoc gia trong bo nho.
         this.countryList = new ArrayList<>();
     }
 
     /**
-     * Appends a new country to the repository list.
+     * Them mot quoc gia moi vao cuoi danh sach repository.
      */
     @Override
     public void saveCountry(EastAsiaCountries newCountry) {
-        // Save entry only when country instance is non-null.
+        // Chi luu ban ghi khi doi tuong quoc gia khac null.
         if (newCountry != null) {
             this.countryList.add(newCountry);
         }
     }
 
     /**
-     * Returns a defensive copy of all stored countries.
+     * Tra ve ban sao phong ve cua tat ca quoc gia da luu.
      */
     @Override
     public List<EastAsiaCountries> findAllCountryList() {
         List<EastAsiaCountries> copiedCountryList = new ArrayList<>(this.countryList);
 
-        // Return defensive copy so callers cannot mutate repository order.
+        // Tra ve ban sao de ben goi khong lam thay doi thu tu goc trong repository.
         return copiedCountryList;
     }
 
     /**
-     * Returns true if any stored country matches the given code ignoring case.
+     * Tra ve true neu co quoc gia trung ma khong phan biet hoa thuong.
      */
     @Override
     public boolean existsByCodeIgnoreCase(String targetCode) {
-        // Reject null search codes immediately.
+        // Tu choi ngay khi ma tim kiem bi null.
         if (targetCode == null) {
             return false;
         }
 
-        // Scan existing countries for a case-insensitive code match.
+        // Duyet danh sach hien co de kiem tra ma khop khong phan biet hoa thuong.
         for (EastAsiaCountries currentCountry : this.countryList) {
             if (currentCountry.getCountryCode().equalsIgnoreCase(targetCode)) {
                 return true;
@@ -59,13 +59,13 @@ public class CountryRepository implements ICountryRepository {
     }
 
     /**
-     * Returns the current number of stored countries.
+     * Tra ve so luong quoc gia hien dang luu tru.
      */
     @Override
     public int countCountries() {
         int totalCount = 0;
 
-        // Read current collection size.
+        // Lay kich thuoc hien tai cua danh sach.
         totalCount = this.countryList.size();
         return totalCount;
     }

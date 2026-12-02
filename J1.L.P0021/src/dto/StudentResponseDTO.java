@@ -8,14 +8,14 @@ public class StudentResponseDTO {
     private final String courseLabel;
 
     /**
-     * Constructs a StudentResponseDTO for rendering a student enrollment row.
+     * Khoi tao StudentResponseDTO de hien thi mot dong dang ky sinh vien.
      */
     public StudentResponseDTO(
             String newStudentId,
             String newStudentName,
             String newSemester,
             String newCourseLabel) {
-        // Store immutable display values decoupled from domain model.
+        // Luu cac gia tri hien thi bat bien tach biet khoi model.
         this.studentId = newStudentId;
         this.studentName = newStudentName;
         this.semester = newSemester;
@@ -23,28 +23,28 @@ public class StudentResponseDTO {
     }
 
     /**
-     * Returns the student Id.
+     * Tra ve ma sinh vien.
      */
     public String getStudentId() {
         return this.studentId;
     }
 
     /**
-     * Returns the student full name.
+     * Tra ve ho ten sinh vien.
      */
     public String getStudentName() {
         return this.studentName;
     }
 
     /**
-     * Returns the enrollment semester.
+     * Tra ve hoc ky dang ky.
      */
     public String getSemester() {
         return this.semester;
     }
 
     /**
-     * Returns the printable course label.
+     * Tra ve ten hien thi cua khoa hoc.
      */
     public String getCourseLabel() {
         return this.courseLabel;

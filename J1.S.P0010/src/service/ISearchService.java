@@ -6,17 +6,17 @@ import dto.SearchResponseDTO;
 public interface ISearchService {
 
     /**
-     * Generates, stores, and linearly searches an integer array, returning result DTO.
+     * Sinh mang, luu tru va tim kiem tuyen tinh, tra ve response DTO.
      */
     SearchResponseDTO processSearch(SearchRequestDTO requestDto);
 
     /**
-     * Generates an array of random integers in [MIN_RANDOM_VALUE, arraySize].
+     * Sinh mang so nguyen ngau nhien trong khoang [MIN_RANDOM_VALUE, arraySize].
      */
     int [] generateRandomArray(int arraySize);
 
     /**
-     * Performs Linear Search and returns the first matching index or -1.
+     * Thuc hien Linear Search va tra ve chi so khop dau tien hoac -1.
      */
     int findFirstIndex(int [] sourceArray, int targetValue);
 }

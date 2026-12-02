@@ -12,30 +12,30 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Application entry point for the East Asia Countries management program.
+     * Diem vao chinh cua chuong trinh quan ly cac quoc gia Dong A.
      */
     public static void main(String [] argsArray) {
         Main app = new Main();
 
-        // Launch instance workflow to avoid static state fields in Main.
+        // Khoi chay luong doi tuong de tranh dung bien static trong Main.
         app.run();
     }
 
     /**
-     * Displays the interactive menu loop and dispatches each selected workflow once.
+     * Hien thi vong lap menu tuong tac va goi tung luong xu ly mot lan.
      */
     private void run() {
         CountryController countryController = new CountryController();
         int menuChoice = 0;
         boolean isRunning = true;
 
-        // Open Scanner with try-with-resources to guarantee stream closure.
+        // Mo Scanner bang try-with-resources de dam bao luon dong luong nhap.
         try (Scanner inputScanner = new Scanner(System.in)) {
             while (isRunning) {
                 System.out.println(Message.MAIN_MENU);
                 menuChoice = this.readMenuChoice(inputScanner);
 
-                // Route user selection to its dedicated workflow calling controller once.
+                // Dieu huong lua chon toi luong tuong ung va goi controller mot lan.
                 switch (menuChoice) {
                     case Constants.MENU_ADD_COUNTRY:
                         this.runAddCountryWorkflow(inputScanner, countryController);
@@ -62,7 +62,7 @@ public class Main {
     }
 
     /**
-     * Collects country fields from the console and invokes controller add once.
+     * Thu thap thong tin quoc gia tu ban phim va goi controller them mot lan.
      */
     private void runAddCountryWorkflow(
             Scanner inputScanner,
@@ -73,13 +73,13 @@ public class Main {
         String countryTerrain = "";
         CountryRequestDTO requestDto = null;
 
-        // Prompt and validate each required country attribute.
+        // Nhap va kiem tra hop le tung thuoc tinh bat buoc cua quoc gia.
         countryCode = this.readNonEmptyString(inputScanner, Message.PROMPT_COUNTRY_CODE);
         countryName = this.readNonEmptyString(inputScanner, Message.PROMPT_COUNTRY_NAME);
         totalArea = this.readPositiveDouble(inputScanner, Message.PROMPT_TOTAL_AREA);
         countryTerrain = this.readNonEmptyString(inputScanner, Message.PROMPT_COUNTRY_TERRAIN);
 
-        // Pack validated input into DTO and invoke controller once.
+        // Dong goi du lieu da kiem tra vao DTO va goi controller mot lan.
         requestDto = new CountryRequestDTO(
                 countryCode,
                 countryName,
@@ -89,7 +89,7 @@ public class Main {
     }
 
     /**
-     * Collects a search keyword from the console and invokes controller search once.
+     * Thu thap tu khoa tim kiem tu ban phim va goi controller tim kiem mot lan.
      */
     private void runSearchCountryWorkflow(
             Scanner inputScanner,
@@ -97,21 +97,21 @@ public class Main {
         String searchKeyword = "";
         CountryRequestDTO requestDto = null;
 
-        // Prompt for non-empty search text and invoke controller once.
+        // Yeu cau nhap tu khoa khong rong va goi controller mot lan.
         searchKeyword = this.readNonEmptyString(inputScanner, Message.PROMPT_SEARCH_NAME);
         requestDto = new CountryRequestDTO(searchKeyword);
         countryController.handleSearchCountryByName(requestDto);
     }
 
     /**
-     * Repeatedly prompts until the user enters a valid menu choice within [1, 5].
+     * Lap lai yeu cau nhap cho den khi nhan duoc lua chon menu hop le trong [1, 5].
      */
     private int readMenuChoice(Scanner inputScanner) {
         int parsedChoice = 0;
         String rawInput = "";
         boolean isValid = false;
 
-        // Loop until integer input falls within configured menu bounds.
+        // Lap cho den khi so nguyen nhap vao nam trong pham vi menu.
         while (!isValid) {
             System.out.print(Message.PROMPT_MENU_CHOICE);
             rawInput = inputScanner.nextLine();
@@ -131,14 +131,14 @@ public class Main {
     }
 
     /**
-     * Repeatedly prompts until the user enters a non-empty string.
+     * Lap lai yeu cau nhap cho den khi nguoi dung nhap chuoi khong rong.
      */
     private String readNonEmptyString(Scanner inputScanner, String promptText) {
         String parsedText = "";
         String rawInput = "";
         boolean isValid = false;
 
-        // Loop until trimmed input contains at least one character.
+        // Lap cho den khi chuoi sau khi cat khoang trang co it nhat mot ky tu.
         while (!isValid) {
             System.out.print(promptText);
             rawInput = inputScanner.nextLine();
@@ -155,14 +155,14 @@ public class Main {
     }
 
     /**
-     * Repeatedly prompts until the user enters a finite number strictly greater than zero.
+     * Lap lai yeu cau nhap cho den khi nhan duoc so thuc huu han lon hon 0.
      */
     private double readPositiveDouble(Scanner inputScanner, String promptText) {
         double parsedValue = 0.0;
         String rawInput = "";
         boolean isValid = false;
 
-        // Loop until input parses as a positive floating-point number.
+        // Lap cho den khi chuoi nhap chuyen doi duoc thanh so thuc duong.
         while (!isValid) {
             System.out.print(promptText);
             rawInput = inputScanner.nextLine();

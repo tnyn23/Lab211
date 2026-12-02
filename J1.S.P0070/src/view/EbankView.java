@@ -8,30 +8,30 @@ public class EbankView {
     private LoginResponseDTO loginResponseDTO = null;
 
     /**
-     * Sets a plain text message to render and clears any previous DTO payload.
+     * Gan thong bao dang chuoi de hien thi va xoa DTO truoc do.
      */
     public void setDisplayMessage(String newDisplayMessage) {
-        // Assign message attribute and clear response DTO reference.
+        // Gan thuoc tinh thong bao va xoa tham chieu DTO phan hoi.
         this.displayMessage = newDisplayMessage;
         this.loginResponseDTO = null;
     }
 
     /**
-     * Sets a login response DTO to render and clears any plain text message.
+     * Gan LoginResponseDTO de hien thi va xoa thong bao dang chuoi.
      */
     public void setLoginResponseDTO(LoginResponseDTO newLoginResponseDTO) {
-        // Assign DTO attribute and clear plain text display buffer.
+        // Gan thuoc tinh DTO va xoa bo dem thong bao dang chuoi.
         this.loginResponseDTO = newLoginResponseDTO;
         this.displayMessage = "";
     }
 
     /**
-     * Builds the complete output with StringBuilder and prints once to console.
+     * Ghep toan bo noi dung bang StringBuilder va in ra console mot lan.
      */
     public void render() {
         StringBuilder outputBuilder = new StringBuilder();
 
-        // Format structured response DTO or fall back to plain display message.
+        // Dinh dang DTO phan hoi co cau truc hoac hien thi thong bao chuoi.
         if (this.loginResponseDTO != null) {
             outputBuilder.append(this.loginResponseDTO.getStatusMessage());
 
@@ -47,7 +47,7 @@ public class EbankView {
             outputBuilder.append(this.displayMessage);
         }
 
-        // Print the assembled output exactly once per workflow.
+        // In toan bo ket qua da ghep dung mot lan cho moi luong.
         System.out.println(outputBuilder.toString());
     }
 }

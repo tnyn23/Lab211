@@ -10,7 +10,7 @@ public final class Constants {
     public static final int MIN_AVAILABILITY = 0;
 
     /**
-     * Prevent instantiation of constant utility class.
+     * Ngan viec khoi tao doi tuong tu lop hang so.
      */
     private Constants() {
     }

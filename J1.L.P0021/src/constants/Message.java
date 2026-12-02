@@ -86,9 +86,9 @@ public final class Message {
             "Error: Student has multiple enrollments; specify target semester and course.";
 
     /**
-     * Prevents instantiation of this message constants class.
+     * Ngan khoi tao lop tien ich hang so thong bao.
      */
     private Message() {
-        // Utility class constructor intentionally kept private.
+        // Giu constructor private cho lop tien ich.
     }
 }

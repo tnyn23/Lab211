@@ -6,32 +6,32 @@ import java.util.Locale;
 public abstract class Shape {
 
     /**
-     * Calculates and returns the perimeter of the shape.
+     * Tinh va tra ve chu vi cua hinh.
      */
     public abstract double getPerimeter();
 
     /**
-     * Calculates and returns the area of the shape.
+     * Tinh va tra ve dien tich cua hinh.
      */
     public abstract double getArea();
 
     /**
-     * Returns the display name of the shape.
+     * Tra ve ten hien thi cua hinh.
      */
     public abstract String getShapeName();
 
     /**
-     * Builds a formatted summary of the shape's dimensions, area, and perimeter.
+     * Tao chuoi tom tat dinh dang gom kich thuoc, dien tich va chu vi.
      */
     public abstract String buildDetails();
 
     /**
-     * Formats a numeric measurement using a fixed two-decimal US locale pattern.
+     * Dinh dang gia tri so theo mau 2 chu so thap phan chuan Locale.US.
      */
     protected String formatMetric(double numericValue) {
         String formattedText = "";
 
-        // Format numeric measurement consistently across system locales.
+        // Dinh dang gia tri so nhat quan tren moi cau hinh locale he thong.
         formattedText = String.format(Locale.US, Constants.DOUBLE_FORMAT, numericValue);
         return formattedText;
     }

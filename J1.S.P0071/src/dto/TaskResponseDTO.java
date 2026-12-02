@@ -11,12 +11,12 @@ public class TaskResponseDTO {
     private String reviewer = "";
 
     /**
-     * Constructs a TaskResponseDTO with display fields for a single task.
+     * Khoi tao TaskResponseDTO voi cac truong hien thi cua mot cong viec.
      */
     public TaskResponseDTO(int newTaskId, String newRequirementName,
             String newTaskTypeName, String newFormattedDate, double newDuration,
             String newAssignee, String newReviewer) {
-        // Initialize task display attributes from mapped entity values.
+        // Khoi tao cac thuoc tinh hien thi tu du lieu thuc the da anh xa.
         this.taskId = newTaskId;
         this.requirementName = newRequirementName;
         this.taskTypeName = newTaskTypeName;
@@ -27,60 +27,60 @@ public class TaskResponseDTO {
     }
 
     /**
-     * Returns the task Id for display.
+     * Tra ve ma Id cong viec de hien thi.
      */
     public int getTaskId() {
         return this.taskId;
     }
 
     /**
-     * Returns the requirement name for display.
+     * Tra ve ten yeu cau de hien thi.
      */
     public String getRequirementName() {
         return this.requirementName;
     }
 
     /**
-     * Returns the readable task type name for display.
+     * Tra ve ten loai cong viec de hien thi.
      */
     public String getTaskTypeName() {
         return this.taskTypeName;
     }
 
     /**
-     * Returns the formatted dd-MM-yyyy task date.
+     * Tra ve ngay cong viec dinh dang dd-MM-yyyy.
      */
     public String getFormattedDate() {
         return this.formattedDate;
     }
 
     /**
-     * Returns the total task duration in hours.
+     * Tra ve tong thoi luong cong viec tinh theo gio.
      */
     public double getDuration() {
         return this.duration;
     }
 
     /**
-     * Returns the assignee name for display.
+     * Tra ve ten nguoi phu trach de hien thi.
      */
     public String getAssignee() {
         return this.assignee;
     }
 
     /**
-     * Returns the reviewer name for display.
+     * Tra ve ten nguoi kiem duyet de hien thi.
      */
     public String getReviewer() {
         return this.reviewer;
     }
 
     /**
-     * Formats the task response as a single aligned table row.
+     * Dinh dang DTO thanh mot dong can le trong bang.
      */
     @Override
     public String toString() {
-        // Format display columns matching Message.HEADER_LIST.
+        // Dinh dang cac cot hien thi khop voi Message.HEADER_LIST.
         return String.format(
                 "%-4d %-18s %-10s %-12s %-6.1f %-14s %-14s",
                 this.taskId,

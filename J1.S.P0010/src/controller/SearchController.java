@@ -13,31 +13,31 @@ public class SearchController {
     private final SearchView searchView;
 
     /**
-     * Constructs SearchController with default Repository, Service, and View.
+     * Khoi tao SearchController voi Repository, Service va View mac dinh.
      */
     public SearchController() {
         this(new SearchService(new ArrayRepository()), new SearchView());
     }
 
     /**
-     * Constructs SearchController with injected Service and View dependencies.
+     * Khoi tao SearchController voi Service va View duoc truyen vao.
      */
     public SearchController(ISearchService newSearchService, SearchView newSearchView) {
-        // Store injected service and view instances.
+        // Luu tham chieu service va view duoc truyen vao.
         this.searchService = newSearchService;
         this.searchView = newSearchView;
     }
 
     /**
-     * Runs array generation, Linear Search, and single-pass view rendering.
+     * Thuc hien tao mang, tim kiem tuyen tinh va hien thi ket qua mot lan.
      */
     public void processLinearSearch(SearchRequestDTO requestDto) {
         SearchResponseDTO responseDto = null;
 
-        // Delegate search workflow to service and receive response DTO.
+        // Goi service thuc hien quy trinh tim kiem va nhan response DTO.
         responseDto = this.searchService.processSearch(requestDto);
 
-        // Pass response DTO to view attribute and render exactly once.
+        // Truyen response DTO qua thuoc tinh cua view va hien thi dung mot lan.
         this.searchView.setResponseDto(responseDto);
         this.searchView.render();
     }

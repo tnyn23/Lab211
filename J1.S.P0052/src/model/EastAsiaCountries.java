@@ -8,51 +8,51 @@ public class EastAsiaCountries extends Country implements Comparable<EastAsiaCou
     private String countryTerrain;
 
     /**
-     * Constructs an EastAsiaCountries instance with default empty attributes.
+     * Khoi tao EastAsiaCountries voi cac thuoc tinh mac dinh rong.
      */
     public EastAsiaCountries() {
-        // Delegate base field initialization to Country superclass.
+        // Goi constructor lop cha Country de khoi tao cac truong co ban.
         super();
         this.countryTerrain = "";
     }
 
     /**
-     * Constructs an EastAsiaCountries instance with code, name, area, and terrain.
+     * Khoi tao EastAsiaCountries voi ma, ten, dien tich va dia hinh.
      */
     public EastAsiaCountries(
             String newCountryCode,
             String newCountryName,
             double newTotalArea,
             String newCountryTerrain) {
-        // Initialize inherited country attributes and East Asia terrain field.
+        // Khoi tao cac thuoc tinh ke thua va truong dia hinh Dong A.
         super(newCountryCode, newCountryName, newTotalArea);
         this.countryTerrain = newCountryTerrain;
     }
 
     /**
-     * Returns the terrain description of the country.
+     * Tra ve mo ta dia hinh cua quoc gia.
      */
     public String getCountryTerrain() {
-        // Return stored country terrain.
+        // Tra ve dia hinh quoc gia da luu.
         return this.countryTerrain;
     }
 
     /**
-     * Updates the terrain description of the country.
+     * Cap nhat mo ta dia hinh cua quoc gia.
      */
     public void setCountryTerrain(String newCountryTerrain) {
-        // Assign updated country terrain.
+        // Gan dia hinh quoc gia moi.
         this.countryTerrain = newCountryTerrain;
     }
 
     /**
-     * Compares two countries ascending by name (case-insensitive), then by code.
+     * So sanh hai quoc gia tang dan theo ten (khong phan biet hoa thuong), sau do theo ma.
      */
     @Override
     public int compareTo(EastAsiaCountries otherCountry) {
         int nameComparison = 0;
 
-        // Compare country names case-insensitively first.
+        // So sanh ten quoc gia khong phan biet hoa thuong truoc.
         nameComparison = this.getCountryName()
                 .compareToIgnoreCase(otherCountry.getCountryName());
 
@@ -60,18 +60,18 @@ public class EastAsiaCountries extends Country implements Comparable<EastAsiaCou
             return nameComparison;
         }
 
-        // Break ties deterministically by country code.
+        // Phan dinh thu tu on dinh theo ma quoc gia khi trung ten.
         return this.getCountryCode().compareToIgnoreCase(otherCountry.getCountryCode());
     }
 
     /**
-     * Formats all East Asia country columns including terrain.
+     * Dinh dang tat ca cac cot thong tin quoc gia Dong A bao gom dia hinh.
      */
     @Override
     public String toString() {
         String formattedLine = "";
 
-        // Format code, name, total area, and terrain using shared table pattern.
+        // Dinh dang ma, ten, tong dien tich va dia hinh theo mau bang chung.
         formattedLine = String.format(
                 Locale.US,
                 Constants.TABLE_ROW_FORMAT,

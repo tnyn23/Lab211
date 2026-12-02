@@ -8,7 +8,7 @@ public final class Constants {
     public static final int NOT_FOUND_INDEX = -1;
 
     /**
-     * Prevent instantiation of constant utility class.
+     * Ngan viec khoi tao doi tuong tu lop hang so.
      */
     private Constants() {
     }

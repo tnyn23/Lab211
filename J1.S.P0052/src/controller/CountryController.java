@@ -17,30 +17,30 @@ public class CountryController {
     private final CountryView countryView;
 
     /**
-     * Constructs a CountryController with default service, repository, and view instances.
+     * Khoi tao CountryController voi service, repository va view mac dinh.
      */
     public CountryController() {
-        // Wire default service and view dependencies for standalone execution.
+        // Gan cac phu thuoc service va view mac dinh cho luong chay doc lap.
         this.countryService = new CountryService(new CountryRepository());
         this.countryView = new CountryView();
     }
 
     /**
-     * Constructs a CountryController with injected service and view dependencies.
+     * Khoi tao CountryController voi service va view truyen tu ben ngoai.
      */
     public CountryController(ICountryService newCountryService, CountryView newCountryView) {
-        // Store externally provided service and view instances.
+        // Luu cac doi tuong service va view duoc tiem tu ben ngoai.
         this.countryService = newCountryService;
         this.countryView = newCountryView;
     }
 
     /**
-     * Processes adding a new country and renders the status message once.
+     * Xu ly them quoc gia moi va hien thi thong bao ket qua mot lan.
      */
     public void handleAddCountry(CountryRequestDTO inputDto) {
         String outcomeMessage = "";
 
-        // Delegate country creation to service and capture validation outcome.
+        // Chuyen nghiep vu them quoc gia cho service va bat ket qua kiem tra.
         try {
             this.countryService.addCountry(inputDto);
             outcomeMessage = Message.SUCCESS_ADD_COUNTRY;
@@ -48,44 +48,44 @@ public class CountryController {
             outcomeMessage = ex.getMessage();
         }
 
-        // Update view via setters and render exactly once.
+        // Cap nhat du lieu cho view qua setter va hien thi duy nhat mot lan.
         this.countryView.setCountryResponseList(new ArrayList<>());
         this.countryView.setStatusMessage(outcomeMessage);
         this.countryView.render();
     }
 
     /**
-     * Retrieves all entered countries in insertion order and renders once.
+     * Lay tat ca quoc gia theo thu tu nhap va hien thi mot lan.
      */
     public void handleDisplayAllCountries() {
         List<CountryResponseDTO> countryList = this.countryService.getAllCountryList();
         String outcomeMessage = "";
 
-        // Prepare empty-list notice when no countries have been entered yet.
+        // Chuan bi thong bao danh sach rong khi chua co quoc gia nao.
         if (countryList.isEmpty()) {
             outcomeMessage = Message.INFO_EMPTY_LIST;
         }
 
-        // Update view via setters and render exactly once.
+        // Cap nhat du lieu cho view qua setter va hien thi duy nhat mot lan.
         this.countryView.setCountryResponseList(countryList);
         this.countryView.setStatusMessage(outcomeMessage);
         this.countryView.render();
     }
 
     /**
-     * Searches countries by name keyword and renders matched rows or notice once.
+     * Tim quoc gia theo tu khoa ten va hien thi ket qua hoac thong bao mot lan.
      */
     public void handleSearchCountryByName(CountryRequestDTO inputDto) {
         List<CountryResponseDTO> matchedCountryList = new ArrayList<>();
         String outcomeMessage = "";
         String keyword = "";
 
-        // Extract search keyword safely when request DTO is provided.
+        // Trich xuat tu khoa tim kiem an toan khi request DTO khac null.
         if (inputDto != null) {
             keyword = inputDto.getSearchKeyword();
         }
 
-        // Execute search and map empty result or business error to status message.
+        // Thuc hien tim kiem va anh xa ket qua rong hoac loi nghiep vu sang thong bao.
         try {
             matchedCountryList = this.countryService.searchCountryListByName(keyword);
 
@@ -97,26 +97,26 @@ public class CountryController {
             outcomeMessage = ex.getMessage();
         }
 
-        // Update view via setters and render exactly once.
+        // Cap nhat du lieu cho view qua setter va hien thi duy nhat mot lan.
         this.countryView.setCountryResponseList(matchedCountryList);
         this.countryView.setStatusMessage(outcomeMessage);
         this.countryView.render();
     }
 
     /**
-     * Retrieves all countries sorted ascending by name and renders once.
+     * Lay danh sach quoc gia sap xep tang dan theo ten va hien thi mot lan.
      */
     public void handleDisplaySortedCountries() {
         List<CountryResponseDTO> sortedCountryList =
                 this.countryService.getSortedCountryListByName();
         String outcomeMessage = "";
 
-        // Prepare empty-list notice when no countries exist to sort.
+        // Chuan bi thong bao danh sach rong khi chua co du lieu de sap xep.
         if (sortedCountryList.isEmpty()) {
             outcomeMessage = Message.INFO_EMPTY_LIST;
         }
 
-        // Update view via setters and render exactly once.
+        // Cap nhat du lieu cho view qua setter va hien thi duy nhat mot lan.
         this.countryView.setCountryResponseList(sortedCountryList);
         this.countryView.setStatusMessage(outcomeMessage);
         this.countryView.render();

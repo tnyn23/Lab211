@@ -3,12 +3,12 @@ package repository;
 public interface IArrayRepository {
 
     /**
-     * Saves the generated integer array inside the repository.
+     * Luu mang so nguyen da sinh vao repository.
      */
     void saveNumberArray(int [] newNumberArray);
 
     /**
-     * Retrieves a copy of the stored integer array.
+     * Lay ban sao cua mang so nguyen dang luu tru.
      */
     int [] findNumberArray();
 }

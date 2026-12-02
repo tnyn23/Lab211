@@ -8,23 +8,23 @@ import java.util.List;
 public interface ICountryService {
 
     /**
-     * Validates business rules and stores a new East Asia country.
+     * Kiem tra quy tac nghiep vu va luu mot quoc gia Dong A moi.
      */
     void addCountry(CountryRequestDTO requestDto) throws CountryBusinessException;
 
     /**
-     * Retrieves all entered countries in their original insertion order.
+     * Lay tat ca quoc gia da nhap theo thu tu ban dau.
      */
     List<CountryResponseDTO> getAllCountryList();
 
     /**
-     * Searches countries whose name contains the given keyword (case-insensitive).
+     * Tim kiem cac quoc gia co ten chua tu khoa khong phan biet hoa thuong.
      */
     List<CountryResponseDTO> searchCountryListByName(String rawKeyword)
             throws CountryBusinessException;
 
     /**
-     * Returns all countries sorted ascending by name without mutating repository order.
+     * Tra ve danh sach quoc gia sap xep tang dan theo ten ma khong doi thu tu goc.
      */
     List<CountryResponseDTO> getSortedCountryListByName();
 }

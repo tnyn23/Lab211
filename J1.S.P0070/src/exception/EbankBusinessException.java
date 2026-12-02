@@ -5,10 +5,10 @@ public class EbankBusinessException extends Exception {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Constructs an EbankBusinessException with the given error message.
+     * Khoi tao EbankBusinessException voi thong bao loi da cho.
      */
     public EbankBusinessException(String errorMessage) {
-        // Forward business error description to Exception base class.
+        // Chuyen thong bao loi nghiep vu len lop cha Exception.
         super(errorMessage);
     }
 }

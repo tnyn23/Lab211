@@ -12,17 +12,17 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Application entry point for the Shape Calculator program.
+     * Diem vao chuong trinh tinh toan cac hinh hoc.
      */
     public static void main(String [] argsArray) {
         Main app = new Main();
 
-        // Start instance workflow to avoid static state fields in Main.
+        // Chay luong doi tuong de tranh dung bien static trong Main.
         app.run();
     }
 
     /**
-     * Collects shape inputs from the user and delegates calculation once to the controller.
+     * Doc kich thuoc cac hinh tu nguoi dung va goi controller tinh toan mot lan.
      */
     private void run() {
         ShapeController shapeController = new ShapeController();
@@ -32,11 +32,11 @@ public class Main {
         double [] triangleSideArray = new double [Constants.TRIANGLE_SIDE_COUNT];
         ShapeRequestDTO requestDto = null;
 
-        // Open Scanner with try-with-resources to guarantee resource cleanup.
+        // Mo Scanner bang try-with-resources de dam bao dong tai nguyen.
         try (Scanner inputScanner = new Scanner(System.in)) {
             System.out.println(Message.PROGRAM_HEADER);
 
-            // Read validated dimensions for rectangle, circle, and triangle.
+            // Doc kich thuoc hop le cho hinh chu nhat, hinh tron va tam giac.
             rectangleWidth = this.readPositiveDouble(
                     inputScanner,
                     Message.PROMPT_RECTANGLE_WIDTH);
@@ -48,7 +48,7 @@ public class Main {
                     Message.PROMPT_CIRCLE_RADIUS);
             triangleSideArray = this.readValidTriangleSides(inputScanner);
 
-            // Pack all inputs into request DTO and invoke controller exactly once.
+            // Dong goi du lieu vao request DTO va goi controller dung mot lan.
             requestDto = new ShapeRequestDTO(
                     rectangleWidth,
                     rectangleLength,
@@ -61,14 +61,14 @@ public class Main {
     }
 
     /**
-     * Repeatedly prompts until the user enters a valid positive double.
+     * Lap lai yeu cau nhap cho den khi nguoi dung nhap so thuc duong hop le.
      */
     private double readPositiveDouble(Scanner inputScanner, String promptText) {
         double parsedValue = 0.0;
         String rawInput = "";
         boolean isValid = false;
 
-        // Loop until input parses as a finite number strictly greater than zero.
+        // Lap cho den khi dau vao la so thuc huu han lon hon 0.
         while (!isValid) {
             System.out.print(promptText);
             rawInput = inputScanner.nextLine();
@@ -85,7 +85,7 @@ public class Main {
     }
 
     /**
-     * Repeatedly prompts for three triangle sides until triangle inequality is satisfied.
+     * Lap lai nhap ba canh tam giac cho den khi thoa bat dang thuc tam giac.
      */
     private double [] readValidTriangleSides(Scanner inputScanner) {
         double [] sideArray = new double [Constants.TRIANGLE_SIDE_COUNT];
@@ -94,7 +94,7 @@ public class Main {
         double sideC = 0.0;
         boolean isValidTriangle = false;
 
-        // Re-prompt all three sides whenever triangle inequality fails.
+        // Yeu cau nhap lai ca ba canh neu vi pham bat dang thuc tam giac.
         while (!isValidTriangle) {
             sideA = this.readPositiveDouble(inputScanner, Message.PROMPT_TRIANGLE_SIDE_A);
             sideB = this.readPositiveDouble(inputScanner, Message.PROMPT_TRIANGLE_SIDE_B);

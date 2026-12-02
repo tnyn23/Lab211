@@ -14,9 +14,9 @@ public final class Constants {
     public static final String ROW_FORMAT = "%-8s %-18s %-6d %-12.2f %-8s %s";
 
     /**
-     * Prevents instantiation of the constants utility class.
+     * Ngan khoi tao doi tuong cua lop tien ich hang so.
      */
     private Constants() {
-        // Utility class should not be instantiated.
+        // Khong cho phep khoi tao lop tien ich.
     }
 }

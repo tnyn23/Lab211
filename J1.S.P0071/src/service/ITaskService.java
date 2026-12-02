@@ -8,17 +8,17 @@ import java.util.List;
 public interface ITaskService {
 
     /**
-     * Validates business rules and adds a new task, returning its assigned Id.
+     * Kiem tra nghiep vu va them cong viec moi, tra ve ma Id duoc cap.
      */
     int addTask(TaskRequestDTO requestDto) throws TaskBusinessException;
 
     /**
-     * Deletes an existing task by Id or throws if not found.
+     * Xoa cong viec hien co theo Id hoac nem ngoai le neu khong tim thay.
      */
     void deleteTaskById(int targetId) throws TaskBusinessException;
 
     /**
-     * Retrieves all stored tasks mapped to TaskResponseDTO objects.
+     * Lay tat ca cong viec da anh xa sang danh sach TaskResponseDTO.
      */
     List<TaskResponseDTO> getAllTaskList();
 }

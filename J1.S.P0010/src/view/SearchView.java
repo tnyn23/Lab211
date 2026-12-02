@@ -9,33 +9,33 @@ public class SearchView {
     private SearchResponseDTO responseDto = null;
 
     /**
-     * Sets the search response DTO to be rendered by the view.
+     * Gan SearchResponseDTO de view hien thi.
      */
     public void setResponseDto(SearchResponseDTO newResponseDto) {
-        // Receive response DTO through class attribute instead of render param.
+        // Nhan response DTO qua thuoc tinh cua lop thay vi tham so render.
         this.responseDto = newResponseDto;
     }
 
     /**
-     * Builds the complete search output with StringBuilder and renders once.
+     * Ghep toan bo ket qua tim kiem bang StringBuilder va in ra mot lan.
      */
     public void render() {
         StringBuilder outputBuilder = new StringBuilder();
         int foundIndex = Constants.NOT_FOUND_INDEX;
 
-        // Guard against rendering before a response DTO is provided.
+        // Khong hien thi neu chua co response DTO.
         if (this.responseDto == null) {
             return;
         }
 
         foundIndex = this.responseDto.getFoundIndex();
 
-        // Build array display line using StringBuilder.
+        // Tao dong hien thi mang bang StringBuilder.
         outputBuilder.append(Message.LABEL_ARRAY);
         outputBuilder.append(this.formatArray(this.responseDto.getNumberArray()));
         outputBuilder.append("\n");
 
-        // Append search result message depending on whether value was found.
+        // Noi thong bao ket qua tuy theo co tim thay gia tri hay khong.
         if (foundIndex == Constants.NOT_FOUND_INDEX) {
             outputBuilder.append(Message.RESULT_NOT_FOUND);
         } else {
@@ -45,30 +45,30 @@ public class SearchView {
             outputBuilder.append(foundIndex);
         }
 
-        // Print the complete output exactly once.
+        // In toan bo ket qua dung mot lan duy nhat.
         System.out.println(outputBuilder.toString());
     }
 
     /**
-     * Formats an integer array into a bracketed string using StringBuilder.
+     * Dinh dang mang so nguyen thanh chuoi trong ngoac vuong bang StringBuilder.
      */
     private String formatArray(int [] sourceArray) {
         StringBuilder resultBuilder = new StringBuilder();
 
-        // Append opening bracket.
+        // Them dau ngoac vuong mo.
         resultBuilder.append("[");
 
-        // Append elements separated by a comma and space.
+        // Noi cac phan tu ngan cach bang dau phay va khoang trang.
         for (int index = 0; index < sourceArray.length; index++) {
             resultBuilder.append(sourceArray[index]);
 
-            // Insert separator between adjacent elements.
+            // Chen dau ngan cach giua cac phan tu lien ke.
             if (index < (sourceArray.length - 1)) {
                 resultBuilder.append(", ");
             }
         }
 
-        // Append closing bracket.
+        // Them dau ngoac vuong dong.
         resultBuilder.append("]");
 
         return resultBuilder.toString();

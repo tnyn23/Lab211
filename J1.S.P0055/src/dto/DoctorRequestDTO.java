@@ -9,83 +9,83 @@ public class DoctorRequestDTO {
     private String searchText = "";
 
     /**
-     * Constructs an empty DoctorRequestDTO instance.
+     * Khoi tao mot doi tuong DoctorRequestDTO rong.
      */
     public DoctorRequestDTO() {
     }
 
     /**
-     * Returns the doctor code carried by this request DTO.
+     * Tra ve ma bac si trong request DTO.
      */
     public String getCode() {
         return this.code;
     }
 
     /**
-     * Sets the doctor code in this request DTO.
+     * Gan ma bac si cho request DTO.
      */
     public void setCode(String newCode) {
-        // Store doctor code input.
+        // Luu ma bac si nguoi dung nhap.
         this.code = newCode;
     }
 
     /**
-     * Returns the doctor name carried by this request DTO.
+     * Tra ve ten bac si trong request DTO.
      */
     public String getName() {
         return this.name;
     }
 
     /**
-     * Sets the doctor name in this request DTO.
+     * Gan ten bac si cho request DTO.
      */
     public void setName(String newName) {
-        // Store doctor name input.
+        // Luu ten bac si nguoi dung nhap.
         this.name = newName;
     }
 
     /**
-     * Returns the specialization carried by this request DTO.
+     * Tra ve chuyen khoa trong request DTO.
      */
     public String getSpecialization() {
         return this.specialization;
     }
 
     /**
-     * Sets the specialization in this request DTO.
+     * Gan chuyen khoa cho request DTO.
      */
     public void setSpecialization(String newSpecialization) {
-        // Store specialization input.
+        // Luu chuyen khoa nguoi dung nhap.
         this.specialization = newSpecialization;
     }
 
     /**
-     * Returns the availability value, or null when unchanged during update.
+     * Tra ve so ca truc, hoac null neu giu nguyen khi cap nhat.
      */
     public Integer getAvailability() {
         return this.availability;
     }
 
     /**
-     * Sets the availability value in this request DTO.
+     * Gan so ca truc cho request DTO.
      */
     public void setAvailability(Integer newAvailability) {
-        // Store availability input (null allowed for optional update).
+        // Luu so ca truc (cho phep null khi cap nhat khong doi).
         this.availability = newAvailability;
     }
 
     /**
-     * Returns the keyword used for searching doctors.
+     * Tra ve tu khoa dung de tim kiem bac si.
      */
     public String getSearchText() {
         return this.searchText;
     }
 
     /**
-     * Sets the keyword used for searching doctors.
+     * Gan tu khoa tim kiem bac si cho request DTO.
      */
     public void setSearchText(String newSearchText) {
-        // Store search keyword input.
+        // Luu tu khoa tim kiem nguoi dung nhap.
         this.searchText = newSearchText;
     }
 }

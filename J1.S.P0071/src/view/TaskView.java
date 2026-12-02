@@ -10,28 +10,28 @@ public class TaskView {
     private String statusMessage = "";
 
     /**
-     * Sets the list of TaskResponseDTO items via class attribute.
+     * Gan danh sach TaskResponseDTO thong qua thuoc tinh cua lop.
      */
     public void setTaskResponseList(List<TaskResponseDTO> newTaskResponseList) {
-        // Receive response list through class field instead of render param.
+        // Nhan danh sach DTO qua thuoc tinh thay vi tham so ham render.
         this.taskResponseList = newTaskResponseList;
     }
 
     /**
-     * Sets the status or error message via class attribute.
+     * Gan thong bao trang thai hoac loi thong qua thuoc tinh cua lop.
      */
     public void setStatusMessage(String newStatusMessage) {
-        // Receive status message through class field instead of render param.
+        // Nhan thong bao trang thai qua thuoc tinh thay vi tham so ham render.
         this.statusMessage = newStatusMessage;
     }
 
     /**
-     * Builds output with StringBuilder and renders once to the console.
+     * Ghep noi dung bang StringBuilder va in ra man hinh dung mot lan.
      */
     public void render() {
         StringBuilder outputBuilder = new StringBuilder();
 
-        // Render status message when set, otherwise render task table.
+        // Hien thi thong bao neu co, nguoc lai hien thi bang cong viec.
         if ((this.statusMessage != null) && !this.statusMessage.isEmpty()) {
             outputBuilder.append(this.statusMessage);
         } else if ((this.taskResponseList == null) || this.taskResponseList.isEmpty()) {
@@ -39,14 +39,14 @@ public class TaskView {
         } else {
             outputBuilder.append(Message.HEADER_LIST);
 
-            // Append each formatted task response row on its own line.
+            // Noi tung dong DTO cong viec da dinh dang tren dong rieng.
             for (TaskResponseDTO currentTask : this.taskResponseList) {
                 outputBuilder.append("\n");
                 outputBuilder.append(currentTask.toString());
             }
         }
 
-        // Output the complete view content exactly once.
+        // Xuat toan bo noi dung view ra console dung mot lan.
         System.out.println(outputBuilder.toString());
     }
 }

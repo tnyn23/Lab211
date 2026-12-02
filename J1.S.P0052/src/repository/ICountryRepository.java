@@ -6,22 +6,22 @@ import model.EastAsiaCountries;
 public interface ICountryRepository {
 
     /**
-     * Stores an East Asia country entry in the repository.
+     * Luu mot ban ghi quoc gia Dong A vao repository.
      */
     void saveCountry(EastAsiaCountries newCountry);
 
     /**
-     * Returns all stored East Asia countries in insertion order.
+     * Tra ve tat ca quoc gia Dong A da luu theo thu tu nhap.
      */
     List<EastAsiaCountries> findAllCountryList();
 
     /**
-     * Checks whether a country with the given code already exists (case-insensitive).
+     * Kiem tra ma quoc gia co bi trung khong phan biet hoa thuong hay khong.
      */
     boolean existsByCodeIgnoreCase(String targetCode);
 
     /**
-     * Returns the total number of stored countries.
+     * Tra ve tong so luong quoc gia da luu tru.
      */
     int countCountries();
 }

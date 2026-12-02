@@ -38,7 +38,7 @@ public final class Message {
     public static final String SUCCESS_DELETE = "Task deleted successfully.";
 
     /**
-     * Prevent instantiation of message utility class.
+     * Ngan khoi tao lop tien ich thong bao.
      */
     private Message() {
     }

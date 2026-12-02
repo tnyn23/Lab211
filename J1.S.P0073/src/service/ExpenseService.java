@@ -16,15 +16,15 @@ public class ExpenseService implements IExpenseService {
     private final IExpenseRepository expenseRepository;
 
     /**
-     * Constructs ExpenseService with the required repository dependency.
+     * Khoi tao ExpenseService voi phu thuoc repository bat buoc.
      */
     public ExpenseService(IExpenseRepository newExpenseRepository) {
-        // Store injected repository reference.
+        // Luu tham chieu repository duoc tiem vao.
         this.expenseRepository = newExpenseRepository;
     }
 
     /**
-     * Validates business rules, saves a new expense, and returns its ResponseDTO.
+     * Kiem tra quy tac nghiep vu, luu chi phi moi va tra ve ResponseDTO.
      */
     @Override
     public ExpenseResponseDTO addExpense(ExpenseRequestDTO requestDto)
@@ -33,30 +33,30 @@ public class ExpenseService implements IExpenseService {
         Expense createdExpense = null;
         ExpenseResponseDTO responseDto = null;
 
-        // Guard against null request DTO.
+        // Chan RequestDTO bi null.
         if (requestDto == null) {
             throw new ExpenseBusinessException(Message.ERROR_NULL_REQUEST);
         }
 
-        // Guard against missing date.
+        // Chan truong hop thieu ngay chi phi.
         if (requestDto.getExpenseDate() == null) {
             throw new ExpenseBusinessException(Message.ERROR_DATE);
         }
 
-        // Guard against non-positive expense amount.
+        // Chan so tien chi phi khong duong hoac khong huu han.
         if (Double.isNaN(requestDto.getAmount())
                 || Double.isInfinite(requestDto.getAmount())
                 || (requestDto.getAmount() <= Constants.MIN_AMOUNT)) {
             throw new ExpenseBusinessException(Message.ERROR_AMOUNT_POSITIVE);
         }
 
-        // Guard against empty expense content.
+        // Chan noi dung chi phi bi rong.
         if ((requestDto.getContent() == null)
                 || requestDto.getContent().trim().isEmpty()) {
             throw new ExpenseBusinessException(Message.ERROR_EMPTY);
         }
 
-        // Generate unique Id, persist entity, and map to ResponseDTO.
+        // Sinh Id duy nhat, luu entity va chuyen sang ResponseDTO.
         nextExpenseId = this.expenseRepository.generateNextId();
         createdExpense = new Expense(
                 nextExpenseId,
@@ -76,7 +76,7 @@ public class ExpenseService implements IExpenseService {
     }
 
     /**
-     * Loads all expenses, maps them to ResponseDTOs, and computes total amount.
+     * Tai tat ca chi phi, chuyen sang ResponseDTO va tinh tong so tien.
      */
     @Override
     public ExpenseSummaryResponseDTO getAllExpenses() {
@@ -84,7 +84,7 @@ public class ExpenseService implements IExpenseService {
         List<ExpenseResponseDTO> responseList = new ArrayList<>();
         double totalAmount = Constants.INITIAL_TOTAL;
 
-        // Convert each entity to DTO and accumulate total spending.
+        // Chuyen tung entity sang DTO va cong don tong chi phi.
         for (Expense currentExpense : storedExpenseList) {
             ExpenseResponseDTO currentDto = new ExpenseResponseDTO(
                     currentExpense.getExpenseId(),
@@ -100,19 +100,19 @@ public class ExpenseService implements IExpenseService {
     }
 
     /**
-     * Deletes an expense by Id or throws ExpenseBusinessException when not found.
+     * Xoa chi phi theo Id hoac nem ExpenseBusinessException neu khong tim thay.
      */
     @Override
     public void deleteExpense(ExpenseRequestDTO requestDto)
             throws ExpenseBusinessException {
         boolean isDeleted = false;
 
-        // Guard against null delete request.
+        // Chan yeu cau xoa bi null.
         if (requestDto == null) {
             throw new ExpenseBusinessException(Message.ERROR_NULL_REQUEST);
         }
 
-        // Attempt deletion in repository and fail if Id does not exist.
+        // Thuc hien xoa trong repository va bao loi neu Id khong ton tai.
         isDeleted = this.expenseRepository.deleteById(requestDto.getExpenseId());
 
         if (!isDeleted) {

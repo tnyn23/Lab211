@@ -6,38 +6,38 @@ public class SearchRequestDTO {
     private int searchValue = 0;
 
     /**
-     * Constructs an empty SearchRequestDTO instance.
+     * Khoi tao mot doi tuong SearchRequestDTO rong.
      */
     public SearchRequestDTO() {
     }
 
     /**
-     * Returns the requested array size.
+     * Tra ve kich thuoc mang nguoi dung yeu cau.
      */
     public int getArraySize() {
         return this.arraySize;
     }
 
     /**
-     * Sets the requested array size.
+     * Gan kich thuoc mang cho request DTO.
      */
     public void setArraySize(int newArraySize) {
-        // Assign validated array size to request DTO.
+        // Gan kich thuoc mang da kiem tra hop le vao request DTO.
         this.arraySize = newArraySize;
     }
 
     /**
-     * Returns the target integer value to search for.
+     * Tra ve gia tri so nguyen can tim kiem.
      */
     public int getSearchValue() {
         return this.searchValue;
     }
 
     /**
-     * Sets the target integer value to search for.
+     * Gan gia tri so nguyen can tim kiem cho request DTO.
      */
     public void setSearchValue(int newSearchValue) {
-        // Assign validated search value to request DTO.
+        // Gan gia tri tim kiem da kiem tra hop le vao request DTO.
         this.searchValue = newSearchValue;
     }
 }

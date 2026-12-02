@@ -17,7 +17,7 @@ public final class Constants {
     public static final String DISPLAY_DATE_PATTERN = "dd-MM-yyyy";
 
     /**
-     * Prevent instantiation of constant utility class.
+     * Ngan khoi tao lop tien ich hang so.
      */
     private Constants() {
     }

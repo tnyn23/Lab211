@@ -13,16 +13,16 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Entry point running the Worker Management menu loop.
+     * Diem vao chinh chay vong lap menu chuong trinh Worker Management.
      */
     public static void main(String [] argsArray) {
         WorkerController workerController = new WorkerController();
         int menuChoice = 0;
 
-        // Open Scanner with try-with-resources to guarantee cleanup.
+        // Mo Scanner bang try-with-resources de dam bao giai phong tai nguyen.
         try (Scanner inputScanner = new Scanner(System.in)) {
 
-            // Repeat menu loop until user selects Exit.
+            // Lap menu cho den khi nguoi dung chon thoat.
             while (menuChoice != Constants.MENU_EXIT) {
                 System.out.println(Message.MAIN_MENU);
                 menuChoice = Main.readIntInRange(
@@ -31,7 +31,7 @@ public class Main {
                         Constants.MENU_EXIT
                 );
 
-                // Dispatch each workflow to controller exactly once.
+                // Dieu huong moi luong nghiep vu den controller dung mot lan.
                 switch (menuChoice) {
                     case Constants.MENU_ADD_WORKER:
                         WorkerRequestDTO addWorkerDto =
@@ -67,7 +67,7 @@ public class Main {
     }
 
     /**
-     * Reads and validates inputs to construct an add-worker request DTO.
+     * Doc va kiem tra du lieu dau vao de tao RequestDTO them cong nhan.
      */
     private static WorkerRequestDTO readAddWorkerRequest(Scanner inputScanner) {
         WorkerRequestDTO requestDto = new WorkerRequestDTO();
@@ -77,7 +77,7 @@ public class Main {
         double workerSalary = 0.0;
         String workLocation = "";
 
-        // Print section header and read validated worker attributes.
+        // In tieu de chuc nang va doc cac thuoc tinh cong nhan da kiem tra.
         System.out.println(Message.HEADER_ADD);
         workerId = Main.readNonEmptyText(inputScanner, Message.PROMPT_ID);
         workerName = Main.readNonEmptyText(inputScanner, Message.PROMPT_NAME);
@@ -85,7 +85,7 @@ public class Main {
         workerSalary = Main.readPositiveDouble(inputScanner, Message.PROMPT_SALARY);
         workLocation = Main.readNonEmptyText(inputScanner, Message.PROMPT_LOCATION);
 
-        // Populate DTO before returning to caller.
+        // Dien du lieu vao DTO truoc khi tra ve cho ben goi.
         requestDto.setWorkerId(workerId);
         requestDto.setWorkerName(workerName);
         requestDto.setAge(workerAge);
@@ -96,7 +96,7 @@ public class Main {
     }
 
     /**
-     * Reads and validates inputs to construct a salary adjustment request DTO.
+     * Doc va kiem tra du lieu dau vao de tao RequestDTO dieu chinh luong.
      */
     private static SalaryAdjustRequestDTO readSalaryAdjustRequest(
             Scanner inputScanner,
@@ -106,7 +106,7 @@ public class Main {
         String workerId = "";
         double adjustAmount = 0.0;
 
-        // Print section header and read target Id and adjustment amount.
+        // In tieu de chuc nang va doc Id muc tieu cung so tien dieu chinh.
         System.out.println(sectionHeader);
         workerId = Main.readNonEmptyText(inputScanner, Message.PROMPT_ID);
         adjustAmount = Main.readPositiveDouble(
@@ -114,7 +114,7 @@ public class Main {
                 Message.PROMPT_ADJUST_AMOUNT
         );
 
-        // Populate DTO before returning to caller.
+        // Dien du lieu vao DTO truoc khi tra ve cho ben goi.
         requestDto.setWorkerId(workerId);
         requestDto.setAdjustAmount(adjustAmount);
 
@@ -122,14 +122,14 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a valid worker age in [18, 50].
+     * Lap cho den khi nguoi dung nhap tuoi cong nhan hop le trong [18, 50].
      */
     private static int readAgeInRange(Scanner inputScanner) {
         int resultAge = 0;
         boolean isValid = false;
         String rawInput = "";
 
-        // Repeat prompt until age is within [MIN_AGE, MAX_AGE].
+        // Lap yeu cau nhap cho den khi tuoi nam trong [MIN_AGE, MAX_AGE].
         while (!isValid) {
             System.out.println(Message.PROMPT_AGE);
             rawInput = inputScanner.nextLine();
@@ -150,7 +150,7 @@ public class Main {
     }
 
     /**
-     * Loops until user enters an integer within [minValue, maxValue].
+     * Lap cho den khi nguoi dung nhap so nguyen trong [minValue, maxValue].
      */
     private static int readIntInRange(
             Scanner inputScanner,
@@ -161,7 +161,7 @@ public class Main {
         boolean isValid = false;
         String rawInput = "";
 
-        // Retry reading until input parses inside allowed bounds.
+        // Nhap lai cho den khi gia tri nam trong pham vi cho phep.
         while (!isValid) {
             rawInput = inputScanner.nextLine();
 
@@ -177,7 +177,7 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a positive double value.
+     * Lap cho den khi nguoi dung nhap so thuc duong hop le.
      */
     private static double readPositiveDouble(
             Scanner inputScanner,
@@ -187,7 +187,7 @@ public class Main {
         boolean isValid = false;
         String rawInput = "";
 
-        // Retry reading until input parses as a positive number.
+        // Nhap lai cho den khi chuoi chuyen doi duoc thanh so duong.
         while (!isValid) {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();
@@ -204,7 +204,7 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a non-empty text value.
+     * Lap cho den khi nguoi dung nhap chuoi khong rong.
      */
     private static String readNonEmptyText(
             Scanner inputScanner,
@@ -214,7 +214,7 @@ public class Main {
         boolean isValid = false;
         String rawInput = "";
 
-        // Retry reading until a non-blank string is entered.
+        // Nhap lai cho den khi nhan duoc chuoi khong rong.
         while (!isValid) {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();

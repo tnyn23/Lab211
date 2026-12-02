@@ -8,11 +8,11 @@ public class DoctorResponseDTO {
     private int availability = 0;
 
     /**
-     * Constructs a DoctorResponseDTO with display fields for one doctor.
+     * Khoi tao DoctorResponseDTO voi cac truong hien thi cua mot bac si.
      */
     public DoctorResponseDTO(String newCode, String newName, String newSpecialization,
             int newAvailability) {
-        // Initialize response DTO display attributes.
+        // Khoi tao cac thuoc tinh hien thi cho response DTO.
         this.code = newCode;
         this.name = newName;
         this.specialization = newSpecialization;
@@ -20,39 +20,39 @@ public class DoctorResponseDTO {
     }
 
     /**
-     * Returns the doctor code for display.
+     * Tra ve ma bac si de hien thi.
      */
     public String getCode() {
         return this.code;
     }
 
     /**
-     * Returns the doctor name for display.
+     * Tra ve ten bac si de hien thi.
      */
     public String getName() {
         return this.name;
     }
 
     /**
-     * Returns the doctor specialization for display.
+     * Tra ve chuyen khoa bac si de hien thi.
      */
     public String getSpecialization() {
         return this.specialization;
     }
 
     /**
-     * Returns the doctor availability count for display.
+     * Tra ve so ca truc cua bac si de hien thi.
      */
     public int getAvailability() {
         return this.availability;
     }
 
     /**
-     * Formats the doctor response record as an aligned table row.
+     * Dinh dang ban ghi bac si thanh mot dong can le theo bang.
      */
     @Override
     public String toString() {
-        // Format fields to match Message.TABLE_HEADER column widths.
+        // Dinh dang cac truong khop voi do rong cot cua Message.TABLE_HEADER.
         return String.format(
                 "%-10s %-18s %-20s %-12d",
                 this.code,

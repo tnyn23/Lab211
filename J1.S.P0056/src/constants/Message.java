@@ -46,9 +46,9 @@ public final class Message {
     public static final String SUCCESS_DOWN_SALARY = "Decrease salary successfully.";
 
     /**
-     * Prevents instantiation of the message utility class.
+     * Ngan khoi tao doi tuong cua lop tien ich thong bao.
      */
     private Message() {
-        // Utility class should not be instantiated.
+        // Khong cho phep khoi tao lop tien ich.
     }
 }

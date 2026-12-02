@@ -19,15 +19,15 @@ public class ShapeService implements IShapeService {
     private final IShapeRepository shapeRepository;
 
     /**
-     * Constructs a ShapeService with the required repository dependency.
+     * Khoi tao ShapeService voi repository duoc truyen vao.
      */
     public ShapeService(IShapeRepository newShapeRepository) {
-        // Store injected repository reference.
+        // Luu tham chieu repository duoc truyen vao.
         this.shapeRepository = newShapeRepository;
     }
 
     /**
-     * Validates shape measurements, creates polymorphic shapes, and returns response DTOs.
+     * Kiem tra kich thuoc, tao cac hinh da hinh va tra ve danh sach response DTO.
      */
     @Override
     public List<ShapeResponseDTO> calculateAllShapes(ShapeRequestDTO requestDto)
@@ -38,13 +38,13 @@ public class ShapeService implements IShapeService {
         List<Shape> savedShapeList = null;
         List<ShapeResponseDTO> responseList = new ArrayList<>();
 
-        // Validate that the request payload and dimensions satisfy business rules.
+        // Kiem tra du lieu yeu cau va kich thuoc thoa quy tac nghiep vu.
         this.validateRequest(requestDto);
 
-        // Reset repository before saving the new batch of shapes.
+        // Xoa du lieu cu trong repository truoc khi luu lo hinh moi.
         this.shapeRepository.clearShapeList();
 
-        // Instantiate concrete shapes through the abstract Shape base type.
+        // Khoi tao cac hinh cu the thong qua kieu co so truu tuong Shape.
         rectangleShape = new Rectangle(
                 requestDto.getRectangleWidth(),
                 requestDto.getRectangleLength());
@@ -54,12 +54,12 @@ public class ShapeService implements IShapeService {
                 requestDto.getTriangleSideB(),
                 requestDto.getTriangleSideC());
 
-        // Persist each shape polymorphically in the repository.
+        // Luu tung hinh theo tinh da hinh vao repository.
         this.shapeRepository.saveShape(rectangleShape);
         this.shapeRepository.saveShape(circleShape);
         this.shapeRepository.saveShape(triangleShape);
 
-        // Convert stored shapes into response DTOs via polymorphic dispatch.
+        // Chuyen cac hinh da luu thanh response DTO bang goi phuong thuc da hinh.
         savedShapeList = this.shapeRepository.findAllShapeList();
         for (Shape currentShape : savedShapeList) {
             ShapeResponseDTO responseDto = new ShapeResponseDTO(
@@ -74,7 +74,7 @@ public class ShapeService implements IShapeService {
     }
 
     /**
-     * Verifies request presence, positive dimensions, and triangle inequality rules.
+     * Kiem tra request khac null, kich thuoc duong va bat dang thuc tam giac.
      */
     private void validateRequest(ShapeRequestDTO requestDto)
             throws ShapeBusinessException {
@@ -82,12 +82,12 @@ public class ShapeService implements IShapeService {
         boolean isCircleValid = false;
         boolean isTriangleValid = false;
 
-        // Guard against null request payload.
+        // Chan truong hop du lieu request la null.
         if (requestDto == null) {
             throw new ShapeBusinessException(Message.ERROR_NULL_REQUEST);
         }
 
-        // Check that rectangle and circle dimensions are finite and strictly positive.
+        // Kiem tra kich thuoc hinh chu nhat va hinh tron la so huu han lon hon 0.
         isRectangleValid = (!Double.isInfinite(requestDto.getRectangleWidth()))
                 && (!Double.isInfinite(requestDto.getRectangleLength()))
                 && (requestDto.getRectangleWidth() > Constants.MIN_POSITIVE_VALUE)
@@ -99,7 +99,7 @@ public class ShapeService implements IShapeService {
             throw new ShapeBusinessException(Message.ERROR_POSITIVE);
         }
 
-        // Check that triangle sides are positive and satisfy triangle inequality.
+        // Kiem tra ba canh tam giac duong va thoa bat dang thuc tam giac.
         isTriangleValid = Validation.isValidTriangle(
                 requestDto.getTriangleSideA(),
                 requestDto.getTriangleSideB(),

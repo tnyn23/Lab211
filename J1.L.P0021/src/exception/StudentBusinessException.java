@@ -5,10 +5,10 @@ public class StudentBusinessException extends Exception {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Constructs a StudentBusinessException with the given error message.
+     * Khoi tao StudentBusinessException voi thong bao loi da cho.
      */
     public StudentBusinessException(String errorMessage) {
-        // Forward business rule violation message to Exception base class.
+        // Chuyen thong bao vi pham nghiep vu len lop cha Exception.
         super(errorMessage);
     }
 }

@@ -10,7 +10,7 @@ public class LoginResponseDTO {
     private final int totalSessionCount;
 
     /**
-     * Constructs a LoginResponseDTO with localized presentation details.
+     * Khoi tao LoginResponseDTO voi thong tin hien thi theo ngon ngu da chon.
      */
     public LoginResponseDTO(
             boolean isSuccess,
@@ -19,7 +19,7 @@ public class LoginResponseDTO {
             String newAccountNumber,
             String newSessionCountLabel,
             int newTotalSessionCount) {
-        // Store immutable response attributes for rendering in EbankView.
+        // Luu cac thuoc tinh phan hoi bat bien de hien thi tai EbankView.
         this.loginSuccess = isSuccess;
         this.statusMessage = newStatusMessage;
         this.accountLabel = newAccountLabel;
@@ -29,42 +29,42 @@ public class LoginResponseDTO {
     }
 
     /**
-     * Returns whether login succeeded.
+     * Tra ve trang thai dang nhap thanh cong hay khong.
      */
     public boolean isLoginSuccess() {
         return this.loginSuccess;
     }
 
     /**
-     * Returns the localized login status message.
+     * Tra ve thong bao ket qua dang nhap theo ngon ngu da chon.
      */
     public String getStatusMessage() {
         return this.statusMessage;
     }
 
     /**
-     * Returns the localized label for the logged-in account number.
+     * Tra ve nhan hien thi so tai khoan da dang nhap theo ngon ngu.
      */
     public String getAccountLabel() {
         return this.accountLabel;
     }
 
     /**
-     * Returns the logged-in account number.
+     * Tra ve so tai khoan da dang nhap.
      */
     public String getAccountNumber() {
         return this.accountNumber;
     }
 
     /**
-     * Returns the localized label for total recorded login sessions.
+     * Tra ve nhan hien thi tong so phien dang nhap theo ngon ngu.
      */
     public String getSessionCountLabel() {
         return this.sessionCountLabel;
     }
 
     /**
-     * Returns the total number of recorded login sessions.
+     * Tra ve tong so phien dang nhap da duoc ghi nhan.
      */
     public int getTotalSessionCount() {
         return this.totalSessionCount;

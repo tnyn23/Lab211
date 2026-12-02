@@ -14,30 +14,30 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Application entry point launching the Student Management console app.
+     * Diem vao chuong trinh khoi chay ung dung quan ly sinh vien console.
      */
     public static void main(String [] argsArray) {
         Main application = new Main();
 
-        // Start instance workflow without relying on static state.
+        // Chay luong tren doi tuong instance de khong dung trang thai static.
         application.run();
     }
 
     /**
-     * Runs the main menu loop and routes each workflow to StudentController.
+     * Chay vong lap menu chinh va dieu huong moi luong sang StudentController.
      */
     private void run() {
         StudentController studentController = new StudentController();
         boolean isRunning = true;
         int selectedChoice = 0;
 
-        // Manage console Scanner lifecycle with try-with-resources.
+        // Quan ly vong doi Scanner console bang try-with-resources.
         try (Scanner inputScanner = new Scanner(System.in)) {
             while (isRunning) {
                 System.out.println(Message.MAIN_MENU);
                 selectedChoice = readMenuChoice(inputScanner);
 
-                // Route user option to its dedicated single-call workflow.
+                // Dieu huong lua chon sang luong xu ly goi controller mot lan.
                 switch (selectedChoice) {
                     case Constants.MENU_CREATE:
                         processCreateWorkflow(inputScanner, studentController);
@@ -63,14 +63,14 @@ public class Main {
     }
 
     /**
-     * Prompts until the user enters a valid menu choice between 1 and 5.
+     * Yeu cau nhap cho den khi chon muc menu hop le tu 1 den 5.
      */
     private int readMenuChoice(Scanner inputScanner) {
         String rawInput = "";
         int parsedChoice = 0;
         boolean isValid = false;
 
-        // Loop until integer input falls within the valid menu range.
+        // Lap cho den khi so nguyen nhap vao nam trong mien menu hop le.
         while (!isValid) {
             System.out.print(Message.PROMPT_MENU_CHOICE);
             rawInput = inputScanner.nextLine();
@@ -91,7 +91,7 @@ public class Main {
     }
 
     /**
-     * Collects student enrollment details and calls handleCreateStudent once per record.
+     * Thu thap thong tin sinh vien va goi handleCreateStudent mot lan moi ban ghi.
      */
     private void processCreateWorkflow(
             Scanner inputScanner,
@@ -104,7 +104,7 @@ public class Main {
         String continueChoice = "";
         boolean isCreating = true;
 
-        // Allow creating one or more student enrollments interactively.
+        // Cho phep tao mot hoac nhieu ban ghi dang ky sinh vien lien tiep.
         while (isCreating) {
             System.out.println(Message.HEADER_CREATE);
             studentId = readValidStudentId(inputScanner);
@@ -112,7 +112,7 @@ public class Main {
             semester = readValidSemester(inputScanner, Message.PROMPT_SEMESTER);
             selectedCourse = readValidCourse(inputScanner, Message.PROMPT_COURSE);
 
-            // Pack RequestDTO and invoke controller once for this creation.
+            // Dong goi RequestDTO va goi controller mot lan cho lan tao nay.
             requestDTO = new StudentRequestDTO(
                     studentId,
                     studentName,
@@ -120,7 +120,7 @@ public class Main {
                     selectedCourse);
             studentController.handleCreateStudent(requestDTO);
 
-            // Prompt user whether to continue adding another student record.
+            // Hoi nguoi dung co muon tiep tuc them ban ghi sinh vien khac khong.
             continueChoice = readYesNoChoice(inputScanner);
             if (continueChoice.equals(Constants.CHOICE_NO)) {
                 isCreating = false;
@@ -129,7 +129,7 @@ public class Main {
     }
 
     /**
-     * Collects optional name filter and calls handleFindAndSort once.
+     * Thu thap tu khoa ten tuy chon va goi handleFindAndSort mot lan.
      */
     private void processFindAndSortWorkflow(
             Scanner inputScanner,
@@ -137,18 +137,18 @@ public class Main {
         String searchKeyword = "";
         StudentRequestDTO requestDTO = null;
 
-        // Read optional partial student name keyword.
+        // Doc tu khoa tim kiem mot phan ten sinh vien (co the bo trong).
         System.out.println(Message.HEADER_FIND_SORT);
         System.out.print(Message.PROMPT_SEARCH_NAME);
         searchKeyword = inputScanner.nextLine();
 
-        // Pack RequestDTO and invoke controller exactly once.
+        // Dong goi RequestDTO va goi controller dung mot lan.
         requestDTO = new StudentRequestDTO(searchKeyword);
         studentController.handleFindAndSort(requestDTO);
     }
 
     /**
-     * Collects update or delete inputs and calls handleUpdateOrDelete once.
+     * Thu thap du lieu cap nhat hoac xoa va goi handleUpdateOrDelete mot lan.
      */
     private void processUpdateOrDeleteWorkflow(
             Scanner inputScanner,
@@ -162,14 +162,14 @@ public class Main {
         CourseName newCourse = null;
         StudentUpdateRequestDTO requestDTO = null;
 
-        // Collect target identifier, action type, and optional enrollment key.
+        // Thu thap ma sinh vien, loai thao tac va khoa dang ky tuy chon.
         System.out.println(Message.HEADER_UPDATE_DELETE);
         studentId = readValidStudentId(inputScanner);
         actionType = readActionChoice(inputScanner);
         targetSemester = readOptionalSemester(inputScanner);
         targetCourse = readOptionalCourse(inputScanner);
 
-        // Build Update or Delete RequestDTO depending on selected action.
+        // Tao RequestDTO cap nhat hoac xoa tuy theo thao tac da chon.
         if (actionType.equals(Constants.ACTION_UPDATE)) {
             newStudentName = readValidStudentName(inputScanner, Message.PROMPT_NEW_NAME);
             newSemester = readValidSemester(inputScanner, Message.PROMPT_NEW_SEMESTER);
@@ -189,19 +189,19 @@ public class Main {
                     targetCourse);
         }
 
-        // Invoke controller exactly once for the update/delete workflow.
+        // Goi controller dung mot lan cho luong cap nhat hoac xoa.
         studentController.handleUpdateOrDelete(requestDTO);
     }
 
     /**
-     * Prompts until a valid student Id is entered.
+     * Yeu cau nhap cho den khi ma sinh vien hop le.
      */
     private String readValidStudentId(Scanner inputScanner) {
         String rawInput = "";
         String validId = "";
         boolean isValid = false;
 
-        // Repeat prompt until student Id passes format validation.
+        // Lap lai yeu cau cho den khi ma sinh vien dat kiem tra dinh dang.
         while (!isValid) {
             System.out.print(Message.PROMPT_STUDENT_ID);
             rawInput = inputScanner.nextLine();
@@ -218,14 +218,14 @@ public class Main {
     }
 
     /**
-     * Prompts until a valid student full name is entered.
+     * Yeu cau nhap cho den khi ho ten sinh vien hop le.
      */
     private String readValidStudentName(Scanner inputScanner, String promptText) {
         String rawInput = "";
         String validName = "";
         boolean isValid = false;
 
-        // Repeat prompt until student name passes format validation.
+        // Lap lai yeu cau cho den khi ten sinh vien dat kiem tra dinh dang.
         while (!isValid) {
             System.out.print(promptText);
             rawInput = inputScanner.nextLine();
@@ -242,14 +242,14 @@ public class Main {
     }
 
     /**
-     * Prompts until a valid semester string is entered.
+     * Yeu cau nhap cho den khi chuoi hoc ky hop le.
      */
     private String readValidSemester(Scanner inputScanner, String promptText) {
         String rawInput = "";
         String validSemester = "";
         boolean isValid = false;
 
-        // Repeat prompt until semester passes format validation.
+        // Lap lai yeu cau cho den khi hoc ky dat kiem tra dinh dang.
         while (!isValid) {
             System.out.print(promptText);
             rawInput = inputScanner.nextLine();
@@ -266,14 +266,14 @@ public class Main {
     }
 
     /**
-     * Prompts until a valid optional semester (or blank) is entered.
+     * Yeu cau nhap hoc ky tuy chon hop le hoac bo trong.
      */
     private String readOptionalSemester(Scanner inputScanner) {
         String rawInput = "";
         String validSemester = "";
         boolean isValid = false;
 
-        // Repeat prompt until blank or valid semester is entered.
+        // Lap lai yeu cau cho den khi de trong hoac nhap hoc ky hop le.
         while (!isValid) {
             System.out.print(Message.PROMPT_TARGET_SEMESTER);
             rawInput = inputScanner.nextLine();
@@ -290,14 +290,14 @@ public class Main {
     }
 
     /**
-     * Prompts until a valid course choice (1-3) is entered.
+     * Yeu cau nhap cho den khi lua chon khoa hoc (1-3) hop le.
      */
     private CourseName readValidCourse(Scanner inputScanner, String promptText) {
         String rawInput = "";
         CourseName selectedCourse = null;
         boolean isValid = false;
 
-        // Repeat prompt until a valid CourseName enum choice is entered.
+        // Lap lai yeu cau cho den khi chon duoc enum CourseName hop le.
         while (!isValid) {
             System.out.print(promptText);
             rawInput = inputScanner.nextLine();
@@ -314,14 +314,14 @@ public class Main {
     }
 
     /**
-     * Prompts until a valid optional course choice (1-3 or blank) is entered.
+     * Yeu cau nhap lua chon khoa hoc tuy chon (1-3) hoac bo trong.
      */
     private CourseName readOptionalCourse(Scanner inputScanner) {
         String rawInput = "";
         CourseName selectedCourse = null;
         boolean isValid = false;
 
-        // Repeat prompt until blank or valid course choice is entered.
+        // Lap lai yeu cau cho den khi de trong hoac chon khoa hoc hop le.
         while (!isValid) {
             System.out.print(Message.PROMPT_TARGET_COURSE);
             rawInput = inputScanner.nextLine();
@@ -338,14 +338,14 @@ public class Main {
     }
 
     /**
-     * Prompts until the user enters U (Update) or D (Delete).
+     * Yeu cau nhap cho den khi nguoi dung chon U (Cap nhat) hoac D (Xoa).
      */
     private String readActionChoice(Scanner inputScanner) {
         String rawInput = "";
         String validAction = "";
         boolean isValid = false;
 
-        // Repeat prompt until U or D is entered.
+        // Lap lai yeu cau cho den khi nhap dung U hoac D.
         while (!isValid) {
             System.out.print(Message.PROMPT_ACTION);
             rawInput = inputScanner.nextLine();
@@ -362,14 +362,14 @@ public class Main {
     }
 
     /**
-     * Prompts until the user enters Y (Yes) or N (No).
+     * Yeu cau nhap cho den khi nguoi dung chon Y (Co) hoac N (Khong).
      */
     private String readYesNoChoice(Scanner inputScanner) {
         String rawInput = "";
         String validChoice = "";
         boolean isValid = false;
 
-        // Repeat prompt until Y or N is entered.
+        // Lap lai yeu cau cho den khi nhap dung Y hoac N.
         while (!isValid) {
             System.out.print(Message.PROMPT_CONTINUE);
             rawInput = inputScanner.nextLine();

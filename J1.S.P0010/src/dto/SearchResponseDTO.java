@@ -10,11 +10,11 @@ public class SearchResponseDTO {
     private int foundIndex = Constants.NOT_FOUND_INDEX;
 
     /**
-     * Constructs a SearchResponseDTO with the generated array and search outcome.
+     * Khoi tao SearchResponseDTO voi mang da sinh va ket qua tim kiem.
      */
     public SearchResponseDTO(int [] newNumberArray, int newSearchValue,
             int newFoundIndex) {
-        // Store defensive copy of array along with search value and index.
+        // Luu ban sao mang cung gia tri tim kiem va chi so tim thay.
         if (newNumberArray == null) {
             this.numberArray = new int [0];
         } else {
@@ -26,22 +26,22 @@ public class SearchResponseDTO {
     }
 
     /**
-     * Returns a copy of the searched integer array.
+     * Tra ve ban sao cua mang so nguyen da tim kiem.
      */
     public int [] getNumberArray() {
-        // Return a defensive copy of the array.
+        // Tra ve ban sao mang de bao ve du lieu noi bo.
         return Arrays.copyOf(this.numberArray, this.numberArray.length);
     }
 
     /**
-     * Returns the integer value that was searched for.
+     * Tra ve gia tri so nguyen da tim kiem.
      */
     public int getSearchValue() {
         return this.searchValue;
     }
 
     /**
-     * Returns the first matching index, or Constants.NOT_FOUND_INDEX if absent.
+     * Tra ve chi so khop dau tien, hoac Constants.NOT_FOUND_INDEX neu khong thay.
      */
     public int getFoundIndex() {
         return this.foundIndex;

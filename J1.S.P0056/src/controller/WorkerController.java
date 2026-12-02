@@ -18,35 +18,35 @@ public class WorkerController {
     private final WorkerView workerView;
 
     /**
-     * Constructs WorkerController with default repository, service, and view.
+     * Khoi tao WorkerController voi repository, service va view mac dinh.
      */
     public WorkerController() {
         IWorkerRepository defaultRepository = new WorkerRepository();
 
-        // Wire default MVC layers internally so Main only depends on Controller.
+        // Noi cac tang MVC mac dinh ben trong de Main chi phu thuoc Controller.
         this.workerService = new WorkerService(defaultRepository);
         this.workerView = new WorkerView();
     }
 
     /**
-     * Constructs WorkerController with injected service and view dependencies.
+     * Khoi tao WorkerController voi service va view truyen tu ben ngoai.
      */
     public WorkerController(
             IWorkerService newWorkerService,
             WorkerView newWorkerView
     ) {
-        // Store injected dependencies for testability and decoupling.
+        // Luu cac phu thuoc duoc tiem de de kiem thu va tach biet tang.
         this.workerService = newWorkerService;
         this.workerView = newWorkerView;
     }
 
     /**
-     * Handles adding a new worker and renders the outcome once.
+     * Xu ly them cong nhan moi va hien thi ket qua mot lan.
      */
     public void handleAddWorker(WorkerRequestDTO requestDto) {
         String resultMessage = "";
 
-        // Invoke service to validate and store worker.
+        // Goi service de kiem tra hop le va luu cong nhan.
         try {
             this.workerService.addWorker(requestDto);
             resultMessage = Message.SUCCESS_ADD_WORKER;
@@ -54,18 +54,18 @@ public class WorkerController {
             resultMessage = ex.getMessage();
         }
 
-        // Pass outcome message to view and render once.
+        // Truyen thong bao ket qua sang view va hien thi mot lan.
         this.workerView.setMessage(resultMessage);
         this.workerView.render();
     }
 
     /**
-     * Handles increasing a worker salary and renders the outcome once.
+     * Xu ly tang luong cho cong nhan va hien thi ket qua mot lan.
      */
     public void handleIncreaseSalary(SalaryAdjustRequestDTO requestDto) {
         String resultMessage = "";
 
-        // Invoke service to raise salary and record history.
+        // Goi service de tang luong va ghi nhan lich su.
         try {
             this.workerService.increaseSalary(requestDto);
             resultMessage = Message.SUCCESS_UP_SALARY;
@@ -73,18 +73,18 @@ public class WorkerController {
             resultMessage = ex.getMessage();
         }
 
-        // Pass outcome message to view and render once.
+        // Truyen thong bao ket qua sang view va hien thi mot lan.
         this.workerView.setMessage(resultMessage);
         this.workerView.render();
     }
 
     /**
-     * Handles decreasing a worker salary and renders the outcome once.
+     * Xu ly giam luong cho cong nhan va hien thi ket qua mot lan.
      */
     public void handleDecreaseSalary(SalaryAdjustRequestDTO requestDto) {
         String resultMessage = "";
 
-        // Invoke service to lower salary and record history.
+        // Goi service de giam luong va ghi nhan lich su.
         try {
             this.workerService.decreaseSalary(requestDto);
             resultMessage = Message.SUCCESS_DOWN_SALARY;
@@ -92,19 +92,19 @@ public class WorkerController {
             resultMessage = ex.getMessage();
         }
 
-        // Pass outcome message to view and render once.
+        // Truyen thong bao ket qua sang view va hien thi mot lan.
         this.workerView.setMessage(resultMessage);
         this.workerView.render();
     }
 
     /**
-     * Handles displaying sorted salary history and renders once.
+     * Xu ly hien thi lich su dieu chinh luong da sap xep mot lan.
      */
     public void handleDisplaySalaryHistory() {
         List<SalaryHistoryResponseDTO> historyList =
                 this.workerService.getSortedSalaryHistoryList();
 
-        // Pass sorted ResponseDTO list to view and render once.
+        // Truyen danh sach ResponseDTO da sap xep sang view va hien thi mot lan.
         this.workerView.setHistoryList(historyList);
         this.workerView.render();
     }

@@ -14,29 +14,29 @@ public class EbankController {
     private final EbankView ebankView;
 
     /**
-     * Constructs EbankController with default repository, service, and view.
+     * Khoi tao EbankController voi repository, service va view mac dinh.
      */
     public EbankController() {
-        // Wire default dependencies so Main stays decoupled from lower layers.
+        // Gan phu thuoc mac dinh de Main tach biet khoi cac tang duoi.
         this(new EbankService(new EbankRepository()), new EbankView());
     }
 
     /**
-     * Constructs EbankController with injected service and view dependencies.
+     * Khoi tao EbankController voi service va view duoc truyen vao.
      */
     public EbankController(IEbankService newEbankService, EbankView newEbankView) {
-        // Store injected service and view instances for dependency injection.
+        // Luu service va view duoc tiem phu thuoc.
         this.ebankService = newEbankService;
         this.ebankView = newEbankView;
     }
 
     /**
-     * Handles a single login workflow and renders the outcome once.
+     * Xu ly mot luong dang nhap va hien thi ket qua mot lan.
      */
     public void handleLogin(LoginRequestDTO requestDTO) {
         LoginResponseDTO responseDTO = null;
 
-        // Delegate authentication to service and pass outcome DTO/message to view.
+        // Uy quyen xac thuc cho service va chuyen DTO/thong bao sang view.
         try {
             responseDTO = this.ebankService.authenticate(requestDTO);
             this.ebankView.setLoginResponseDTO(responseDTO);
@@ -44,7 +44,7 @@ public class EbankController {
             this.ebankView.setDisplayMessage(ex.getMessage());
         }
 
-        // Render view exactly once at the end of the login workflow.
+        // Hien thi view dung mot lan o cuoi luong dang nhap.
         this.ebankView.render();
     }
 }

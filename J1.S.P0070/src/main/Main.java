@@ -14,30 +14,30 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Application entry point launching the Ebank Login console workflow.
+     * Diem vao chuong trinh khoi chay luong dang nhap Ebank tren console.
      */
     public static void main(String [] argsArray) {
         Main application = new Main();
 
-        // Start instance workflow without relying on static state.
+        // Chay luong tren doi tuong instance de khong dung trang thai static.
         application.run();
     }
 
     /**
-     * Runs the main menu loop and dispatches user actions to EbankController.
+     * Chay vong lap menu chinh va dieu phoi thao tac sang EbankController.
      */
     private void run() {
         EbankController ebankController = new EbankController();
         boolean isRunning = true;
         int selectedChoice = 0;
 
-        // Manage console Scanner lifecycle with try-with-resources.
+        // Quan ly vong doi Scanner console bang try-with-resources.
         try (Scanner inputScanner = new Scanner(System.in)) {
             while (isRunning) {
                 System.out.println(Message.MAIN_MENU);
                 selectedChoice = readMenuChoice(inputScanner);
 
-                // Route menu selection to Vietnamese login, English login, or exit.
+                // Dieu huong lua chon sang dang nhap tieng Viet, tieng Anh hoac thoat.
                 switch (selectedChoice) {
                     case Constants.MENU_VIETNAMESE:
                         processLoginWorkflow(
@@ -63,14 +63,14 @@ public class Main {
     }
 
     /**
-     * Prompts until the user enters a valid menu option between 1 and 3.
+     * Yeu cau nhap cho den khi chon muc menu hop le tu 1 den 3.
      */
     private int readMenuChoice(Scanner inputScanner) {
         String rawInput = "";
         int parsedChoice = 0;
         boolean isValid = false;
 
-        // Loop until integer input falls within the valid menu range.
+        // Lap cho den khi so nguyen nhap vao nam trong mien menu hop le.
         while (!isValid) {
             System.out.print(Message.PROMPT_MENU_CHOICE);
             rawInput = inputScanner.nextLine();
@@ -91,7 +91,7 @@ public class Main {
     }
 
     /**
-     * Collects localized login inputs and invokes EbankController once.
+     * Thu thap du lieu dang nhap theo ngon ngu va goi EbankController mot lan.
      */
     private void processLoginWorkflow(
             Scanner inputScanner,
@@ -104,17 +104,17 @@ public class Main {
         String inputCaptcha = "";
         LoginRequestDTO loginRequestDTO = null;
 
-        // Display localized login section header.
+        // Hien thi tieu de muc dang nhap theo ngon ngu da chon.
         headerText = Validation.getLocalizedMessage(targetLocale, Message.KEY_HEADER_LOGIN);
         System.out.println(headerText);
 
-        // Read and validate account number, password, and captcha in sequence.
+        // Doc va kiem tra lan luot so tai khoan, mat khau va ma captcha.
         accountNumber = readValidAccountNumber(inputScanner, targetLocale);
         password = readValidPassword(inputScanner, targetLocale);
         generatedCaptcha = CaptchaUtils.generateCaptcha(Constants.CAPTCHA_LENGTH);
         inputCaptcha = readValidCaptcha(inputScanner, generatedCaptcha, targetLocale);
 
-        // Pack RequestDTO and call controller exactly once for this workflow.
+        // Dong goi RequestDTO va goi controller dung mot lan cho luong nay.
         loginRequestDTO = new LoginRequestDTO(
                 targetLocale,
                 accountNumber,
@@ -125,7 +125,7 @@ public class Main {
     }
 
     /**
-     * Prompts until a valid 10-digit account number is entered.
+     * Yeu cau nhap cho den khi so tai khoan hop le gom dung 10 chu so.
      */
     private String readValidAccountNumber(Scanner inputScanner, Locale targetLocale) {
         String promptText = Validation.getLocalizedMessage(
@@ -135,7 +135,7 @@ public class Main {
         String validAccount = "";
         boolean isValid = false;
 
-        // Repeat prompt until account number matches 10-digit format.
+        // Lap lai yeu cau cho den khi so tai khoan dung dinh dang 10 chu so.
         while (!isValid) {
             System.out.print(promptText);
             rawInput = inputScanner.nextLine();
@@ -152,7 +152,7 @@ public class Main {
     }
 
     /**
-     * Prompts until a valid 8-31 character alphanumeric password is entered.
+     * Yeu cau nhap cho den khi mat khau hop le 8-31 ky tu gom chu va so.
      */
     private String readValidPassword(Scanner inputScanner, Locale targetLocale) {
         String promptText = Validation.getLocalizedMessage(
@@ -162,7 +162,7 @@ public class Main {
         String validPassword = "";
         boolean isValid = false;
 
-        // Repeat prompt until password has 8-31 chars with letters and digits.
+        // Lap lai yeu cau cho den khi mat khau dai 8-31 ky tu co ca chu va so.
         while (!isValid) {
             System.out.print(promptText);
             rawInput = inputScanner.nextLine();
@@ -179,7 +179,7 @@ public class Main {
     }
 
     /**
-     * Displays the generated captcha and prompts until user input matches it.
+     * Hien thi ma captcha da sinh va yeu cau nhap den khi trung khop.
      */
     private String readValidCaptcha(
             Scanner inputScanner,
@@ -196,12 +196,12 @@ public class Main {
         String validCaptcha = "";
         boolean isValid = false;
 
-        // Display generated captcha challenge once before prompting input.
+        // Hien thi ma captcha da sinh mot lan truoc khi yeu cau nhap.
         captchaDisplayBuilder.append(captchaLabel);
         captchaDisplayBuilder.append(generatedCaptcha);
         System.out.println(captchaDisplayBuilder.toString());
 
-        // Repeat prompt until user enters the exact generated captcha.
+        // Lap lai yeu cau cho den khi nguoi dung nhap dung ma captcha.
         while (!isValid) {
             System.out.print(promptText);
             rawInput = inputScanner.nextLine();

@@ -16,15 +16,15 @@ public class EbankService implements IEbankService {
     private final IEbankRepository ebankRepository;
 
     /**
-     * Constructs EbankService with its repository dependency.
+     * Khoi tao EbankService voi phu thuoc repository.
      */
     public EbankService(IEbankRepository newEbankRepository) {
-        // Store injected repository for saving login sessions.
+        // Luu repository duoc tiem vao de ghi nhan cac phien dang nhap.
         this.ebankRepository = newEbankRepository;
     }
 
     /**
-     * Enforces login validation rules in the selected locale and persists the session.
+     * Kiem tra quy tac dang nhap theo ngon ngu da chon va luu phien.
      */
     @Override
     public LoginResponseDTO authenticate(
@@ -38,18 +38,18 @@ public class EbankService implements IEbankService {
         int totalSessionCount = 0;
         Account authenticatedAccount = null;
 
-        // Guard against missing request payload.
+        // Kiem tra chong truong hop du lieu yeu cau bi thieu.
         if (requestDTO == null) {
             throw new EbankBusinessException(Message.ERROR_NULL_REQUEST);
         }
 
-        // Resolve target locale, falling back to English when omitted.
+        // Xac dinh ngon ngu muc tieu, mac dinh la tieng Anh neu bo trong.
         targetLocale = requestDTO.getLocale();
         if (targetLocale == null) {
             targetLocale = Locale.forLanguageTag(Constants.LOCALE_ENGLISH);
         }
 
-        // Re-validate account number, password, and captcha at business boundary.
+        // Kiem tra lai so tai khoan, mat khau va captcha tai tang nghiep vu.
         try {
             validAccount = Validation.validateAccountNumber(
                     requestDTO.getAccountNumber(),
@@ -65,7 +65,7 @@ public class EbankService implements IEbankService {
             throw new EbankBusinessException(ex.getMessage());
         }
 
-        // Persist authenticated session in repository and gather localized labels.
+        // Luu phien da xac thuc vao repository va lay nhan theo ngon ngu.
         authenticatedAccount = new Account(
                 validAccount,
                 validPassword,

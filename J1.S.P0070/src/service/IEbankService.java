@@ -7,7 +7,7 @@ import exception.EbankBusinessException;
 public interface IEbankService {
 
     /**
-     * Validates login credentials and captcha, records session, and returns response.
+     * Xac thuc thong tin dang nhap va captcha, luu phien va tra ve ket qua.
      */
     LoginResponseDTO authenticate(LoginRequestDTO requestDTO) throws EbankBusinessException;
 }

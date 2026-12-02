@@ -9,41 +9,41 @@ public class ShapeRepository implements IShapeRepository {
     private final List<Shape> shapeList;
 
     /**
-     * Constructs a ShapeRepository backed by an empty list.
+     * Khoi tao ShapeRepository voi mot danh sach rong.
      */
     public ShapeRepository() {
-        // Initialize in-memory polymorphic shape collection.
+        // Khoi tao danh sach da hinh luu cac hinh trong bo nho.
         this.shapeList = new ArrayList<>();
     }
 
     /**
-     * Appends a new shape into the repository list.
+     * Them mot hinh moi vao danh sach cua repository.
      */
     @Override
     public void saveShape(Shape newShape) {
-        // Store shape instance only when reference is non-null.
+        // Chi luu doi tuong hinh khi tham chieu khac null.
         if (newShape != null) {
             this.shapeList.add(newShape);
         }
     }
 
     /**
-     * Returns a defensive copy of all stored shapes.
+     * Tra ve ban sao doc lap cua tat ca cac hinh da luu.
      */
     @Override
     public List<Shape> findAllShapeList() {
         List<Shape> copiedShapeList = new ArrayList<>(this.shapeList);
 
-        // Return copy to protect internal list encapsulation.
+        // Tra ve ban sao de bao ve tinh dong goi cua danh sach noi bo.
         return copiedShapeList;
     }
 
     /**
-     * Clears every shape currently stored in the repository.
+     * Xoa toan bo cac hinh dang duoc luu trong repository.
      */
     @Override
     public void clearShapeList() {
-        // Remove all existing entries from internal shape list.
+        // Xoa tat ca phan tu hien co khoi danh sach noi bo.
         this.shapeList.clear();
     }
 }

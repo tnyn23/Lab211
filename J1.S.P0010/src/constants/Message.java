@@ -13,7 +13,7 @@ public final class Message {
     public static final String RESULT_NOT_FOUND = "Search value was not found in the array.";
 
     /**
-     * Prevent instantiation of message utility class.
+     * Ngan viec khoi tao doi tuong tu lop thong bao.
      */
     private Message() {
     }

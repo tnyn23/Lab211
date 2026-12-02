@@ -42,9 +42,9 @@ public final class Message {
     public static final String HEADER_TERRAIN = "Terrain";
 
     /**
-     * Prevents instantiation of the message utility class.
+     * Ngan khoi tao doi tuong cua lop tien ich thong bao.
      */
     private Message() {
-        // Utility class constructor intentionally left empty.
+        // Constructor lop tien ich duoc de trong co chu dich.
     }
 }

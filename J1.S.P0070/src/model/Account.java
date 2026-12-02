@@ -7,57 +7,57 @@ public class Account {
     private String languageCode = "";
 
     /**
-     * Constructs an Account with account number, password, and language code.
+     * Khoi tao Account voi so tai khoan, mat khau va ma ngon ngu.
      */
     public Account(String newAccountNumber, String newPassword, String newLanguageCode) {
-        // Initialize account entity fields from validated parameters.
+        // Khoi tao cac thuoc tinh tai khoan tu tham so hop le.
         this.accountNumber = newAccountNumber;
         this.password = newPassword;
         this.languageCode = newLanguageCode;
     }
 
     /**
-     * Returns the 10-digit account number.
+     * Tra ve so tai khoan gom 10 chu so.
      */
     public String getAccountNumber() {
         return this.accountNumber;
     }
 
     /**
-     * Updates the account number.
+     * Cap nhat so tai khoan.
      */
     public void setAccountNumber(String newAccountNumber) {
-        // Assign new account number value to this entity.
+        // Gan so tai khoan moi cho thuc the.
         this.accountNumber = newAccountNumber;
     }
 
     /**
-     * Returns the account password.
+     * Tra ve mat khau tai khoan.
      */
     public String getPassword() {
         return this.password;
     }
 
     /**
-     * Updates the account password.
+     * Cap nhat mat khau tai khoan.
      */
     public void setPassword(String newPassword) {
-        // Assign new password value to this entity.
+        // Gan mat khau moi cho thuc the.
         this.password = newPassword;
     }
 
     /**
-     * Returns the ISO language code used for this login session.
+     * Tra ve ma ngon ngu ISO su dung cho phien dang nhap nay.
      */
     public String getLanguageCode() {
         return this.languageCode;
     }
 
     /**
-     * Updates the ISO language code used for this login session.
+     * Cap nhat ma ngon ngu ISO su dung cho phien dang nhap nay.
      */
     public void setLanguageCode(String newLanguageCode) {
-        // Assign new language code to this account session entity.
+        // Gan ma ngon ngu moi cho thuc the phien dang nhap.
         this.languageCode = newLanguageCode;
     }
 }

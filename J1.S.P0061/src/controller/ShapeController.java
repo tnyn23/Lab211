@@ -17,31 +17,31 @@ public class ShapeController {
     private final ShapeView shapeView;
 
     /**
-     * Constructs a ShapeController with default service, repository, and view instances.
+     * Khoi tao ShapeController voi service, repository va view mac dinh.
      */
     public ShapeController() {
-        // Wire default service and view dependencies for standalone execution.
+        // Khoi tao service va view mac dinh khi chay doc lap.
         this.shapeService = new ShapeService(new ShapeRepository());
         this.shapeView = new ShapeView();
     }
 
     /**
-     * Constructs a ShapeController with injected service and view dependencies.
+     * Khoi tao ShapeController voi service va view duoc truyen vao.
      */
     public ShapeController(IShapeService newShapeService, ShapeView newShapeView) {
-        // Store externally provided service and view instances.
+        // Luu tham chieu service va view duoc truyen tu ben ngoai.
         this.shapeService = newShapeService;
         this.shapeView = newShapeView;
     }
 
     /**
-     * Calculates all shape metrics from the request DTO and renders the result once.
+     * Tinh toan thong so cac hinh tu request DTO va hien thi ket qua mot lan.
      */
     public void handleCalculateShapes(ShapeRequestDTO inputDto) {
         List<ShapeResponseDTO> responseList = new ArrayList<>();
         String outcomeMessage = "";
 
-        // Delegate shape calculation to service and capture any business rule violation.
+        // Goi service tinh toan hinh va bat ngoai le neu vi pham nghiep vu.
         try {
             responseList = this.shapeService.calculateAllShapes(inputDto);
             outcomeMessage = Message.STATUS_CALCULATION_SUCCESS;
@@ -50,7 +50,7 @@ public class ShapeController {
             outcomeMessage = ex.getMessage();
         }
 
-        // Transfer response list and status text to view via setters and render once.
+        // Truyen danh sach ket qua va thong bao cho view qua setter, in mot lan.
         this.shapeView.setShapeResponseList(responseList);
         this.shapeView.setStatusMessage(outcomeMessage);
         this.shapeView.render();

@@ -39,7 +39,7 @@ public final class Message {
     public static final String SUCCESS_DELETE = "Delete doctor successfully.";
 
     /**
-     * Prevent instantiation of message utility class.
+     * Ngan viec khoi tao doi tuong tu lop thong bao.
      */
     private Message() {
     }

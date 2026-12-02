@@ -10,81 +10,81 @@ public class Country {
     private double totalArea;
 
     /**
-     * Constructs a Country with default empty attributes.
+     * Khoi tao Country voi cac thuoc tinh mac dinh rong.
      */
     public Country() {
-        // Initialize default country state values.
+        // Gan gia tri trang thai mac dinh cho quoc gia.
         this.countryCode = "";
         this.countryName = "";
         this.totalArea = 0.0;
     }
 
     /**
-     * Constructs a Country with the specified code, name, and total area.
+     * Khoi tao Country voi ma, ten va tong dien tich cu the.
      */
     public Country(String newCountryCode, String newCountryName, double newTotalArea) {
-        // Initialize core country fields from constructor arguments.
+        // Khoi tao cac truong co ban cua quoc gia tu tham so constructor.
         this.countryCode = newCountryCode;
         this.countryName = newCountryName;
         this.totalArea = newTotalArea;
     }
 
     /**
-     * Returns the country code.
+     * Tra ve ma quoc gia.
      */
     public String getCountryCode() {
-        // Return stored country code.
+        // Tra ve ma quoc gia da luu.
         return this.countryCode;
     }
 
     /**
-     * Updates the country code.
+     * Cap nhat ma quoc gia.
      */
     public void setCountryCode(String newCountryCode) {
-        // Assign updated country code.
+        // Gan ma quoc gia moi.
         this.countryCode = newCountryCode;
     }
 
     /**
-     * Returns the country name.
+     * Tra ve ten quoc gia.
      */
     public String getCountryName() {
-        // Return stored country name.
+        // Tra ve ten quoc gia da luu.
         return this.countryName;
     }
 
     /**
-     * Updates the country name.
+     * Cap nhat ten quoc gia.
      */
     public void setCountryName(String newCountryName) {
-        // Assign updated country name.
+        // Gan ten quoc gia moi.
         this.countryName = newCountryName;
     }
 
     /**
-     * Returns the total area of the country.
+     * Tra ve tong dien tich cua quoc gia.
      */
     public double getTotalArea() {
-        // Return stored total area value.
+        // Tra ve gia tri tong dien tich da luu.
         return this.totalArea;
     }
 
     /**
-     * Updates the total area of the country.
+     * Cap nhat tong dien tich cua quoc gia.
      */
     public void setTotalArea(double newTotalArea) {
-        // Assign updated total area value.
+        // Gan gia tri tong dien tich moi.
         this.totalArea = newTotalArea;
     }
 
     /**
-     * Formats the base country attributes into aligned columns.
+     * Dinh dang cac thuoc tinh co ban cua quoc gia theo cot thang hang.
      */
     @Override
     public String toString() {
         String formattedLine = "";
 
-        // Format code, name, and total area with US decimal notation.
+        // Dinh dang ma, ten va tong dien tich theo ky hieu thap phan US.
         formattedLine = String.format(
                 Locale.US,
                 Constants.BASE_ROW_FORMAT,

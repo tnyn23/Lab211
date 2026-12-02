@@ -11,14 +11,14 @@ public class StudentRequestDTO {
     private final String searchKeyword;
 
     /**
-     * Constructs a StudentRequestDTO for creating a new student enrollment.
+     * Khoi tao StudentRequestDTO de tao moi ban ghi dang ky sinh vien.
      */
     public StudentRequestDTO(
             String newStudentId,
             String newStudentName,
             String newSemester,
             CourseName newCourseName) {
-        // Initialize enrollment fields and leave search keyword empty.
+        // Khoi tao cac truong dang ky va de trong tu khoa tim kiem.
         this.studentId = newStudentId;
         this.studentName = newStudentName;
         this.semester = newSemester;
@@ -27,10 +27,10 @@ public class StudentRequestDTO {
     }
 
     /**
-     * Constructs a StudentRequestDTO for finding and sorting students by name.
+     * Khoi tao StudentRequestDTO de tim kiem va sap xep sinh vien theo ten.
      */
     public StudentRequestDTO(String newSearchKeyword) {
-        // Initialize search keyword and default unused enrollment fields.
+        // Khoi tao tu khoa tim kiem va dat mac dinh cac truong khong dung.
         this.studentId = "";
         this.studentName = "";
         this.semester = "";
@@ -39,35 +39,35 @@ public class StudentRequestDTO {
     }
 
     /**
-     * Returns the student Id.
+     * Tra ve ma sinh vien.
      */
     public String getStudentId() {
         return this.studentId;
     }
 
     /**
-     * Returns the student name.
+     * Tra ve ten sinh vien.
      */
     public String getStudentName() {
         return this.studentName;
     }
 
     /**
-     * Returns the semester string.
+     * Tra ve chuoi hoc ky.
      */
     public String getSemester() {
         return this.semester;
     }
 
     /**
-     * Returns the selected course enum.
+     * Tra ve enum khoa hoc da chon.
      */
     public CourseName getCourseName() {
         return this.courseName;
     }
 
     /**
-     * Returns the search keyword for Find and Sort.
+     * Tra ve tu khoa tim kiem cho chuc nang Find and Sort.
      */
     public String getSearchKeyword() {
         return this.searchKeyword;

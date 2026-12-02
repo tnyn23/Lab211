@@ -7,24 +7,24 @@ public class ArrayEntity {
     private int [] numberArray = new int [0];
 
     /**
-     * Constructs an empty ArrayEntity instance.
+     * Khoi tao mot doi tuong ArrayEntity rong.
      */
     public ArrayEntity() {
     }
 
     /**
-     * Returns a copy of the stored integer array.
+     * Tra ve ban sao cua mang so nguyen dang luu tru.
      */
     public int [] getNumberArray() {
-        // Return a defensive copy to preserve encapsulation.
+        // Tra ve ban sao mang de bao dam tinh dong goi.
         return Arrays.copyOf(this.numberArray, this.numberArray.length);
     }
 
     /**
-     * Updates the stored integer array with a defensive copy.
+     * Cap nhat mang so nguyen luu tru bang mot ban sao doc lap.
      */
     public void setNumberArray(int [] newNumberArray) {
-        // Store an empty array when input is null, otherwise copy elements.
+        // Luu mang rong neu dau vao la null, nguoc lai sao chep cac phan tu.
         if (newNumberArray == null) {
             this.numberArray = new int [0];
         } else {
@@ -33,26 +33,26 @@ public class ArrayEntity {
     }
 
     /**
-     * Formats the stored integer array as a bracketed string.
+     * Dinh dang mang so nguyen dang luu thanh chuoi co dau ngoac vuong.
      */
     @Override
     public String toString() {
         StringBuilder textBuilder = new StringBuilder();
 
-        // Append opening bracket before array elements.
+        // Them dau ngoac vuong mo truoc cac phan tu mang.
         textBuilder.append("[");
 
-        // Append each element separated by a comma and space.
+        // Noi tung phan tu ngan cach bang dau phay va khoang trang.
         for (int index = 0; index < this.numberArray.length; index++) {
             textBuilder.append(this.numberArray[index]);
 
-            // Insert separator between adjacent elements.
+            // Chen dau ngan cach giua cac phan tu lien ke.
             if (index < (this.numberArray.length - 1)) {
                 textBuilder.append(", ");
             }
         }
 
-        // Append closing bracket.
+        // Them dau ngoac vuong dong.
         textBuilder.append("]");
 
         return textBuilder.toString();

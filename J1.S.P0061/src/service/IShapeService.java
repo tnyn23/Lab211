@@ -8,7 +8,7 @@ import java.util.List;
 public interface IShapeService {
 
     /**
-     * Validates shape inputs, stores polymorphic shapes, and builds output DTOs.
+     * Kiem tra kich thuoc, luu cac hinh da hinh va tao danh sach response DTO.
      */
     List<ShapeResponseDTO> calculateAllShapes(ShapeRequestDTO requestDto)
             throws ShapeBusinessException;

@@ -9,14 +9,14 @@ public final class CaptchaUtils {
     private static final SecureRandom RANDOM_GENERATOR = new SecureRandom();
 
     /**
-     * Prevents instantiation of this captcha utility class.
+     * Ngan khoi tao lop tien ich sinh ma captcha.
      */
     private CaptchaUtils() {
-        // Utility class constructor intentionally kept private.
+        // Giu constructor private cho lop tien ich.
     }
 
     /**
-     * Generates a random alphanumeric captcha string of the requested length.
+     * Sinh chuoi captcha ngau nhien gom chu va so theo do dai yeu cau.
      */
     public static String generateCaptcha(int targetLength) {
         StringBuilder captchaBuilder = new StringBuilder();
@@ -25,12 +25,12 @@ public final class CaptchaUtils {
         int randomIndex = 0;
         char selectedChar = ' ';
 
-        // Reject non-positive captcha lengths immediately.
+        // Tu choi ngay neu do dai captcha khong duong.
         if (targetLength <= 0) {
             throw new IllegalArgumentException(Message.ERROR_INVALID_CAPTCHA_LENGTH);
         }
 
-        // Build captcha character by character using SecureRandom.
+        // Ghep tung ky tu captcha ngau nhien bang SecureRandom.
         for (currentIndex = 0; currentIndex < targetLength; currentIndex++) {
             randomIndex = CaptchaUtils.RANDOM_GENERATOR.nextInt(charsetLength);
             selectedChar = Constants.CAPTCHA_CHARSET.charAt(randomIndex);

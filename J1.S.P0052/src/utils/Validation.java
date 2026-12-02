@@ -8,20 +8,20 @@ import exception.OutOfRangeException;
 public final class Validation {
 
     /**
-     * Prevents instantiation of the validation utility class.
+     * Ngan khoi tao doi tuong cua lop tien ich kiem tra du lieu.
      */
     private Validation() {
-        // Utility class constructor intentionally left empty.
+        // Constructor lop tien ich duoc de trong co chu dich.
     }
 
     /**
-     * Validates non-empty string input and returns the trimmed value.
+     * Kiem tra chuoi dau vao khong rong va tra ve chuoi da cat khoang trang.
      */
     public static String parseNonEmptyString(String rawInput)
             throws InvalidInputException {
         String trimmedInput = "";
 
-        // Reject null or whitespace-only text input.
+        // Tu choi chuoi bi null hoac chi chua khoang trang.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             throw new InvalidInputException(Message.ERROR_EMPTY);
         }
@@ -31,24 +31,24 @@ public final class Validation {
     }
 
     /**
-     * Parses an integer strictly within the inclusive [minValue, maxValue] range.
+     * Chuyen doi chuoi sang so nguyen nam trong khoang [minValue, maxValue].
      */
     public static int parseIntInRange(String rawInput, int minValue, int maxValue)
             throws InvalidInputException, OutOfRangeException {
         String trimmedInput = "";
         int parsedNumber = 0;
 
-        // Ensure input is not blank before numeric parsing.
+        // Dam bao chuoi dau vao khong rong truoc khi chuyen sang so.
         trimmedInput = Validation.parseNonEmptyString(rawInput);
 
-        // Convert trimmed input string into an integer.
+        // Chuyen chuoi da cat khoang trang thanh so nguyen.
         try {
             parsedNumber = Integer.parseInt(trimmedInput);
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(Message.ERROR_INT);
         }
 
-        // Check that parsed integer falls inside configured bounds.
+        // Kiem tra so nguyen co nam trong pham vi cho phep hay khong.
         if ((parsedNumber < minValue) || (parsedNumber > maxValue)) {
             throw new OutOfRangeException(Message.ERROR_MENU_RANGE);
         }
@@ -57,29 +57,29 @@ public final class Validation {
     }
 
     /**
-     * Parses a finite double strictly greater than zero for country area.
+     * Chuyen doi chuoi sang so thuc huu han lon hon 0 cho dien tich quoc gia.
      */
     public static double parsePositiveDouble(String rawInput)
             throws InvalidInputException, OutOfRangeException {
         String trimmedInput = "";
         double parsedValue = 0.0;
 
-        // Ensure input is not blank before numeric parsing.
+        // Dam bao chuoi dau vao khong rong truoc khi chuyen sang so.
         trimmedInput = Validation.parseNonEmptyString(rawInput);
 
-        // Convert trimmed input string into a double.
+        // Chuyen chuoi da cat khoang trang thanh so thuc.
         try {
             parsedValue = Double.parseDouble(trimmedInput);
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(Message.ERROR_DOUBLE);
         }
 
-        // Reject non-finite values such as NaN or Infinity.
+        // Tu choi cac gia tri khong huu han nhu NaN hoac Infinity.
         if (Double.isNaN(parsedValue) || Double.isInfinite(parsedValue)) {
             throw new InvalidInputException(Message.ERROR_DOUBLE);
         }
 
-        // Verify area value is strictly greater than zero.
+        // Kiem tra gia tri dien tich phai lon hon 0.
         if (parsedValue <= Constants.MIN_TOTAL_AREA) {
             throw new OutOfRangeException(Message.ERROR_POSITIVE_AREA);
         }

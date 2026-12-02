@@ -7,19 +7,19 @@ import exception.OutOfRangeException;
 public final class Validation {
 
     /**
-     * Prevent instantiation of validation utility class.
+     * Ngan viec khoi tao doi tuong tu lop tien ich kiem tra du lieu.
      */
     private Validation() {
     }
 
     /**
-     * Validates non-empty string input and returns the trimmed value.
+     * Kiem tra chuoi khong rong va tra ve chuoi da cat khoang trang.
      */
     public static String parseNonEmptyString(String rawInput)
             throws InvalidInputException {
         String trimmedInput = "";
 
-        // Reject null or whitespace-only strings.
+        // Tu choi chuoi null hoac chi chua khoang trang.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             throw new InvalidInputException(Message.ERROR_EMPTY);
         }
@@ -29,24 +29,24 @@ public final class Validation {
     }
 
     /**
-     * Parses an integer and verifies that it falls within [minValue, maxValue].
+     * Chuyen chuoi thanh so nguyen va kiem tra nam trong [minValue, maxValue].
      */
     public static int parseIntInRange(String rawInput, int minValue, int maxValue)
             throws InvalidInputException, OutOfRangeException {
         String trimmedInput = "";
         int parsedNumber = 0;
 
-        // Reject blank strings before integer conversion.
+        // Tu choi chuoi rong truoc khi chuyen doi sang so nguyen.
         trimmedInput = Validation.parseNonEmptyString(rawInput);
 
-        // Convert trimmed string to integer value.
+        // Chuyen doi chuoi da cat khoang trang sang so nguyen.
         try {
             parsedNumber = Integer.parseInt(trimmedInput);
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(Message.ERROR_INT);
         }
 
-        // Verify lower and upper numeric limits.
+        // Kiem tra gioi han duoi va gioi han tren cua gia tri so.
         if ((parsedNumber < minValue) || (parsedNumber > maxValue)) {
             throw new OutOfRangeException(Message.ERROR_RANGE);
         }
@@ -55,39 +55,39 @@ public final class Validation {
     }
 
     /**
-     * Parses an optional integer (returns null when input is blank).
+     * Chuyen doi so nguyen tuy chon (tra ve null neu dau vao rong).
      */
     public static Integer parseOptionalIntInRange(String rawInput, int minValue,
             int maxValue) throws InvalidInputException, OutOfRangeException {
         int parsedNumber = 0;
 
-        // Return null when user leaves optional update field blank.
+        // Tra ve null khi nguoi dung bo trong truong cap nhat tuy chon.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             return null;
         }
 
-        // Validate numeric value when user enters a replacement.
+        // Kiem tra gia tri so khi nguoi dung nhap gia tri thay the.
         parsedNumber = Validation.parseIntInRange(rawInput, minValue, maxValue);
         return Integer.valueOf(parsedNumber);
     }
 
     /**
-     * Normalizes spacing and capitalizes the first letter of each word.
+     * Chuan hoa khoang trang va viet hoa chu cai dau cua moi tu.
      */
     public static String formatProperText(String rawText) {
         String [] wordArray = rawText.trim().toLowerCase().split("\\s+");
         StringBuilder textBuilder = new StringBuilder();
 
-        // Capitalize every word and separate by a single space.
+        // Viet hoa chu cai dau moi tu va ngan cach bang mot dau cach.
         for (int index = 0; index < wordArray.length; index++) {
             textBuilder.append(Character.toUpperCase(wordArray[index].charAt(0)));
 
-            // Append remaining lowercase letters when word has more than 1 char.
+            // Noi phan chu thuong con lai neu tu co nhieu hon 1 ky tu.
             if (wordArray[index].length() > 1) {
                 textBuilder.append(wordArray[index].substring(1));
             }
 
-            // Insert single space between adjacent words.
+            // Chen mot dau cach giua cac tu lien ke.
             if (index < (wordArray.length - 1)) {
                 textBuilder.append(" ");
             }

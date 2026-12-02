@@ -10,31 +10,31 @@ import java.util.ResourceBundle;
 public final class Validation {
 
     /**
-     * Prevents instantiation of this validation utility class.
+     * Ngan khoi tao lop tien ich kiem tra du lieu.
      */
     private Validation() {
-        // Utility class constructor intentionally kept private.
+        // Giu constructor private cho lop tien ich.
     }
 
     /**
-     * Loads a localized message from the resource bundle for the given locale.
+     * Tai thong bao theo ngon ngu tu ResourceBundle voi locale da cho.
      */
     public static String getLocalizedMessage(Locale targetLocale, String messageKey) {
         Locale effectiveLocale = targetLocale;
         ResourceBundle messageBundle = null;
 
-        // Default to English locale if caller did not provide one.
+        // Mac dinh dung tieng Anh neu ben goi khong truyen locale.
         if (effectiveLocale == null) {
             effectiveLocale = Locale.forLanguageTag(Constants.LOCALE_ENGLISH);
         }
 
-        // Resolve bundle for target locale and fetch localized message.
+        // Nap goi tai nguyen theo locale va lay chuoi thong bao tuong ung.
         messageBundle = ResourceBundle.getBundle(Constants.BUNDLE_BASE_NAME, effectiveLocale);
         return messageBundle.getString(messageKey);
     }
 
     /**
-     * Parses a raw string into an integer and verifies inclusive range bounds.
+     * Phan tich chuoi thanh so nguyen va kiem tra mien gia tri dong.
      */
     public static int parseIntegerInRange(
             String rawInput,
@@ -44,21 +44,21 @@ public final class Validation {
         String trimmedInput = "";
         int parsedValue = 0;
 
-        // Reject null or blank menu choice input.
+        // Tu choi lua chon menu null hoac bo trong.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             throw new InvalidInputException(Message.ERROR_EMPTY_INPUT);
         }
 
         trimmedInput = rawInput.trim();
 
-        // Parse string into integer value.
+        // Chuyen chuoi thanh gia tri so nguyen.
         try {
             parsedValue = Integer.parseInt(trimmedInput);
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(Message.ERROR_INVALID_INTEGER);
         }
 
-        // Enforce inclusive lower and upper bounds.
+        // Kiem tra can duoi va can tren bao gom hai dau mut.
         if ((parsedValue < minValue) || (parsedValue > maxValue)) {
             throw new OutOfRangeException(rangeErrorMessage);
         }
@@ -67,7 +67,7 @@ public final class Validation {
     }
 
     /**
-     * Validates that the account number consists of exactly 10 digits.
+     * Kiem tra so tai khoan gom dung 10 chu so.
      */
     public static String validateAccountNumber(
             String rawInput,
@@ -75,7 +75,7 @@ public final class Validation {
         String trimmedInput = "";
         String errorMessage = "";
 
-        // Reject null or blank input with localized error message.
+        // Tu choi dau vao null hoac trong voi thong bao theo ngon ngu.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             errorMessage = Validation.getLocalizedMessage(targetLocale, Message.KEY_ERROR_EMPTY);
             throw new InvalidInputException(errorMessage);
@@ -83,7 +83,7 @@ public final class Validation {
 
         trimmedInput = rawInput.trim();
 
-        // Verify account number matches exact 10-digit pattern.
+        // Kiem tra so tai khoan khop mau gom dung 10 chu so.
         if (!trimmedInput.matches(Constants.ACCOUNT_REGEX)) {
             errorMessage = Validation.getLocalizedMessage(targetLocale, Message.KEY_ERROR_ACCOUNT);
             throw new InvalidInputException(errorMessage);
@@ -93,20 +93,20 @@ public final class Validation {
     }
 
     /**
-     * Validates that password is 8-31 chars containing both letters and digits.
+     * Kiem tra mat khau dai 8-31 ky tu va co ca chu cai lan chu so.
      */
     public static String validatePassword(
             String rawInput,
             Locale targetLocale) throws InvalidInputException {
         String errorMessage = "";
 
-        // Reject null or blank password input.
+        // Tu choi mat khau null hoac bo trong.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             errorMessage = Validation.getLocalizedMessage(targetLocale, Message.KEY_ERROR_EMPTY);
             throw new InvalidInputException(errorMessage);
         }
 
-        // Verify password length (8-31) and alphanumeric letter+digit composition.
+        // Kiem tra do dai 8-31 ky tu va gom ca chu cai lan chu so.
         if (!rawInput.matches(Constants.PASSWORD_REGEX)) {
             errorMessage = Validation.getLocalizedMessage(targetLocale, Message.KEY_ERROR_PASSWORD);
             throw new InvalidInputException(errorMessage);
@@ -116,7 +116,7 @@ public final class Validation {
     }
 
     /**
-     * Validates that user captcha input matches the generated captcha exactly.
+     * Kiem tra ma captcha nguoi dung nhap khop chinh xac voi ma da sinh.
      */
     public static String validateCaptcha(
             String rawInput,
@@ -125,7 +125,7 @@ public final class Validation {
         String trimmedInput = "";
         String errorMessage = "";
 
-        // Reject null or blank captcha input.
+        // Tu choi ma captcha null hoac bo trong.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             errorMessage = Validation.getLocalizedMessage(targetLocale, Message.KEY_ERROR_EMPTY);
             throw new InvalidInputException(errorMessage);
@@ -133,7 +133,7 @@ public final class Validation {
 
         trimmedInput = rawInput.trim();
 
-        // Require exact case-sensitive match against generated captcha string.
+        // Yeu cau khop chinh xac phan biet hoa thuong voi ma captcha da sinh.
         if ((expectedCaptcha == null) || !trimmedInput.equals(expectedCaptcha)) {
             errorMessage = Validation.getLocalizedMessage(targetLocale, Message.KEY_ERROR_CAPTCHA);
             throw new InvalidInputException(errorMessage);

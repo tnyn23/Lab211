@@ -11,7 +11,7 @@ public class LoginRequestDTO {
     private final String inputCaptcha;
 
     /**
-     * Constructs a LoginRequestDTO carrying all login input data from Main.
+     * Khoi tao LoginRequestDTO chua toan bo du lieu dang nhap tu Main.
      */
     public LoginRequestDTO(
             Locale newLocale,
@@ -19,7 +19,7 @@ public class LoginRequestDTO {
             String newPassword,
             String newGeneratedCaptcha,
             String newInputCaptcha) {
-        // Store immutable request fields for downstream validation and service use.
+        // Luu cac truong bat bien phuc vu kiem tra va xu ly o tang service.
         this.locale = newLocale;
         this.accountNumber = newAccountNumber;
         this.password = newPassword;
@@ -28,35 +28,35 @@ public class LoginRequestDTO {
     }
 
     /**
-     * Returns the selected UI locale.
+     * Tra ve ngon ngu giao dien da chon.
      */
     public Locale getLocale() {
         return this.locale;
     }
 
     /**
-     * Returns the submitted account number.
+     * Tra ve so tai khoan nguoi dung da nhap.
      */
     public String getAccountNumber() {
         return this.accountNumber;
     }
 
     /**
-     * Returns the submitted password.
+     * Tra ve mat khau nguoi dung da nhap.
      */
     public String getPassword() {
         return this.password;
     }
 
     /**
-     * Returns the generated captcha challenge string.
+     * Tra ve chuoi ma captcha he thong da sinh.
      */
     public String getGeneratedCaptcha() {
         return this.generatedCaptcha;
     }
 
     /**
-     * Returns the captcha string entered by the user.
+     * Tra ve chuoi ma captcha nguoi dung da nhap.
      */
     public String getInputCaptcha() {
         return this.inputCaptcha;

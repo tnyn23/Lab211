@@ -7,20 +7,20 @@ public class ArrayRepository implements IArrayRepository {
     private final ArrayEntity arrayEntity = new ArrayEntity();
 
     /**
-     * Stores the provided integer array inside the underlying ArrayEntity.
+     * Luu mang so nguyen duoc truyen vao ben trong ArrayEntity.
      */
     @Override
     public void saveNumberArray(int [] newNumberArray) {
-        // Delegate defensive storage to ArrayEntity.
+        // Uy quyen viec sao chep va luu tru an toan cho ArrayEntity.
         this.arrayEntity.setNumberArray(newNumberArray);
     }
 
     /**
-     * Returns a copy of the integer array stored in ArrayEntity.
+     * Tra ve ban sao cua mang so nguyen luu trong ArrayEntity.
      */
     @Override
     public int [] findNumberArray() {
-        // Return defensive copy from the model entity.
+        // Tra ve ban sao mang tu thuc the model.
         return this.arrayEntity.getNumberArray();
     }
 }

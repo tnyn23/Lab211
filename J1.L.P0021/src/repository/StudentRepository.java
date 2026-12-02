@@ -10,46 +10,46 @@ public class StudentRepository implements IStudentRepository {
     private final List<Student> studentList;
 
     /**
-     * Constructs a StudentRepository backed by an in-memory ArrayList.
+     * Khoi tao StudentRepository luu tru trong bo nho bang ArrayList.
      */
     public StudentRepository() {
-        // Initialize underlying enrollment storage list.
+        // Khoi tao danh sach luu cac ban ghi dang ky sinh vien.
         this.studentList = new ArrayList<>();
     }
 
     /**
-     * Stores a non-null student enrollment entity.
+     * Luu mot thuc the dang ky sinh vien khac null.
      */
     @Override
     public void addStudent(Student targetStudent) {
-        // Append valid enrollment record into the list.
+        // Them ban ghi dang ky hop le vao danh sach.
         if (targetStudent != null) {
             this.studentList.add(targetStudent);
         }
     }
 
     /**
-     * Returns a defensive copy of all stored student enrollments.
+     * Tra ve ban sao bao ve cua tat ca ban ghi dang ky da luu.
      */
     @Override
     public List<Student> findAllStudentList() {
-        // Return shallow copy so sorting in callers does not mutate storage.
+        // Tra ve ban sao nong de ben goi sap xep khong doi du lieu goc.
         return new ArrayList<>(this.studentList);
     }
 
     /**
-     * Returns all enrollment records matching the given student Id ignoring case.
+     * Tra ve tat ca ban ghi khop ma sinh vien khong phan biet hoa thuong.
      */
     @Override
     public List<Student> findStudentListById(String targetStudentId) {
         List<Student> matchedList = new ArrayList<>();
 
-        // Return empty list when search Id is null.
+        // Tra ve danh sach rong khi ma sinh vien can tim la null.
         if (targetStudentId == null) {
             return matchedList;
         }
 
-        // Collect all enrollments belonging to the target student Id.
+        // Thu thap tat ca ban ghi dang ky thuoc ma sinh vien muc tieu.
         for (Student currentStudent : this.studentList) {
             if (currentStudent.getStudentId().equalsIgnoreCase(targetStudentId)) {
                 matchedList.add(currentStudent);
@@ -60,7 +60,7 @@ public class StudentRepository implements IStudentRepository {
     }
 
     /**
-     * Finds the exact enrollment matching (studentId, semester, courseName).
+     * Tim ban ghi dang ky khop chinh xac (studentId, semester, courseName).
      */
     @Override
     public Student findEnrollment(
@@ -69,14 +69,14 @@ public class StudentRepository implements IStudentRepository {
             CourseName targetCourseName) {
         Student matchedStudent = null;
 
-        // Guard against missing composite key components.
+        // Kiem tra chong thieu thanh phan cua khoa ket hop.
         if ((targetStudentId == null)
                 || (targetSemester == null)
                 || (targetCourseName == null)) {
             return null;
         }
 
-        // Scan list for an enrollment matching all three composite key parts.
+        // Duyet danh sach de tim ban ghi khop du ba thanh phan khoa.
         for (Student currentStudent : this.studentList) {
             if (currentStudent.getStudentId().equalsIgnoreCase(targetStudentId)
                     && currentStudent.getSemester().equalsIgnoreCase(targetSemester)
@@ -90,11 +90,11 @@ public class StudentRepository implements IStudentRepository {
     }
 
     /**
-     * Removes the specified student enrollment instance from storage.
+     * Xoa doi tuong dang ky sinh vien da chi dinh khoi kho luu tru.
      */
     @Override
     public boolean removeStudent(Student targetStudent) {
-        // Guard against null removal argument.
+        // Kiem tra chong tham so can xoa bi null.
         if (targetStudent == null) {
             return false;
         }
@@ -103,7 +103,7 @@ public class StudentRepository implements IStudentRepository {
     }
 
     /**
-     * Returns the current number of stored enrollment records.
+     * Tra ve so luong ban ghi dang ky hien dang luu tru.
      */
     @Override
     public int countStudentList() {

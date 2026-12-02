@@ -13,7 +13,7 @@ public class SalaryHistoryResponseDTO {
     private LocalDate adjustDate = null;
 
     /**
-     * Constructs a SalaryHistoryResponseDTO with all display attributes.
+     * Khoi tao SalaryHistoryResponseDTO voi day du thuoc tinh hien thi.
      */
     public SalaryHistoryResponseDTO(
             String newWorkerId,
@@ -23,7 +23,7 @@ public class SalaryHistoryResponseDTO {
             SalaryStatus newStatus,
             LocalDate newAdjustDate
     ) {
-        // Assign response fields from constructor arguments.
+        // Gan cac truong phan hoi tu tham so constructor.
         this.workerId = newWorkerId;
         this.workerName = newWorkerName;
         this.age = newAge;
@@ -33,98 +33,98 @@ public class SalaryHistoryResponseDTO {
     }
 
     /**
-     * Returns the worker Id.
+     * Tra ve Id cong nhan.
      */
     public String getWorkerId() {
-        // Return stored worker Id.
+        // Tra ve Id cong nhan da luu.
         return this.workerId;
     }
 
     /**
-     * Sets the worker Id.
+     * Cap nhat Id cong nhan.
      */
     public void setWorkerId(String newWorkerId) {
-        // Update stored worker Id.
+        // Gan Id cong nhan moi.
         this.workerId = newWorkerId;
     }
 
     /**
-     * Returns the worker name.
+     * Tra ve ten cong nhan.
      */
     public String getWorkerName() {
-        // Return stored worker name.
+        // Tra ve ten cong nhan da luu.
         return this.workerName;
     }
 
     /**
-     * Sets the worker name.
+     * Cap nhat ten cong nhan.
      */
     public void setWorkerName(String newWorkerName) {
-        // Update stored worker name.
+        // Gan ten cong nhan moi.
         this.workerName = newWorkerName;
     }
 
     /**
-     * Returns the worker age.
+     * Tra ve tuoi cong nhan.
      */
     public int getAge() {
-        // Return stored worker age.
+        // Tra ve tuoi cong nhan da luu.
         return this.age;
     }
 
     /**
-     * Sets the worker age.
+     * Cap nhat tuoi cong nhan.
      */
     public void setAge(int newAge) {
-        // Update stored worker age.
+        // Gan tuoi cong nhan moi.
         this.age = newAge;
     }
 
     /**
-     * Returns the salary after adjustment.
+     * Tra ve muc luong sau dieu chinh.
      */
     public double getSalary() {
-        // Return stored salary.
+        // Tra ve muc luong da luu.
         return this.salary;
     }
 
     /**
-     * Sets the salary after adjustment.
+     * Cap nhat muc luong sau dieu chinh.
      */
     public void setSalary(double newSalary) {
-        // Update stored salary.
+        // Gan muc luong moi.
         this.salary = newSalary;
     }
 
     /**
-     * Returns the salary status direction.
+     * Tra ve trang thai tang hoac giam luong.
      */
     public SalaryStatus getStatus() {
-        // Return stored status.
+        // Tra ve trang thai luong da luu.
         return this.status;
     }
 
     /**
-     * Sets the salary status direction.
+     * Cap nhat trang thai tang hoac giam luong.
      */
     public void setStatus(SalaryStatus newStatus) {
-        // Update stored status.
+        // Gan trang thai luong moi.
         this.status = newStatus;
     }
 
     /**
-     * Returns the salary adjustment date.
+     * Tra ve ngay dieu chinh luong.
      */
     public LocalDate getAdjustDate() {
-        // Return stored adjustment date.
+        // Tra ve ngay dieu chinh da luu.
         return this.adjustDate;
     }
 
     /**
-     * Sets the salary adjustment date.
+     * Cap nhat ngay dieu chinh luong.
      */
     public void setAdjustDate(LocalDate newAdjustDate) {
-        // Update stored adjustment date.
+        // Gan ngay dieu chinh moi.
         this.adjustDate = newAdjustDate;
     }
 }

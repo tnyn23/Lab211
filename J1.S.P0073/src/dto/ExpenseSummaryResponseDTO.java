@@ -9,13 +9,13 @@ public class ExpenseSummaryResponseDTO {
     private double totalAmount = 0.0;
 
     /**
-     * Constructs an ExpenseSummaryResponseDTO with expense list and total sum.
+     * Khoi tao ExpenseSummaryResponseDTO gom danh sach chi phi va tong tien.
      */
     public ExpenseSummaryResponseDTO(
             List<ExpenseResponseDTO> newExpenseList,
             double newTotalAmount
     ) {
-        // Copy list defensively when non-null to preserve encapsulation.
+        // Sao chep phong ve khi danh sach khac null de dam bao tinh dong goi.
         if (newExpenseList != null) {
             this.expenseList = new ArrayList<>(newExpenseList);
         }
@@ -24,18 +24,18 @@ public class ExpenseSummaryResponseDTO {
     }
 
     /**
-     * Returns a defensive copy of the expense response list.
+     * Tra ve ban sao phong ve cua danh sach phan hoi chi phi.
      */
     public List<ExpenseResponseDTO> getExpenseList() {
-        // Return a fresh copy to protect internal list state.
+        // Tra ve ban sao moi de bao ve trang thai danh sach noi bo.
         return new ArrayList<>(this.expenseList);
     }
 
     /**
-     * Replaces the stored expense response list with a defensive copy.
+     * Thay the danh sach chi phi luu tru bang mot ban sao phong ve.
      */
     public void setExpenseList(List<ExpenseResponseDTO> newExpenseList) {
-        // Copy list defensively or reset to an empty list when null.
+        // Sao chep danh sach hoac dat lai thanh rong khi tham so bi null.
         if (newExpenseList != null) {
             this.expenseList = new ArrayList<>(newExpenseList);
         } else {
@@ -44,18 +44,18 @@ public class ExpenseSummaryResponseDTO {
     }
 
     /**
-     * Returns the total amount across all expenses.
+     * Tra ve tong so tien cua tat ca khoan chi phi.
      */
     public double getTotalAmount() {
-        // Return stored total amount.
+        // Tra ve tong so tien da luu.
         return this.totalAmount;
     }
 
     /**
-     * Sets the total amount across all expenses.
+     * Cap nhat tong so tien cua tat ca khoan chi phi.
      */
     public void setTotalAmount(double newTotalAmount) {
-        // Update stored total amount.
+        // Gan tong so tien moi.
         this.totalAmount = newTotalAmount;
     }
 }

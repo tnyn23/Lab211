@@ -7,26 +7,26 @@ import exception.OutOfRangeException;
 public final class Validation {
 
     /**
-     * Prevent instantiation of validation utility class.
+     * Ngan viec khoi tao doi tuong tu lop tien ich kiem tra du lieu.
      */
     private Validation() {
     }
 
     /**
-     * Parses a raw string into an integer after checking for blank input.
+     * Chuyen chuoi thanh so nguyen sau khi kiem tra dau vao khong rong.
      */
     public static int parseInt(String rawInput) throws InvalidInputException {
         int parsedNumber = 0;
         String trimmedInput = "";
 
-        // Reject null or blank strings before parsing.
+        // Tu choi chuoi null hoac rong truoc khi chuyen doi.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             throw new InvalidInputException(Message.ERROR_EMPTY_INPUT);
         }
 
         trimmedInput = rawInput.trim();
 
-        // Convert trimmed string to integer and wrap format errors.
+        // Chuyen chuoi da cat khoang trang sang so nguyen va boc loi dinh dang.
         try {
             parsedNumber = Integer.parseInt(trimmedInput);
         } catch (NumberFormatException ex) {
@@ -37,16 +37,16 @@ public final class Validation {
     }
 
     /**
-     * Parses an integer and verifies that it falls within [minValue, maxValue].
+     * Chuyen chuoi thanh so nguyen va kiem tra nam trong [minValue, maxValue].
      */
     public static int parseIntInRange(String rawInput, int minValue, int maxValue)
             throws InvalidInputException, OutOfRangeException {
         int parsedNumber = 0;
 
-        // Parse integer using the base parser method.
+        // Chuyen doi so nguyen bang phuong thuc co ban.
         parsedNumber = Validation.parseInt(rawInput);
 
-        // Validate lower and upper bounds.
+        // Kiem tra gioi han duoi va gioi han tren.
         if ((parsedNumber < minValue) || (parsedNumber > maxValue)) {
             throw new OutOfRangeException(Message.ERROR_OUT_OF_RANGE);
         }

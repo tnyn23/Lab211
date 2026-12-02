@@ -13,30 +13,30 @@ public class ExpenseView {
     private ExpenseSummaryResponseDTO summaryResponse = null;
 
     /**
-     * Sets a status or error message to render on the next render call.
+     * Gan thong bao trang thai hoac loi de hien thi o lan render tiep theo.
      */
     public void setMessage(String newMessage) {
-        // Store message and clear previous summary response.
+        // Luu thong bao va xoa du lieu tong hop cu.
         this.message = newMessage;
         this.summaryResponse = null;
     }
 
     /**
-     * Sets the expense summary ResponseDTO to render on the next render call.
+     * Gan ResponseDTO tong hop chi phi de hien thi o lan render tiep theo.
      */
     public void setSummaryResponse(ExpenseSummaryResponseDTO newSummaryResponse) {
-        // Store summary DTO and clear previous plain message.
+        // Luu DTO tong hop va xoa thong bao van ban cu.
         this.summaryResponse = newSummaryResponse;
         this.message = "";
     }
 
     /**
-     * Builds the complete output with StringBuilder and prints it once.
+     * Ghep toan bo noi dung hien thi bang StringBuilder va in mot lan.
      */
     public void render() {
         StringBuilder outputBuilder = new StringBuilder();
 
-        // Format summary table when summary DTO is set, otherwise render message.
+        // Dinh dang bang tong hop khi co summary DTO, nguoc lai in thong bao.
         if (this.summaryResponse != null) {
             List<ExpenseResponseDTO> expenseList = this.summaryResponse.getExpenseList();
 
@@ -70,7 +70,7 @@ public class ExpenseView {
             outputBuilder.append(this.message);
         }
 
-        // Print the prepared view output once.
+        // In toan bo ket qua view da chuan bi mot lan duy nhat.
         System.out.println(outputBuilder.toString());
     }
 }

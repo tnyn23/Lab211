@@ -6,22 +6,22 @@ import model.Expense;
 public interface IExpenseRepository {
 
     /**
-     * Generates the next monotonically increasing unique expense Id.
+     * Sinh Id chi phi duy nhat tang dan don dieu tiep theo.
      */
     int generateNextId();
 
     /**
-     * Persists a new Expense entity into repository storage.
+     * Luu mot doi tuong Expense moi vao bo luu tru repository.
      */
     void saveExpense(Expense newExpense);
 
     /**
-     * Removes an Expense matching the given Id and returns true if deleted.
+     * Xoa Expense co Id khop va tra ve true neu xoa thanh cong.
      */
     boolean deleteById(int targetId);
 
     /**
-     * Returns a defensive copy of all stored Expense entities.
+     * Tra ve ban sao phong ve cua tat ca doi tuong Expense da luu.
      */
     List<Expense> findAllExpenseList();
 }

@@ -13,7 +13,7 @@ public class SalaryHistory implements Comparable<SalaryHistory> {
     private LocalDate adjustDate = null;
 
     /**
-     * Constructs a SalaryHistory record with all required attributes.
+     * Khoi tao ban ghi SalaryHistory voi day du thuoc tinh bat buoc.
      */
     public SalaryHistory(
             String newWorkerId,
@@ -23,7 +23,7 @@ public class SalaryHistory implements Comparable<SalaryHistory> {
             SalaryStatus newStatus,
             LocalDate newAdjustDate
     ) {
-        // Assign all snapshot fields from constructor arguments.
+        // Gan toan bo cac truong luu vet tu tham so constructor.
         this.workerId = newWorkerId;
         this.workerName = newWorkerName;
         this.age = newAge;
@@ -33,117 +33,117 @@ public class SalaryHistory implements Comparable<SalaryHistory> {
     }
 
     /**
-     * Returns the worker Id for this history record.
+     * Tra ve Id cong nhan cua ban ghi lich su.
      */
     public String getWorkerId() {
-        // Return stored worker Id.
+        // Tra ve Id cong nhan da luu.
         return this.workerId;
     }
 
     /**
-     * Sets the worker Id for this history record.
+     * Cap nhat Id cong nhan cua ban ghi lich su.
      */
     public void setWorkerId(String newWorkerId) {
-        // Update stored worker Id.
+        // Gan Id cong nhan moi.
         this.workerId = newWorkerId;
     }
 
     /**
-     * Returns the worker name for this history record.
+     * Tra ve ten cong nhan cua ban ghi lich su.
      */
     public String getWorkerName() {
-        // Return stored worker name.
+        // Tra ve ten cong nhan da luu.
         return this.workerName;
     }
 
     /**
-     * Sets the worker name for this history record.
+     * Cap nhat ten cong nhan cua ban ghi lich su.
      */
     public void setWorkerName(String newWorkerName) {
-        // Update stored worker name.
+        // Gan ten cong nhan moi.
         this.workerName = newWorkerName;
     }
 
     /**
-     * Returns the worker age at the time of adjustment.
+     * Tra ve tuoi cong nhan tai thoi diem dieu chinh.
      */
     public int getAge() {
-        // Return stored worker age.
+        // Tra ve tuoi cong nhan da luu.
         return this.age;
     }
 
     /**
-     * Sets the worker age at the time of adjustment.
+     * Cap nhat tuoi cong nhan tai thoi diem dieu chinh.
      */
     public void setAge(int newAge) {
-        // Update stored worker age.
+        // Gan tuoi cong nhan moi.
         this.age = newAge;
     }
 
     /**
-     * Returns the resulting salary after adjustment.
+     * Tra ve muc luong ket qua sau dieu chinh.
      */
     public double getSalary() {
-        // Return stored adjusted salary.
+        // Tra ve muc luong sau dieu chinh da luu.
         return this.salary;
     }
 
     /**
-     * Sets the resulting salary after adjustment.
+     * Cap nhat muc luong ket qua sau dieu chinh.
      */
     public void setSalary(double newSalary) {
-        // Update stored adjusted salary.
+        // Gan muc luong sau dieu chinh moi.
         this.salary = newSalary;
     }
 
     /**
-     * Returns the salary adjustment direction status.
+     * Tra ve trang thai tang hoac giam luong.
      */
     public SalaryStatus getStatus() {
-        // Return stored adjustment status.
+        // Tra ve trang thai dieu chinh da luu.
         return this.status;
     }
 
     /**
-     * Sets the salary adjustment direction status.
+     * Cap nhat trang thai tang hoac giam luong.
      */
     public void setStatus(SalaryStatus newStatus) {
-        // Update stored adjustment status.
+        // Gan trang thai dieu chinh moi.
         this.status = newStatus;
     }
 
     /**
-     * Returns the date of the salary adjustment.
+     * Tra ve ngay dieu chinh luong.
      */
     public LocalDate getAdjustDate() {
-        // Return stored adjustment date.
+        // Tra ve ngay dieu chinh da luu.
         return this.adjustDate;
     }
 
     /**
-     * Sets the date of the salary adjustment.
+     * Cap nhat ngay dieu chinh luong.
      */
     public void setAdjustDate(LocalDate newAdjustDate) {
-        // Update stored adjustment date.
+        // Gan ngay dieu chinh moi.
         this.adjustDate = newAdjustDate;
     }
 
     /**
-     * Compares two SalaryHistory records ascending by workerId, then adjustDate.
+     * So sanh hai ban ghi SalaryHistory tang dan theo workerId, sau do theo adjustDate.
      */
     @Override
     public int compareTo(SalaryHistory otherHistory) {
         int compareResult = 0;
 
-        // Place non-null records before null references safely.
+        // Dat ban ghi khac null dung truoc tham chieu null mot cach an toan.
         if (otherHistory == null) {
             return 1;
         }
 
-        // Compare worker Ids ascending without case sensitivity.
+        // So sanh Id cong nhan tang dan khong phan biet hoa thuong.
         compareResult = this.workerId.compareToIgnoreCase(otherHistory.getWorkerId());
 
-        // Tie-break by adjustment date ascending when Ids match.
+        // Phan dinh thu tu tang dan theo ngay dieu chinh khi trung Id.
         if ((compareResult == 0)
                 && (this.adjustDate != null)
                 && (otherHistory.getAdjustDate() != null)) {

@@ -34,9 +34,9 @@ public final class Message {
     public static final String LABEL_PERIMETER = "Perimeter: ";
 
     /**
-     * Prevents instantiation of the message utility class.
+     * Ngan viec khoi tao doi tuong tu lop thong bao.
      */
     private Message() {
-        // Utility class constructor intentionally left empty.
+        // Constructor rong co chu dich cho lop tien ich.
     }
 }

@@ -17,27 +17,27 @@ public class TaskService implements ITaskService {
     private final ITaskRepository taskRepository;
 
     /**
-     * Constructs TaskService with a repository dependency.
+     * Khoi tao TaskService voi phu thuoc repository.
      */
     public TaskService(ITaskRepository newTaskRepository) {
-        // Inject repository to decouple business logic from storage.
+        // Tiem repository de tach biet nghiep vu khoi tang luu tru.
         this.taskRepository = newTaskRepository;
     }
 
     /**
-     * Checks time order and schedule overlap, then persists the new task.
+     * Kiem tra thu tu gio va trung lich, sau do luu cong viec moi.
      */
     @Override
     public int addTask(TaskRequestDTO requestDto) throws TaskBusinessException {
         int assignedId = 0;
         Task createdTask = null;
 
-        // Ensure planned start time is strictly before end time.
+        // Dam bao gio bat dau du kien nho hon han gio ket thuc.
         if (requestDto.getPlanFrom() >= requestDto.getPlanTo()) {
             throw new TaskBusinessException(Message.ERROR_TIME_ORDER);
         }
 
-        // Prevent overlapping schedule for the same assignee on the same day.
+        // Ngan trung lich cua cung nguoi phu trach trong cung mot ngay.
         if (this.hasScheduleConflict(
                 requestDto.getAssignee(),
                 requestDto.getTaskDate(),
@@ -47,7 +47,7 @@ public class TaskService implements ITaskService {
             throw new TaskBusinessException(Message.ERROR_OVERLAP);
         }
 
-        // Generate Id, construct entity, and persist through repository.
+        // Sinh ma Id, tao thuc the va luu qua repository.
         assignedId = this.taskRepository.generateNextId();
         createdTask = new Task(
                 assignedId,
@@ -65,30 +65,30 @@ public class TaskService implements ITaskService {
     }
 
     /**
-     * Deletes a task by Id or throws TaskBusinessException when absent.
+     * Xoa cong viec theo Id hoac nem TaskBusinessException neu khong tim thay.
      */
     @Override
     public void deleteTaskById(int targetId) throws TaskBusinessException {
         boolean isDeleted = false;
 
-        // Request deletion from repository.
+        // Gui yeu cau xoa xuong repository.
         isDeleted = this.taskRepository.deleteById(targetId);
 
-        // Throw business exception when no task matches the given Id.
+        // Nem ngoai le nghiep vu khi khong co cong viec nao khop Id.
         if (!isDeleted) {
             throw new TaskBusinessException(Message.ERROR_NOT_FOUND);
         }
     }
 
     /**
-     * Returns all stored tasks mapped to TaskResponseDTO objects.
+     * Tra ve tat ca cong viec da anh xa sang TaskResponseDTO.
      */
     @Override
     public List<TaskResponseDTO> getAllTaskList() {
         List<Task> storedTaskList = this.taskRepository.findAllTaskList();
         List<TaskResponseDTO> responseList = new ArrayList<>();
 
-        // Convert each Task entity to a display-ready TaskResponseDTO.
+        // Chuyen tung thuc the Task sang TaskResponseDTO de hien thi.
         for (Task currentTask : storedTaskList) {
             responseList.add(this.mapToResponseDto(currentTask));
         }
@@ -97,7 +97,7 @@ public class TaskService implements ITaskService {
     }
 
     /**
-     * Checks whether the assignee already has an overlapping task on the date.
+     * Kiem tra nguoi phu trach da co cong viec trung gio trong ngay hay chua.
      */
     private boolean hasScheduleConflict(String targetAssignee, LocalDate targetDate,
             double newStart, double newEnd) {
@@ -107,14 +107,14 @@ public class TaskService implements ITaskService {
         boolean isSameDate = false;
         boolean isTimeOverlap = false;
 
-        // Compare new schedule against every existing task.
+        // So sanh lich moi voi tung cong viec da luu.
         for (Task currentTask : existingTaskList) {
             isSameAssignee = currentTask.getAssignee().equalsIgnoreCase(targetAssignee);
             isSameDate = currentTask.getTaskDate().equals(targetDate);
             isTimeOverlap = (newStart < currentTask.getPlanTo())
                     && (newEnd > currentTask.getPlanFrom());
 
-            // Flag conflict when assignee, date, and interval all overlap.
+            // Bao trung lich khi cung nguoi phu trach, cung ngay va chong gio.
             if (isSameAssignee && isSameDate && isTimeOverlap) {
                 hasConflict = true;
                 break;
@@ -125,7 +125,7 @@ public class TaskService implements ITaskService {
     }
 
     /**
-     * Converts a Task model entity into a TaskResponseDTO for the view layer.
+     * Chuyen thuc the Task sang TaskResponseDTO cho tang view.
      */
     private TaskResponseDTO mapToResponseDto(Task sourceTask) {
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern(
@@ -133,7 +133,7 @@ public class TaskService implements ITaskService {
         );
         String formattedDate = "";
 
-        // Format date string before constructing response DTO.
+        // Dinh dang chuoi ngay truoc khi tao response DTO.
         formattedDate = sourceTask.getTaskDate().format(dateFormatter);
 
         return new TaskResponseDTO(

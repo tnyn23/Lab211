@@ -19,32 +19,32 @@ public class StudentController {
     private final StudentView studentView;
 
     /**
-     * Constructs StudentController with default repository, service, and view.
+     * Khoi tao StudentController voi repository, service va view mac dinh.
      */
     public StudentController() {
-        // Wire default dependencies so Main stays decoupled from lower layers.
+        // Gan phu thuoc mac dinh de Main tach biet khoi cac tang duoi.
         this(new StudentService(new StudentRepository()), new StudentView());
     }
 
     /**
-     * Constructs StudentController with injected service and view dependencies.
+     * Khoi tao StudentController voi service va view duoc truyen vao.
      */
     public StudentController(
             IStudentService newStudentService,
             StudentView newStudentView) {
-        // Store injected service and view instances for dependency injection.
+        // Luu service va view duoc tiem phu thuoc.
         this.studentService = newStudentService;
         this.studentView = newStudentView;
     }
 
     /**
-     * Handles creating a student enrollment and renders the result once.
+     * Xu ly tao moi dang ky sinh vien va hien thi ket qua mot lan.
      */
     public void handleCreateStudent(StudentRequestDTO requestDTO) {
         StudentResponseDTO createdDTO = null;
         String outputText = "";
 
-        // Delegate creation to service and format outcome message.
+        // Uy quyen tao moi cho service va dinh dang thong bao ket qua.
         try {
             createdDTO = this.studentService.createStudent(requestDTO);
             outputText = formatActionSummary(Message.SUCCESS_CREATE, createdDTO);
@@ -52,32 +52,32 @@ public class StudentController {
             outputText = ex.getMessage();
         }
 
-        // Send result to view attribute and render exactly once.
+        // Truyen ket qua qua thuoc tinh view va hien thi dung mot lan.
         this.studentView.setDisplayMessage(outputText);
         this.studentView.render();
     }
 
     /**
-     * Handles finding and sorting students and renders the table once.
+     * Xu ly tim kiem, sap xep sinh vien va hien thi bang mot lan.
      */
     public void handleFindAndSort(StudentRequestDTO requestDTO) {
         List<StudentResponseDTO> matchedResponseList =
                 this.studentService.findAndSortStudentList(requestDTO);
 
-        // Pass sorted DTO list to view attribute and render exactly once.
+        // Truyen danh sach DTO da sap xep cho view va hien thi mot lan.
         this.studentView.setStudentResponseList(matchedResponseList);
         this.studentView.render();
     }
 
     /**
-     * Handles updating or deleting a student enrollment and renders once.
+     * Xu ly cap nhat hoac xoa ban ghi sinh vien va hien thi mot lan.
      */
     public void handleUpdateOrDelete(StudentUpdateRequestDTO requestDTO) {
         StudentResponseDTO affectedDTO = null;
         String prefixMessage = "";
         String outputText = "";
 
-        // Delegate update/delete action to service and format outcome message.
+        // Uy quyen cap nhat/xoa cho service va dinh dang thong bao ket qua.
         try {
             affectedDTO = this.studentService.processUpdateOrDelete(requestDTO);
             if (Constants.ACTION_DELETE.equalsIgnoreCase(requestDTO.getActionType())) {
@@ -90,32 +90,32 @@ public class StudentController {
             outputText = ex.getMessage();
         }
 
-        // Send result to view attribute and render exactly once.
+        // Truyen ket qua qua thuoc tinh view va hien thi dung mot lan.
         this.studentView.setDisplayMessage(outputText);
         this.studentView.render();
     }
 
     /**
-     * Generates the student course total report and renders the table once.
+     * Tong hop bao cao so luong khoa hoc cua sinh vien va hien thi mot lan.
      */
     public void handleReport() {
         List<StudentReportResponseDTO> reportResponseList =
                 this.studentService.generateReportList();
 
-        // Pass aggregated report list to view attribute and render exactly once.
+        // Truyen danh sach bao cao cho view va hien thi dung mot lan.
         this.studentView.setReportResponseList(reportResponseList);
         this.studentView.render();
     }
 
     /**
-     * Formats a concise one-line summary for create, update, or delete outcomes.
+     * Dinh dang dong tom tat cho ket qua tao moi, cap nhat hoac xoa.
      */
     private String formatActionSummary(
             String prefixMessage,
             StudentResponseDTO targetDTO) {
         StringBuilder summaryBuilder = new StringBuilder();
 
-        // Assemble status line with StringBuilder to avoid String concatenation.
+        // Ghep dong trang thai bang StringBuilder de tranh noi chuoi truc tiep.
         summaryBuilder.append(prefixMessage);
         summaryBuilder.append(targetDTO.getStudentId());
         summaryBuilder.append(Constants.SUMMARY_SEPARATOR);

@@ -17,9 +17,9 @@ public final class Constants {
     public static final String TABLE_ROW_FORMAT = "%-10s%-25s%-20.1f%-20s";
 
     /**
-     * Prevents instantiation of the constants utility class.
+     * Ngan khoi tao doi tuong cua lop tien ich hang so.
      */
     private Constants() {
-        // Utility class constructor intentionally left empty.
+        // Constructor lop tien ich duoc de trong co chu dich.
     }
 }

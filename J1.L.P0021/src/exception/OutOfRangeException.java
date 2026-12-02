@@ -5,10 +5,10 @@ public class OutOfRangeException extends Exception {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Constructs an OutOfRangeException with the given error message.
+     * Khoi tao OutOfRangeException voi thong bao loi da cho.
      */
     public OutOfRangeException(String errorMessage) {
-        // Forward range error message to Exception base class.
+        // Chuyen thong bao loi vuot mien gia tri len lop cha Exception.
         super(errorMessage);
     }
 }

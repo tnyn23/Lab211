@@ -10,77 +10,77 @@ public class Triangle extends Shape {
     private double sideC;
 
     /**
-     * Constructs a Triangle with the specified three side lengths.
+     * Khoi tao hinh tam giac voi do dai ba canh duoc truyen vao.
      */
     public Triangle(double newSideA, double newSideB, double newSideC) {
-        // Initialize all three triangle sides.
+        // Khoi tao do dai ba canh cua tam giac.
         this.sideA = newSideA;
         this.sideB = newSideB;
         this.sideC = newSideC;
     }
 
     /**
-     * Returns the length of side A.
+     * Tra ve do dai canh A.
      */
     public double getSideA() {
-        // Return current side A length.
+        // Tra ve do dai canh A hien tai.
         return this.sideA;
     }
 
     /**
-     * Updates the length of side A.
+     * Cap nhat do dai canh A.
      */
     public void setSideA(double newSideA) {
-        // Assign new side A length.
+        // Gan do dai canh A moi.
         this.sideA = newSideA;
     }
 
     /**
-     * Returns the length of side B.
+     * Tra ve do dai canh B.
      */
     public double getSideB() {
-        // Return current side B length.
+        // Tra ve do dai canh B hien tai.
         return this.sideB;
     }
 
     /**
-     * Updates the length of side B.
+     * Cap nhat do dai canh B.
      */
     public void setSideB(double newSideB) {
-        // Assign new side B length.
+        // Gan do dai canh B moi.
         this.sideB = newSideB;
     }
 
     /**
-     * Returns the length of side C.
+     * Tra ve do dai canh C.
      */
     public double getSideC() {
-        // Return current side C length.
+        // Tra ve do dai canh C hien tai.
         return this.sideC;
     }
 
     /**
-     * Updates the length of side C.
+     * Cap nhat do dai canh C.
      */
     public void setSideC(double newSideC) {
-        // Assign new side C length.
+        // Gan do dai canh C moi.
         this.sideC = newSideC;
     }
 
     /**
-     * Calculates the perimeter of the triangle.
+     * Tinh chu vi cua hinh tam giac.
      */
     @Override
     public double getPerimeter() {
         double perimeterValue = 0.0;
 
-        // Compute triangle perimeter as the sum of all three sides.
+        // Tinh chu vi tam giac bang tong do dai ba canh.
         perimeterValue = (this.sideA + this.sideB) + this.sideC;
         return perimeterValue;
     }
 
     /**
-     * Calculates the area of the triangle using Heron's formula.
+     * Tinh dien tich hinh tam giac bang cong thuc Heron.
      */
     @Override
     public double getArea() {
@@ -88,7 +88,7 @@ public class Triangle extends Shape {
         double areaSquared = 0.0;
         double areaValue = 0.0;
 
-        // Compute semi-perimeter and apply Heron's area formula.
+        // Tinh nua chu vi va ap dung cong thuc tinh dien tich Heron.
         halfPerimeter = this.getPerimeter() / Constants.TRIANGLE_HALF_DIVISOR;
         areaSquared = ((halfPerimeter * (halfPerimeter - this.sideA))
                 * (halfPerimeter - this.sideB))
@@ -98,22 +98,22 @@ public class Triangle extends Shape {
     }
 
     /**
-     * Returns the display name for Triangle.
+     * Tra ve ten hien thi cua hinh tam giac.
      */
     @Override
     public String getShapeName() {
-        // Return constant triangle shape name.
+        // Tra ve hang so ten hinh tam giac.
         return Constants.SHAPE_TRIANGLE;
     }
 
     /**
-     * Builds the formatted details block for the triangle.
+     * Tao khoi chuoi chi tiet da dinh dang cho hinh tam giac.
      */
     @Override
     public String buildDetails() {
         StringBuilder detailsBuilder = new StringBuilder();
 
-        // Append triangle header, sides, area, and perimeter lines.
+        // Noi tieu de, ba canh, dien tich va chu vi cua hinh tam giac.
         detailsBuilder.append(Message.HEADER_PREFIX);
         detailsBuilder.append(this.getShapeName());
         detailsBuilder.append(Message.HEADER_SUFFIX);

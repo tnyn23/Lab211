@@ -9,35 +9,35 @@ public class EbankRepository implements IEbankRepository {
     private final List<Account> accountList;
 
     /**
-     * Constructs an EbankRepository with an empty in-memory session list.
+     * Khoi tao EbankRepository voi danh sach phien dang nhap rong trong bo nho.
      */
     public EbankRepository() {
-        // Initialize underlying list storing authenticated login sessions.
+        // Khoi tao danh sach luu cac phien dang nhap da xac thuc.
         this.accountList = new ArrayList<>();
     }
 
     /**
-     * Appends an authenticated account session into storage.
+     * Them mot phien tai khoan da xac thuc vao kho luu tru.
      */
     @Override
     public void saveAccount(Account targetAccount) {
-        // Store valid non-null account session record.
+        // Luu ban ghi phien tai khoan hop le khac null.
         if (targetAccount != null) {
             this.accountList.add(targetAccount);
         }
     }
 
     /**
-     * Returns a defensive copy of all recorded login sessions.
+     * Tra ve ban sao bao ve cua tat ca phien dang nhap da ghi nhan.
      */
     @Override
     public List<Account> findAllAccountList() {
-        // Return copy so callers cannot mutate repository storage directly.
+        // Tra ve ban sao de ben goi khong sua truc tiep du lieu noi bo.
         return new ArrayList<>(this.accountList);
     }
 
     /**
-     * Returns the total count of recorded login sessions.
+     * Tra ve tong so phien dang nhap da ghi nhan.
      */
     @Override
     public int countAccountList() {

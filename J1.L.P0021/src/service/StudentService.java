@@ -23,15 +23,15 @@ public class StudentService implements IStudentService {
     private final IStudentRepository studentRepository;
 
     /**
-     * Constructs StudentService with its repository dependency.
+     * Khoi tao StudentService voi phu thuoc repository.
      */
     public StudentService(IStudentRepository newStudentRepository) {
-        // Store injected repository for student enrollment persistence.
+        // Luu repository duoc tiem vao de luu tru ban ghi sinh vien.
         this.studentRepository = newStudentRepository;
     }
 
     /**
-     * Validates business invariants and creates a new student enrollment record.
+     * Kiem tra rang buoc nghiep vu va tao ban ghi dang ky sinh vien moi.
      */
     @Override
     public StudentResponseDTO createStudent(
@@ -46,12 +46,12 @@ public class StudentService implements IStudentService {
         Student duplicateStudent = null;
         Student createdStudent = null;
 
-        // Guard against null request DTO.
+        // Kiem tra chong truong hop RequestDTO bi null.
         if (requestDTO == null) {
             throw new StudentBusinessException(Message.ERROR_NULL_REQUEST);
         }
 
-        // Re-validate fields at the business boundary.
+        // Kiem tra lai cac truong dau vao tai tang nghiep vu.
         try {
             validId = Validation.validateStudentId(requestDTO.getStudentId());
             validName = Validation.validateStudentName(requestDTO.getStudentName());
@@ -62,7 +62,7 @@ public class StudentService implements IStudentService {
 
         targetCourse = requestDTO.getCourseName();
 
-        // Ensure a valid course enum was supplied.
+        // Dam bao enum khoa hoc hop le da duoc cung cap.
         if (targetCourse == null) {
             throw new StudentBusinessException(Message.ERROR_COURSE_RANGE);
         }
@@ -71,7 +71,7 @@ public class StudentService implements IStudentService {
         canonicalName = validName;
         existingList = this.studentRepository.findStudentListById(validId);
 
-        // Enforce consistent student name for an existing student Id.
+        // Dam bao ten sinh vien nhat quan voi ma sinh vien da ton tai.
         if (!existingList.isEmpty()) {
             canonicalId = existingList.get(0).getStudentId();
             canonicalName = existingList.get(0).getStudentName();
@@ -81,7 +81,7 @@ public class StudentService implements IStudentService {
             }
         }
 
-        // Prevent duplicate composite key (studentId, semester, courseName).
+        // Ngan trung khoa ket hop (studentId, semester, courseName).
         duplicateStudent = this.studentRepository.findEnrollment(
                 canonicalId,
                 validSemester,
@@ -90,7 +90,7 @@ public class StudentService implements IStudentService {
             throw new StudentBusinessException(Message.ERROR_DUPLICATE_ENROLLMENT);
         }
 
-        // Persist enrollment and map entity to response DTO.
+        // Luu ban ghi dang ky va anh xa thuc the sang response DTO.
         createdStudent = new Student(canonicalId, canonicalName, validSemester, targetCourse);
         this.studentRepository.addStudent(createdStudent);
 
@@ -98,7 +98,7 @@ public class StudentService implements IStudentService {
     }
 
     /**
-     * Finds enrollments matching the name keyword and sorts a copy ascending by name.
+     * Tim ban ghi khop tu khoa ten va sap xep ban sao tang dan theo ten.
      */
     @Override
     public List<StudentResponseDTO> findAndSortStudentList(StudentRequestDTO requestDTO) {
@@ -108,13 +108,13 @@ public class StudentService implements IStudentService {
         List<Student> matchedStudentList = new ArrayList<>();
         List<StudentResponseDTO> responseList = new ArrayList<>();
 
-        // Extract optional search keyword safely.
+        // Trich xuat an toan tu khoa tim kiem tuy chon.
         if ((requestDTO != null) && (requestDTO.getSearchKeyword() != null)) {
             rawKeyword = requestDTO.getSearchKeyword().trim();
             lowerKeyword = rawKeyword.toLowerCase();
         }
 
-        // Filter enrollments by case-insensitive partial match on student name.
+        // Loc ban ghi theo ten sinh vien khong phan biet hoa thuong.
         for (Student currentStudent : allStudentList) {
             if (lowerKeyword.isEmpty()
                     || currentStudent.getStudentName().toLowerCase().contains(lowerKeyword)) {
@@ -122,14 +122,14 @@ public class StudentService implements IStudentService {
             }
         }
 
-        // Sort only the filtered copy without mutating repository storage order.
+        // Chi sap xep ban sao da loc de khong thay doi thu tu goc trong kho.
         matchedStudentList.sort(
                 Comparator.comparing(
                         (Student s) -> s.getStudentName().toLowerCase())
                         .thenComparing((Student s) -> s.getStudentId().toLowerCase())
                         .thenComparing((Student s) -> s.getSemester().toLowerCase()));
 
-        // Convert sorted entities into response DTO list.
+        // Chuyen cac thuc the da sap xep sang danh sach response DTO.
         for (Student currentStudent : matchedStudentList) {
             responseList.add(mapToResponseDTO(currentStudent));
         }
@@ -138,7 +138,7 @@ public class StudentService implements IStudentService {
     }
 
     /**
-     * Executes an update or delete operation on the resolved student enrollment.
+     * Thuc thi thao tac cap nhat hoac xoa tren ban ghi sinh vien da xac dinh.
      */
     @Override
     public StudentResponseDTO processUpdateOrDelete(
@@ -148,12 +148,12 @@ public class StudentService implements IStudentService {
         List<Student> matchedList = null;
         Student targetStudent = null;
 
-        // Guard against missing request payload.
+        // Kiem tra chong truong hop du lieu yeu cau bi thieu.
         if (requestDTO == null) {
             throw new StudentBusinessException(Message.ERROR_NULL_REQUEST);
         }
 
-        // Validate target student Id and action code.
+        // Kiem tra ma sinh vien muc tieu va ma thao tac.
         try {
             validId = Validation.validateStudentId(requestDTO.getStudentId());
             actionType = Validation.validateActionChoice(requestDTO.getActionType());
@@ -163,7 +163,7 @@ public class StudentService implements IStudentService {
 
         matchedList = this.studentRepository.findStudentListById(validId);
 
-        // Reject when student Id does not exist in storage.
+        // Tu choi neu ma sinh vien khong ton tai trong kho du lieu.
         if (matchedList.isEmpty()) {
             throw new StudentBusinessException(Message.ERROR_STUDENT_NOT_FOUND);
         }
@@ -174,7 +174,7 @@ public class StudentService implements IStudentService {
                 requestDTO.getTargetCourseName(),
                 matchedList);
 
-        // Route to delete or update logic based on validated action code.
+        // Dieu huong sang luong xoa hoac cap nhat theo ma thao tac hop le.
         if (actionType.equals(Constants.ACTION_DELETE)) {
             this.studentRepository.removeStudent(targetStudent);
             return mapToResponseDTO(targetStudent);
@@ -184,7 +184,7 @@ public class StudentService implements IStudentService {
     }
 
     /**
-     * Aggregates total course counts grouped by (studentId, courseName).
+     * Tong hop tong so khoa hoc nhom theo cap (studentId, courseName).
      */
     @Override
     public List<StudentReportResponseDTO> generateReportList() {
@@ -196,7 +196,7 @@ public class StudentService implements IStudentService {
         int currentCount = 0;
         Student sampleStudent = null;
 
-        // Count enrollments per unique (studentId, courseName) pair.
+        // Dem so lan dang ky cho moi cap (studentId, courseName) duy nhat.
         for (Student currentStudent : allStudentList) {
             groupKey = buildReportGroupKey(currentStudent);
             currentCount = countMap.getOrDefault(groupKey, 0);
@@ -207,7 +207,7 @@ public class StudentService implements IStudentService {
             }
         }
 
-        // Map aggregated totals into report response DTOs.
+        // Anh xa ket qua tong hop sang danh sach DTO bao cao.
         for (Map.Entry<String, Integer> currentEntry : countMap.entrySet()) {
             sampleStudent = sampleStudentMap.get(currentEntry.getKey());
             reportList.add(new StudentReportResponseDTO(
@@ -220,7 +220,7 @@ public class StudentService implements IStudentService {
     }
 
     /**
-     * Resolves a single enrollment either by composite key or unique student Id.
+     * Xac dinh mot ban ghi dang ky theo khoa ket hop hoac ma sinh vien duy nhat.
      */
     private Student resolveTargetEnrollment(
             String studentId,
@@ -231,7 +231,7 @@ public class StudentService implements IStudentService {
         boolean hasCourse = (targetCourseName != null);
         Student resolvedStudent = null;
 
-        // Look up exact enrollment when full composite key is provided.
+        // Tra cuu chinh xac ban ghi khi khoa ket hop duoc cung cap day du.
         if (hasSemester && hasCourse) {
             resolvedStudent = this.studentRepository.findEnrollment(
                     studentId,
@@ -243,17 +243,17 @@ public class StudentService implements IStudentService {
             return resolvedStudent;
         }
 
-        // Auto-resolve when student has only one enrollment and no key conflict.
+        // Tu dong chon khi sinh vien chi co mot ban ghi va khong truyen khoa.
         if ((matchedList.size() == 1) && !hasSemester && !hasCourse) {
             return matchedList.get(0);
         }
 
-        // Require both semester and course when student has multiple enrollments.
+        // Yeu cau nhap du hoc ky va khoa hoc khi sinh vien co nhieu ban ghi.
         throw new StudentBusinessException(Message.ERROR_MULTIPLE_RECORDS_SPECIFY_KEY);
     }
 
     /**
-     * Validates update fields, checks composite key collisions, and applies updates.
+     * Kiem tra du lieu cap nhat, tranh trung khoa ket hop va ap dung thay doi.
      */
     private StudentResponseDTO applyEnrollmentUpdate(
             Student targetStudent,
@@ -263,7 +263,7 @@ public class StudentService implements IStudentService {
         String validNewSemester = "";
         CourseName newCourse = requestDTO.getUpdatedCourseName();
 
-        // Validate replacement student name and semester.
+        // Kiem tra ten sinh vien va hoc ky thay the.
         try {
             validNewName = Validation.validateStudentName(
                     requestDTO.getUpdatedStudentName());
@@ -273,12 +273,12 @@ public class StudentService implements IStudentService {
             throw new StudentBusinessException(ex.getMessage());
         }
 
-        // Ensure replacement course is specified.
+        // Dam bao khoa hoc thay the da duoc chi dinh.
         if (newCourse == null) {
             throw new StudentBusinessException(Message.ERROR_COURSE_RANGE);
         }
 
-        // Prevent collision with another existing enrollment of the same student.
+        // Ngan trung lap voi ban ghi dang ky khac cua cung sinh vien.
         for (Student candidateStudent : studentRecordList) {
             if ((candidateStudent != targetStudent)
                     && candidateStudent.getSemester().equalsIgnoreCase(validNewSemester)
@@ -287,11 +287,11 @@ public class StudentService implements IStudentService {
             }
         }
 
-        // Apply semester and course changes to the targeted enrollment.
+        // Ap dung hoc ky va khoa hoc moi cho ban ghi muc tieu.
         targetStudent.setSemester(validNewSemester);
         targetStudent.setCourseName(newCourse);
 
-        // Keep student name consistent across all enrollments of this student Id.
+        // Dong bo ten sinh vien tren tat ca ban ghi cua cung ma sinh vien.
         for (Student siblingStudent : studentRecordList) {
             siblingStudent.setStudentName(validNewName);
         }
@@ -300,12 +300,12 @@ public class StudentService implements IStudentService {
     }
 
     /**
-     * Builds a composite report grouping key using StringBuilder.
+     * Tao khoa nhom bao cao ket hop bang StringBuilder.
      */
     private String buildReportGroupKey(Student targetStudent) {
         StringBuilder keyBuilder = new StringBuilder();
 
-        // Combine normalized student Id and course enum name so names never collide.
+        // Ghep ma sinh vien chuan hoa va ten enum khoa hoc de tranh trung.
         keyBuilder.append(targetStudent.getStudentId().toLowerCase());
         keyBuilder.append(Constants.REPORT_KEY_DELIMITER);
         keyBuilder.append(targetStudent.getCourseName().name());
@@ -314,7 +314,7 @@ public class StudentService implements IStudentService {
     }
 
     /**
-     * Converts a Student entity into an immutable StudentResponseDTO.
+     * Chuyen thuc the Student sang StudentResponseDTO bat bien.
      */
     private StudentResponseDTO mapToResponseDTO(Student targetStudent) {
         return new StudentResponseDTO(

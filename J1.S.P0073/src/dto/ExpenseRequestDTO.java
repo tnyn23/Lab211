@@ -10,73 +10,73 @@ public class ExpenseRequestDTO {
     private String content = "";
 
     /**
-     * Constructs an empty ExpenseRequestDTO with default values.
+     * Khoi tao ExpenseRequestDTO rong voi cac gia tri mac dinh.
      */
     public ExpenseRequestDTO() {
-        // Keep field defaults initialized at declaration.
+        // Giu nguyen cac gia tri mac dinh da khai bao o truong.
     }
 
     /**
-     * Returns the target expense Id.
+     * Tra ve Id khoan chi phi muc tieu.
      */
     public int getExpenseId() {
-        // Return stored expense Id.
+        // Tra ve Id khoan chi phi da luu.
         return this.expenseId;
     }
 
     /**
-     * Sets the target expense Id.
+     * Cap nhat Id khoan chi phi muc tieu.
      */
     public void setExpenseId(int newExpenseId) {
-        // Update target expense Id.
+        // Gan Id khoan chi phi muc tieu moi.
         this.expenseId = newExpenseId;
     }
 
     /**
-     * Returns the requested expense date.
+     * Tra ve ngay chi phi yeu cau.
      */
     public LocalDate getExpenseDate() {
-        // Return stored expense date.
+        // Tra ve ngay chi phi da luu.
         return this.expenseDate;
     }
 
     /**
-     * Sets the requested expense date.
+     * Cap nhat ngay chi phi yeu cau.
      */
     public void setExpenseDate(LocalDate newExpenseDate) {
-        // Update requested expense date.
+        // Gan ngay chi phi yeu cau moi.
         this.expenseDate = newExpenseDate;
     }
 
     /**
-     * Returns the requested expense amount.
+     * Tra ve so tien chi phi yeu cau.
      */
     public double getAmount() {
-        // Return stored expense amount.
+        // Tra ve so tien chi phi da luu.
         return this.amount;
     }
 
     /**
-     * Sets the requested expense amount.
+     * Cap nhat so tien chi phi yeu cau.
      */
     public void setAmount(double newAmount) {
-        // Update requested expense amount.
+        // Gan so tien chi phi yeu cau moi.
         this.amount = newAmount;
     }
 
     /**
-     * Returns the requested expense content.
+     * Tra ve noi dung chi phi yeu cau.
      */
     public String getContent() {
-        // Return stored expense content.
+        // Tra ve noi dung chi phi da luu.
         return this.content;
     }
 
     /**
-     * Sets the requested expense content.
+     * Cap nhat noi dung chi phi yeu cau.
      */
     public void setContent(String newContent) {
-        // Update requested expense content.
+        // Gan noi dung chi phi yeu cau moi.
         this.content = newContent;
     }
 }

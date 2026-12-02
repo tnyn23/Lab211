@@ -17,12 +17,12 @@ public class Task {
     private String reviewer = "";
 
     /**
-     * Constructs a fully initialized Task entity.
+     * Khoi tao thuc the Task voi day du thong tin.
      */
     public Task(int newTaskId, String newRequirementName, TaskType newTaskType,
             LocalDate newTaskDate, double newPlanFrom, double newPlanTo,
             String newAssignee, String newReviewer) {
-        // Assign all entity attributes from constructor arguments.
+        // Gan toan bo thuoc tinh thuc the tu tham so khoi tao.
         this.taskId = newTaskId;
         this.requirementName = newRequirementName;
         this.taskType = newTaskType;
@@ -34,71 +34,71 @@ public class Task {
     }
 
     /**
-     * Returns the task Id.
+     * Tra ve ma Id cong viec.
      */
     public int getTaskId() {
         return this.taskId;
     }
 
     /**
-     * Returns the requirement name.
+     * Tra ve ten yeu cau cong viec.
      */
     public String getRequirementName() {
         return this.requirementName;
     }
 
     /**
-     * Returns the task type enum.
+     * Tra ve enum loai cong viec.
      */
     public TaskType getTaskType() {
         return this.taskType;
     }
 
     /**
-     * Returns the task date.
+     * Tra ve ngay thuc hien cong viec.
      */
     public LocalDate getTaskDate() {
         return this.taskDate;
     }
 
     /**
-     * Returns the starting hour of the task.
+     * Tra ve gio bat dau cong viec.
      */
     public double getPlanFrom() {
         return this.planFrom;
     }
 
     /**
-     * Returns the ending hour of the task.
+     * Tra ve gio ket thuc cong viec.
      */
     public double getPlanTo() {
         return this.planTo;
     }
 
     /**
-     * Returns the assignee name.
+     * Tra ve ten nguoi phu trach.
      */
     public String getAssignee() {
         return this.assignee;
     }
 
     /**
-     * Returns the reviewer name.
+     * Tra ve ten nguoi kiem duyet.
      */
     public String getReviewer() {
         return this.reviewer;
     }
 
     /**
-     * Calculates total duration of the task in hours.
+     * Tinh tong thoi luong cong viec theo gio.
      */
     public double calculateDuration() {
-        // Compute difference between ending and starting hour.
+        // Tinh hieu giua gio ket thuc va gio bat dau.
         return (this.planTo - this.planFrom);
     }
 
     /**
-     * Formats the task as a single aligned table row.
+     * Dinh dang cong viec thanh mot dong can le trong bang.
      */
     @Override
     public String toString() {
@@ -107,7 +107,7 @@ public class Task {
         );
         String formattedDate = "";
 
-        // Format task date before building table row.
+        // Dinh dang ngay cong viec truoc khi ghep dong bang.
         formattedDate = this.taskDate.format(dateFormatter);
 
         return String.format(

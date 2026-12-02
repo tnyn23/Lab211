@@ -6,41 +6,41 @@ public class SalaryAdjustRequestDTO {
     private double adjustAmount = 0.0;
 
     /**
-     * Constructs an empty SalaryAdjustRequestDTO with default values.
+     * Khoi tao SalaryAdjustRequestDTO rong voi gia tri mac dinh.
      */
     public SalaryAdjustRequestDTO() {
-        // Keep field defaults initialized at declaration.
+        // Giu nguyen cac gia tri mac dinh da khai bao o truong.
     }
 
     /**
-     * Returns the target worker Id.
+     * Tra ve Id cong nhan muc tieu.
      */
     public String getWorkerId() {
-        // Return stored worker Id.
+        // Tra ve Id cong nhan da luu.
         return this.workerId;
     }
 
     /**
-     * Sets the target worker Id.
+     * Cap nhat Id cong nhan muc tieu.
      */
     public void setWorkerId(String newWorkerId) {
-        // Update stored worker Id.
+        // Gan Id cong nhan moi.
         this.workerId = newWorkerId;
     }
 
     /**
-     * Returns the salary adjustment amount.
+     * Tra ve so tien dieu chinh luong.
      */
     public double getAdjustAmount() {
-        // Return stored adjustment amount.
+        // Tra ve so tien dieu chinh da luu.
         return this.adjustAmount;
     }
 
     /**
-     * Sets the salary adjustment amount.
+     * Cap nhat so tien dieu chinh luong.
      */
     public void setAdjustAmount(double newAdjustAmount) {
-        // Update stored adjustment amount.
+        // Gan so tien dieu chinh moi.
         this.adjustAmount = newAdjustAmount;
     }
 }

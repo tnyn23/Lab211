@@ -9,13 +9,13 @@ public class DoctorRepository implements IDoctorRepository {
     private final Map<String, Doctor> doctorMap = new LinkedHashMap<>();
 
     /**
-     * Checks whether the given normalized code key exists in doctorMap.
+     * Kiem tra khoa ma bac si da chuan hoa co ton tai trong doctorMap hay khong.
      */
     @Override
     public boolean existsByCode(String codeKey) {
         boolean isFound = false;
 
-        // Check map membership only when key is non-null.
+        // Chi kiem tra ton tai trong map khi khoa khac null.
         if (codeKey != null) {
             isFound = this.doctorMap.containsKey(codeKey);
         }
@@ -24,13 +24,13 @@ public class DoctorRepository implements IDoctorRepository {
     }
 
     /**
-     * Retrieves the doctor stored under the given normalized code key.
+     * Lay bac si duoc luu theo khoa ma da chuan hoa.
      */
     @Override
     public Doctor findByCode(String codeKey) {
         Doctor matchedDoctor = null;
 
-        // Look up doctor entry when key is non-null.
+        // Tra cuu ban ghi bac si khi khoa khac null.
         if (codeKey != null) {
             matchedDoctor = this.doctorMap.get(codeKey);
         }
@@ -39,22 +39,22 @@ public class DoctorRepository implements IDoctorRepository {
     }
 
     /**
-     * Inserts or updates a doctor record inside doctorMap.
+     * Them moi hoac cap nhat ban ghi bac si trong doctorMap.
      */
     @Override
     public void saveDoctor(String codeKey, Doctor newDoctor) {
-        // Store doctor entity under its normalized uppercase key.
+        // Luu thuc the bac si theo khoa chu in hoa da chuan hoa.
         this.doctorMap.put(codeKey, newDoctor);
     }
 
     /**
-     * Deletes the doctor associated with codeKey if present.
+     * Xoa bac si ung voi codeKey neu ton tai trong map.
      */
     @Override
     public boolean deleteByCode(String codeKey) {
         boolean isDeleted = false;
 
-        // Remove entry only if the normalized code key exists.
+        // Chi xoa ban ghi khi khoa da chuan hoa ton tai trong map.
         if ((codeKey != null) && this.doctorMap.containsKey(codeKey)) {
             this.doctorMap.remove(codeKey);
             isDeleted = true;
@@ -64,11 +64,11 @@ public class DoctorRepository implements IDoctorRepository {
     }
 
     /**
-     * Returns a defensive LinkedHashMap copy of all stored doctors.
+     * Tra ve ban sao LinkedHashMap cua toan bo bac si dang luu tru.
      */
     @Override
     public Map<String, Doctor> findAllDoctorMap() {
-        // Return a copy to protect internal map encapsulation.
+        // Tra ve ban sao de bao ve tinh dong goi cua map noi bo.
         return new LinkedHashMap<>(this.doctorMap);
     }
 }

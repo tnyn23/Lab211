@@ -8,20 +8,20 @@ import exception.OutOfRangeException;
 public final class Validation {
 
     /**
-     * Prevents instantiation of the validation utility class.
+     * Ngan viec khoi tao doi tuong tu lop tien ich kiem tra du lieu.
      */
     private Validation() {
-        // Utility class constructor intentionally left empty.
+        // Constructor rong co chu dich cho lop tien ich.
     }
 
     /**
-     * Validates non-empty string input and returns its trimmed value.
+     * Kiem tra chuoi khong rong va tra ve chuoi da cat khoang trang.
      */
     public static String parseNonEmptyString(String rawInput)
             throws InvalidInputException {
         String trimmedInput = "";
 
-        // Reject null or whitespace-only input text.
+        // Tu choi chuoi null hoac chi chua khoang trang.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             throw new InvalidInputException(Message.ERROR_EMPTY);
         }
@@ -31,29 +31,29 @@ public final class Validation {
     }
 
     /**
-     * Parses a finite double strictly greater than zero.
+     * Chuyen chuoi thanh so thuc huu han lon hon 0.
      */
     public static double parsePositiveDouble(String rawInput)
             throws InvalidInputException, OutOfRangeException {
         String trimmedInput = "";
         double parsedValue = 0.0;
 
-        // Ensure raw string is non-empty before numeric parsing.
+        // Dam bao chuoi dau vao khong rong truoc khi chuyen doi so.
         trimmedInput = Validation.parseNonEmptyString(rawInput);
 
-        // Parse numeric string into a double value.
+        // Chuyen doi chuoi so sang gia tri double.
         try {
             parsedValue = Double.parseDouble(trimmedInput);
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(Message.ERROR_NUMBER);
         }
 
-        // Reject non-finite values such as NaN or Infinity.
+        // Tu choi cac gia tri khong huu han nhu NaN hoac Infinity.
         if (Double.isNaN(parsedValue) || Double.isInfinite(parsedValue)) {
             throw new InvalidInputException(Message.ERROR_NUMBER);
         }
 
-        // Verify that the dimension is strictly greater than zero.
+        // Kiem tra kich thuoc phai lon hon 0.
         if (parsedValue <= Constants.MIN_POSITIVE_VALUE) {
             throw new OutOfRangeException(Message.ERROR_POSITIVE);
         }
@@ -62,7 +62,7 @@ public final class Validation {
     }
 
     /**
-     * Checks whether three lengths satisfy positivity and triangle inequality.
+     * Kiem tra ba do dai co duong va thoa man bat dang thuc tam giac khong.
      */
     public static boolean isValidTriangle(
             double firstSide,
@@ -71,12 +71,12 @@ public final class Validation {
         boolean isPositive = false;
         boolean satisfiesInequality = false;
 
-        // Confirm all three side lengths are strictly positive.
+        // Xac nhan ca ba canh deu lon hon 0.
         isPositive = (firstSide > Constants.MIN_POSITIVE_VALUE)
                 && (secondSide > Constants.MIN_POSITIVE_VALUE)
                 && (thirdSide > Constants.MIN_POSITIVE_VALUE);
 
-        // Confirm sum of any two sides is strictly greater than the third side.
+        // Xac nhan tong hai canh bat ky lon hon canh con lai.
         satisfiesInequality = ((firstSide + secondSide) > thirdSide)
                 && ((firstSide + thirdSide) > secondSide)
                 && ((secondSide + thirdSide) > firstSide);

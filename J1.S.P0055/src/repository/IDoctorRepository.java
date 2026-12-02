@@ -6,27 +6,27 @@ import model.Doctor;
 public interface IDoctorRepository {
 
     /**
-     * Checks whether a normalized doctor code key exists in storage.
+     * Kiem tra khoa ma bac si da chuan hoa co ton tai trong kho luu tru khong.
      */
     boolean existsByCode(String codeKey);
 
     /**
-     * Finds a stored doctor by its normalized code key, or returns null.
+     * Tim bac si theo khoa ma da chuan hoa, tra ve null neu khong thay.
      */
     Doctor findByCode(String codeKey);
 
     /**
-     * Saves or replaces a doctor entry under the normalized code key.
+     * Luu moi hoac ghi de ban ghi bac si theo khoa ma da chuan hoa.
      */
     void saveDoctor(String codeKey, Doctor newDoctor);
 
     /**
-     * Removes a doctor entry by normalized code key and returns result.
+     * Xoa ban ghi bac si theo khoa ma da chuan hoa va tra ve ket qua.
      */
     boolean deleteByCode(String codeKey);
 
     /**
-     * Returns a defensive copy of all stored doctors preserving insertion order.
+     * Tra ve ban sao toan bo bac si va giu nguyen thu tu them vao.
      */
     Map<String, Doctor> findAllDoctorMap();
 }

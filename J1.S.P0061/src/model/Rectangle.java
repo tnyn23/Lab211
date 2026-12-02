@@ -9,87 +9,87 @@ public class Rectangle extends Shape {
     private double length;
 
     /**
-     * Constructs a Rectangle with the specified width and length.
+     * Khoi tao hinh chu nhat voi chieu rong va chieu dai duoc truyen vao.
      */
     public Rectangle(double newWidth, double newLength) {
-        // Initialize rectangle width and length dimensions.
+        // Khoi tao kich thuoc chieu rong va chieu dai hinh chu nhat.
         this.width = newWidth;
         this.length = newLength;
     }
 
     /**
-     * Returns the width of the rectangle.
+     * Tra ve chieu rong cua hinh chu nhat.
      */
     public double getWidth() {
-        // Return current rectangle width.
+        // Tra ve chieu rong hien tai cua hinh chu nhat.
         return this.width;
     }
 
     /**
-     * Updates the width of the rectangle.
+     * Cap nhat chieu rong cua hinh chu nhat.
      */
     public void setWidth(double newWidth) {
-        // Assign new rectangle width.
+        // Gan chieu rong moi cho hinh chu nhat.
         this.width = newWidth;
     }
 
     /**
-     * Returns the length of the rectangle.
+     * Tra ve chieu dai cua hinh chu nhat.
      */
     public double getLength() {
-        // Return current rectangle length.
+        // Tra ve chieu dai hien tai cua hinh chu nhat.
         return this.length;
     }
 
     /**
-     * Updates the length of the rectangle.
+     * Cap nhat chieu dai cua hinh chu nhat.
      */
     public void setLength(double newLength) {
-        // Assign new rectangle length.
+        // Gan chieu dai moi cho hinh chu nhat.
         this.length = newLength;
     }
 
     /**
-     * Calculates the perimeter of the rectangle.
+     * Tinh chu vi cua hinh chu nhat.
      */
     @Override
     public double getPerimeter() {
         double perimeterValue = 0.0;
 
-        // Compute rectangle perimeter as 2 * (width + length).
+        // Tinh chu vi hinh chu nhat theo cong thuc 2 * (width + length).
         perimeterValue = Constants.RECTANGLE_PERIMETER_MULTIPLIER * (this.width + this.length);
         return perimeterValue;
     }
 
     /**
-     * Calculates the area of the rectangle.
+     * Tinh dien tich cua hinh chu nhat.
      */
     @Override
     public double getArea() {
         double areaValue = 0.0;
 
-        // Compute rectangle area as width * length.
+        // Tinh dien tich hinh chu nhat theo cong thuc width * length.
         areaValue = this.width * this.length;
         return areaValue;
     }
 
     /**
-     * Returns the display name for Rectangle.
+     * Tra ve ten hien thi cua hinh chu nhat.
      */
     @Override
     public String getShapeName() {
-        // Return constant rectangle shape name.
+        // Tra ve hang so ten hinh chu nhat.
         return Constants.SHAPE_RECTANGLE;
     }
 
     /**
-     * Builds the formatted details block for the rectangle.
+     * Tao khoi chuoi chi tiet da dinh dang cho hinh chu nhat.
      */
     @Override
     public String buildDetails() {
         StringBuilder detailsBuilder = new StringBuilder();
 
-        // Append rectangle header, dimensions, area, and perimeter lines.
+        // Noi tieu de, kich thuoc, dien tich va chu vi hinh chu nhat.
         detailsBuilder.append(Message.HEADER_PREFIX);
         detailsBuilder.append(this.getShapeName());
         detailsBuilder.append(Message.HEADER_SUFFIX);

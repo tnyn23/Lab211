@@ -5,10 +5,10 @@ public class ShapeBusinessException extends Exception {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Constructs a ShapeBusinessException with the given error message.
+     * Khoi tao ShapeBusinessException voi thong bao loi duoc truyen vao.
      */
     public ShapeBusinessException(String errorMessage) {
-        // Forward detail message to parent Exception constructor.
+        // Chuyen thong bao loi len constructor cua lop cha Exception.
         super(errorMessage);
     }
 }

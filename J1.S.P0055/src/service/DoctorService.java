@@ -14,23 +14,23 @@ public class DoctorService implements IDoctorService {
     private final IDoctorRepository doctorRepository;
 
     /**
-     * Constructs DoctorService with an injected repository dependency.
+     * Khoi tao DoctorService voi repository duoc truyen vao.
      */
     public DoctorService(IDoctorRepository newDoctorRepository) {
-        // Store repository reference to decouple business logic from storage.
+        // Luu tham chieu repository de tach logic nghiep vu khoi tang luu tru.
         this.doctorRepository = newDoctorRepository;
     }
 
     /**
-     * Normalizes a doctor code into an uppercase lookup key.
+     * Chuan hoa ma bac si thanh khoa in hoa de tra cuu.
      */
     private String normalizeCodeKey(String rawCode) {
-        // Trim and convert code to uppercase for case-insensitive lookup.
+        // Cat khoang trang va doi sang chu in hoa de tra cuu khong phan biet hoa thuong.
         return rawCode.trim().toUpperCase();
     }
 
     /**
-     * Validates repository, request DTO, and duplicate code before adding doctor.
+     * Kiem tra repository, request DTO va ma trung lap truoc khi them bac si.
      */
     @Override
     public boolean addDoctor(DoctorRequestDTO requestDto) throws DoctorException {
@@ -38,19 +38,19 @@ public class DoctorService implements IDoctorService {
         StringBuilder errorBuilder = new StringBuilder();
         Doctor createdDoctor = null;
 
-        // Ensure repository exists before processing.
+        // Kiem tra repository ton tai truoc khi xu ly.
         if (this.doctorRepository == null) {
             throw new DoctorException(Message.ERROR_DB_NOT_EXIST);
         }
 
-        // Ensure request DTO and availability are provided.
+        // Kiem tra request DTO va so ca truc khac null.
         if ((requestDto == null) || (requestDto.getAvailability() == null)) {
             throw new DoctorException(Message.ERROR_DATA_NOT_EXIST);
         }
 
         codeKey = this.normalizeCodeKey(requestDto.getCode());
 
-        // Reject duplicate doctor code regardless of letter case.
+        // Tu choi ma bac si bi trung khong phan biet hoa thuong.
         if (this.doctorRepository.existsByCode(codeKey)) {
             errorBuilder.append(Message.ERROR_CODE_DUPLICATE_PREFIX);
             errorBuilder.append(requestDto.getCode());
@@ -58,7 +58,7 @@ public class DoctorService implements IDoctorService {
             throw new DoctorException(errorBuilder.toString());
         }
 
-        // Create doctor entity and persist it through the repository.
+        // Tao thuc the bac si va luu thong qua repository.
         createdDoctor = new Doctor(
                 requestDto.getCode().trim(),
                 requestDto.getName(),
@@ -71,19 +71,19 @@ public class DoctorService implements IDoctorService {
     }
 
     /**
-     * Updates non-blank fields of an existing doctor while keeping blank ones.
+     * Cap nhat cac truong khac rong cua bac si hien co, giu nguyen truong bo trong.
      */
     @Override
     public boolean updateDoctor(DoctorRequestDTO requestDto) throws DoctorException {
         String codeKey = "";
         Doctor existingDoctor = null;
 
-        // Validate repository exists before updating.
+        // Kiem tra repository ton tai truoc khi cap nhat.
         if (this.doctorRepository == null) {
             throw new DoctorException(Message.ERROR_DB_NOT_EXIST);
         }
 
-        // Validate request DTO is not null.
+        // Kiem tra request DTO khac null.
         if (requestDto == null) {
             throw new DoctorException(Message.ERROR_DATA_NOT_EXIST);
         }
@@ -91,47 +91,47 @@ public class DoctorService implements IDoctorService {
         codeKey = this.normalizeCodeKey(requestDto.getCode());
         existingDoctor = this.doctorRepository.findByCode(codeKey);
 
-        // Ensure target doctor code exists in storage.
+        // Dam bao ma bac si can cap nhat ton tai trong kho luu tru.
         if (existingDoctor == null) {
             throw new DoctorException(Message.ERROR_CODE_NOT_EXIST);
         }
 
-        // Update name only when a non-blank replacement was provided.
+        // Chi cap nhat ten khi nguoi dung nhap gia tri thay the khac rong.
         if ((requestDto.getName() != null) && !requestDto.getName().isEmpty()) {
             existingDoctor.setName(requestDto.getName());
         }
 
-        // Update specialization only when a non-blank replacement was provided.
+        // Chi cap nhat chuyen khoa khi nguoi dung nhap gia tri thay the khac rong.
         if ((requestDto.getSpecialization() != null)
                 && !requestDto.getSpecialization().isEmpty()) {
             existingDoctor.setSpecialization(requestDto.getSpecialization());
         }
 
-        // Update availability only when user entered a new number.
+        // Chi cap nhat so ca truc khi nguoi dung nhap so moi.
         if (requestDto.getAvailability() != null) {
             existingDoctor.setAvailability(requestDto.getAvailability());
         }
 
-        // Persist updated doctor entity back into the repository.
+        // Luu lai thuc the bac si da cap nhat vao repository.
         this.doctorRepository.saveDoctor(codeKey, existingDoctor);
 
         return true;
     }
 
     /**
-     * Removes a doctor by code from storage if present.
+     * Xoa bac si theo ma khoi kho luu tru neu ton tai.
      */
     @Override
     public boolean deleteDoctor(String targetCode) throws DoctorException {
         String codeKey = "";
         boolean isDeleted = false;
 
-        // Validate repository exists before deleting.
+        // Kiem tra repository ton tai truoc khi xoa.
         if (this.doctorRepository == null) {
             throw new DoctorException(Message.ERROR_DB_NOT_EXIST);
         }
 
-        // Validate target code is non-blank.
+        // Kiem tra ma bac si can xoa khong duoc rong.
         if ((targetCode == null) || targetCode.trim().isEmpty()) {
             throw new DoctorException(Message.ERROR_DATA_NOT_EXIST);
         }
@@ -139,7 +139,7 @@ public class DoctorService implements IDoctorService {
         codeKey = this.normalizeCodeKey(targetCode);
         isDeleted = this.doctorRepository.deleteByCode(codeKey);
 
-        // Throw exception if doctor code is not found.
+        // Nem ngoai le neu khong tim thay ma bac si.
         if (!isDeleted) {
             throw new DoctorException(Message.ERROR_CODE_NOT_EXIST);
         }
@@ -148,7 +148,7 @@ public class DoctorService implements IDoctorService {
     }
 
     /**
-     * Filters doctors matching keyword and maps them to DoctorResponseDTO entries.
+     * Loc bac si khop tu khoa va chuyen thanh map DoctorResponseDTO.
      */
     @Override
     public Map<String, DoctorResponseDTO> searchDoctor(String keyword)
@@ -158,24 +158,24 @@ public class DoctorService implements IDoctorService {
         String normalizedKeyword = "";
         boolean isMatched = false;
 
-        // Validate repository exists before searching.
+        // Kiem tra repository ton tai truoc khi tim kiem.
         if (this.doctorRepository == null) {
             throw new DoctorException(Message.ERROR_DB_NOT_EXIST);
         }
 
-        // Normalize keyword to lowercase for case-insensitive matching.
+        // Chuan hoa tu khoa sang chu thuong de tim kiem khong phan biet hoa thuong.
         if (keyword != null) {
             normalizedKeyword = keyword.trim().toLowerCase();
         }
 
         sourceDoctorMap = this.doctorRepository.findAllDoctorMap();
 
-        // Check every doctor record against the normalized keyword.
+        // Kiem tra tung ban ghi bac si voi tu khoa da chuan hoa.
         for (Map.Entry<String, Doctor> entry : sourceDoctorMap.entrySet()) {
             Doctor currentDoctor = entry.getValue();
             isMatched = this.matchesKeyword(currentDoctor, normalizedKeyword);
 
-            // Convert matched doctor to ResponseDTO and preserve order.
+            // Chuyen bac si khop sang ResponseDTO va giu nguyen thu tu.
             if (isMatched) {
                 matchedDoctorMap.put(
                         entry.getKey(),
@@ -188,7 +188,7 @@ public class DoctorService implements IDoctorService {
     }
 
     /**
-     * Determines whether any field of the doctor contains the keyword.
+     * Kiem tra xem bat ky truong nao cua bac si co chua tu khoa hay khong.
      */
     private boolean matchesKeyword(Doctor targetDoctor, String normalizedKeyword) {
         boolean isCodeMatch = false;
@@ -196,12 +196,12 @@ public class DoctorService implements IDoctorService {
         boolean isSpecMatch = false;
         boolean isAvailMatch = false;
 
-        // Return true for all doctors when keyword is empty.
+        // Tra ve true cho moi bac si khi tu khoa rong.
         if (normalizedKeyword.isEmpty()) {
             return true;
         }
 
-        // Perform case-insensitive substring matching on each field.
+        // Kiem tra chuoi con khong phan biet hoa thuong tren tung truong.
         isCodeMatch = targetDoctor.getCode().toLowerCase().contains(normalizedKeyword);
         isNameMatch = targetDoctor.getName().toLowerCase().contains(normalizedKeyword);
         isSpecMatch = targetDoctor.getSpecialization().toLowerCase()
@@ -213,10 +213,10 @@ public class DoctorService implements IDoctorService {
     }
 
     /**
-     * Converts a Doctor model entity into a DoctorResponseDTO for the view layer.
+     * Chuyen doi thuc the Doctor sang DoctorResponseDTO cho tang view.
      */
     private DoctorResponseDTO mapToResponseDto(Doctor sourceDoctor) {
-        // Copy display attributes from entity to response DTO.
+        // Sao chep cac thuoc tinh hien thi tu model sang response DTO.
         return new DoctorResponseDTO(
                 sourceDoctor.getCode(),
                 sourceDoctor.getName(),

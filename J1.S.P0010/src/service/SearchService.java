@@ -11,15 +11,15 @@ public class SearchService implements ISearchService {
     private final IArrayRepository arrayRepository;
 
     /**
-     * Constructs SearchService with an injected repository dependency.
+     * Khoi tao SearchService voi repository duoc truyen vao.
      */
     public SearchService(IArrayRepository newArrayRepository) {
-        // Store repository reference to decouple search logic from storage.
+        // Luu tham chieu repository de tach logic tim kiem khoi tang luu tru.
         this.arrayRepository = newArrayRepository;
     }
 
     /**
-     * Generates a random array, saves it to repository, searches, and builds response DTO.
+     * Sinh mang ngau nhien, luu vao repository, tim kiem va tao response DTO.
      */
     @Override
     public SearchResponseDTO processSearch(SearchRequestDTO requestDto) {
@@ -27,11 +27,11 @@ public class SearchService implements ISearchService {
         int [] storedArray = new int [0];
         int foundIndex = Constants.NOT_FOUND_INDEX;
 
-        // Generate random array and persist it through the repository.
+        // Sinh mang ngau nhien va luu tru thong qua repository.
         generatedArray = this.generateRandomArray(requestDto.getArraySize());
         this.arrayRepository.saveNumberArray(generatedArray);
 
-        // Retrieve stored array and perform Linear Search.
+        // Lay mang da luu va thuc hien tim kiem tuyen tinh.
         storedArray = this.arrayRepository.findNumberArray();
         foundIndex = this.findFirstIndex(storedArray, requestDto.getSearchValue());
 
@@ -43,7 +43,7 @@ public class SearchService implements ISearchService {
     }
 
     /**
-     * Generates an array of random integers in [MIN_RANDOM_VALUE, arraySize].
+     * Sinh mang so nguyen ngau nhien trong khoang [MIN_RANDOM_VALUE, arraySize].
      */
     @Override
     public int [] generateRandomArray(int arraySize) {
@@ -51,10 +51,10 @@ public class SearchService implements ISearchService {
         Random randomGenerator = new Random();
         int randomBound = 0;
 
-        // Calculate inclusive random bound.
+        // Tinh gioi han sinh so ngau nhien bao gom ca hai dau mut.
         randomBound = (arraySize - Constants.MIN_RANDOM_VALUE) + 1;
 
-        // Populate every index with a random integer.
+        // Gan mot so nguyen ngau nhien cho tung vi tri trong mang.
         for (int index = 0; index < arraySize; index++) {
             generatedArray[index] = randomGenerator.nextInt(randomBound)
                     + Constants.MIN_RANDOM_VALUE;
@@ -64,16 +64,16 @@ public class SearchService implements ISearchService {
     }
 
     /**
-     * Performs Linear Search and returns the first matching index or -1.
+     * Thuc hien Linear Search va tra ve chi so khop dau tien hoac -1.
      */
     @Override
     public int findFirstIndex(int [] sourceArray, int targetValue) {
         int foundIndex = Constants.NOT_FOUND_INDEX;
 
-        // Scan array sequentially from start to end.
+        // Duyet mang tuan tu tu dau den cuoi.
         for (int index = 0; index < sourceArray.length; index++) {
 
-            // Stop at the first matching element.
+            // Dung ngay tai phan tu khop dau tien.
             if (sourceArray[index] == targetValue) {
                 foundIndex = index;
                 break;

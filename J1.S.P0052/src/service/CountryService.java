@@ -17,15 +17,15 @@ public class CountryService implements ICountryService {
     private final ICountryRepository countryRepository;
 
     /**
-     * Constructs a CountryService with the required repository dependency.
+     * Khoi tao CountryService voi phu thuoc repository bat buoc.
      */
     public CountryService(ICountryRepository newCountryRepository) {
-        // Store injected repository reference.
+        // Luu tham chieu repository duoc tiem vao.
         this.countryRepository = newCountryRepository;
     }
 
     /**
-     * Validates capacity, uniqueness, and field rules before saving a new country.
+     * Kiem tra gioi han, tinh duy nhat va quy tac truong truoc khi luu quoc gia moi.
      */
     @Override
     public void addCountry(CountryRequestDTO requestDto) throws CountryBusinessException {
@@ -36,17 +36,17 @@ public class CountryService implements ICountryService {
         StringBuilder errorBuilder = new StringBuilder();
         EastAsiaCountries newCountry = null;
 
-        // Guard against null request payload.
+        // Chan du lieu yeu cau bi null.
         if (requestDto == null) {
             throw new CountryBusinessException(Message.ERROR_NULL_REQUEST);
         }
 
-        // Enforce maximum limit of 11 East Asia countries.
+        // Ap dung gioi han toi da 11 quoc gia Dong A.
         if (this.countryRepository.countCountries() >= Constants.MAX_COUNTRIES) {
             throw new CountryBusinessException(Message.ERROR_MAX_COUNTRIES);
         }
 
-        // Validate non-empty text fields and strictly positive area.
+        // Kiem tra cac truong chuoi khong rong va dien tich lon hon 0.
         trimmedCode = this.requireNonEmptyField(requestDto.getCountryCode());
         trimmedName = this.requireNonEmptyField(requestDto.getCountryName());
         trimmedTerrain = this.requireNonEmptyField(requestDto.getCountryTerrain());
@@ -58,14 +58,14 @@ public class CountryService implements ICountryService {
             throw new CountryBusinessException(Message.ERROR_POSITIVE_AREA);
         }
 
-        // Prevent duplicate country codes regardless of letter case.
+        // Ngan trung ma quoc gia khong phan biet hoa thuong.
         if (this.countryRepository.existsByCodeIgnoreCase(trimmedCode)) {
             errorBuilder.append(Message.ERROR_DUPLICATE_CODE);
             errorBuilder.append(trimmedCode);
             throw new CountryBusinessException(errorBuilder.toString());
         }
 
-        // Construct domain entity and persist via repository.
+        // Khoi tao doi tuong model va luu thong qua repository.
         newCountry = new EastAsiaCountries(
                 trimmedCode,
                 trimmedName,
@@ -75,19 +75,19 @@ public class CountryService implements ICountryService {
     }
 
     /**
-     * Retrieves all stored countries in insertion order as response DTOs.
+     * Lay tat ca quoc gia da luu theo thu tu nhap duoi dang danh sach ResponseDTO.
      */
     @Override
     public List<CountryResponseDTO> getAllCountryList() {
         List<EastAsiaCountries> storedCountryList = this.countryRepository.findAllCountryList();
         List<CountryResponseDTO> responseList = this.convertToResponseList(storedCountryList);
 
-        // Return mapped DTO list preserving repository insertion order.
+        // Tra ve danh sach DTO giu nguyen thu tu nhap trong repository.
         return responseList;
     }
 
     /**
-     * Searches stored countries by case-insensitive partial name match.
+     * Tim kiem quoc gia theo ten chua tu khoa khong phan biet hoa thuong.
      */
     @Override
     public List<CountryResponseDTO> searchCountryListByName(String rawKeyword)
@@ -97,11 +97,11 @@ public class CountryService implements ICountryService {
         List<EastAsiaCountries> matchedCountryList = new ArrayList<>();
         List<CountryResponseDTO> responseList = null;
 
-        // Validate search keyword is not null or blank.
+        // Kiem tra tu khoa tim kiem khong null hoac rong.
         normalizedKeyword = this.requireNonEmptyField(rawKeyword).toLowerCase(Locale.ROOT);
         storedCountryList = this.countryRepository.findAllCountryList();
 
-        // Filter countries whose name contains the normalized keyword.
+        // Loc cac quoc gia co ten chua tu khoa da chuan hoa.
         for (EastAsiaCountries currentCountry : storedCountryList) {
             String normalizedName = currentCountry.getCountryName().toLowerCase(Locale.ROOT);
 
@@ -115,26 +115,26 @@ public class CountryService implements ICountryService {
     }
 
     /**
-     * Returns all stored countries sorted ascending by name without mutating repository order.
+     * Tra ve tat ca quoc gia sap xep tang dan theo ten ma khong doi thu tu goc.
      */
     @Override
     public List<CountryResponseDTO> getSortedCountryListByName() {
         List<EastAsiaCountries> sortedCountryList = this.countryRepository.findAllCountryList();
         List<CountryResponseDTO> responseList = null;
 
-        // Sort defensive copy using EastAsiaCountries Comparable implementation.
+        // Sap xep ban sao phong ve theo Comparable cua EastAsiaCountries.
         Collections.sort(sortedCountryList);
         responseList = this.convertToResponseList(sortedCountryList);
         return responseList;
     }
 
     /**
-     * Ensures a required string field is non-null and non-blank, returning its trimmed value.
+     * Dam bao truong chuoi bat buoc khong null hay rong va tra ve chuoi da cat khoang trang.
      */
     private String requireNonEmptyField(String rawField) throws CountryBusinessException {
         String trimmedField = "";
 
-        // Reject missing or whitespace-only text values.
+        // Tu choi chuoi bi null hoac chi gom khoang trang.
         if ((rawField == null) || rawField.trim().isEmpty()) {
             throw new CountryBusinessException(Message.ERROR_EMPTY);
         }
@@ -144,13 +144,13 @@ public class CountryService implements ICountryService {
     }
 
     /**
-     * Converts a list of EastAsiaCountries entities into CountryResponseDTO objects.
+     * Chuyen danh sach entity EastAsiaCountries sang danh sach CountryResponseDTO.
      */
     private List<CountryResponseDTO> convertToResponseList(
             List<EastAsiaCountries> sourceCountryList) {
         List<CountryResponseDTO> responseList = new ArrayList<>();
 
-        // Map each domain model instance into a decoupled response DTO.
+        // Anh xa tung doi tuong model sang ResponseDTO tach biet.
         for (EastAsiaCountries currentCountry : sourceCountryList) {
             CountryResponseDTO responseDto = new CountryResponseDTO(
                     currentCountry.getCountryCode(),

@@ -25,9 +25,9 @@ public final class Constants {
     public static final String SUMMARY_SEPARATOR = " | ";
 
     /**
-     * Prevents instantiation of this constants utility class.
+     * Ngan khoi tao lop tien ich hang so.
      */
     private Constants() {
-        // Utility class constructor intentionally kept private.
+        // Giu constructor private cho lop tien ich.
     }
 }

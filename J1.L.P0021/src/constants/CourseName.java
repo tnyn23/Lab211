@@ -10,35 +10,35 @@ public enum CourseName {
     private final String courseLabel;
 
     /**
-     * Constructs a CourseName enum constant with menu choice and display label.
+     * Khoi tao hang so enum CourseName voi ma lua chon va nhan hien thi.
      */
     CourseName(int newCourseChoice, String newCourseLabel) {
-        // Initialize numeric choice code and printable course name.
+        // Khoi tao ma so lua chon va ten khoa hoc de hien thi.
         this.courseChoice = newCourseChoice;
         this.courseLabel = newCourseLabel;
     }
 
     /**
-     * Returns the numeric selection value for this course.
+     * Tra ve ma so lua chon cua khoa hoc.
      */
     public int getCourseChoice() {
         return this.courseChoice;
     }
 
     /**
-     * Returns the human-readable course label.
+     * Tra ve ten hien thi cua khoa hoc.
      */
     public String getCourseLabel() {
         return this.courseLabel;
     }
 
     /**
-     * Resolves a CourseName by its numeric menu choice, or null if not found.
+     * Tim CourseName theo ma lua chon menu, tra ve null neu khong thay.
      */
     public static CourseName fromChoice(int targetChoice) {
         CourseName matchedCourse = null;
 
-        // Scan enum values to match the given numeric choice.
+        // Duyet cac gia tri enum de tim ma lua chon trung khop.
         for (CourseName currentCourse : CourseName.values()) {
             if (currentCourse.getCourseChoice() == targetChoice) {
                 matchedCourse = currentCourse;
@@ -50,20 +50,20 @@ public enum CourseName {
     }
 
     /**
-     * Resolves a CourseName by its display label ignoring case, or null if unmatched.
+     * Tim CourseName theo ten khong phan biet hoa thuong, tra ve null neu khong khop.
      */
     public static CourseName fromLabel(String targetLabel) {
         CourseName matchedCourse = null;
         String trimmedLabel = "";
 
-        // Return null immediately for blank or missing label input.
+        // Tra ve null ngay neu nhan dau vao rong hoac null.
         if ((targetLabel == null) || targetLabel.trim().isEmpty()) {
             return null;
         }
 
         trimmedLabel = targetLabel.trim();
 
-        // Scan enum values for a case-insensitive label match.
+        // Duyet cac gia tri enum de tim ten khop khong phan biet hoa thuong.
         for (CourseName currentCourse : CourseName.values()) {
             if (currentCourse.getCourseLabel().equalsIgnoreCase(trimmedLabel)) {
                 matchedCourse = currentCourse;

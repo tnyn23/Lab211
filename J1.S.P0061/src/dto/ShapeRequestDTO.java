@@ -10,10 +10,10 @@ public class ShapeRequestDTO {
     private double triangleSideC;
 
     /**
-     * Constructs an empty ShapeRequestDTO with zeroed dimensions.
+     * Khoi tao ShapeRequestDTO rong voi cac kich thuoc bang 0.
      */
     public ShapeRequestDTO() {
-        // Initialize all numeric request fields to zero.
+        // Khoi tao tat ca cac truong kich thuoc bang 0.
         this.rectangleWidth = 0.0;
         this.rectangleLength = 0.0;
         this.circleRadius = 0.0;
@@ -23,7 +23,7 @@ public class ShapeRequestDTO {
     }
 
     /**
-     * Constructs a ShapeRequestDTO containing all shape dimensions.
+     * Khoi tao ShapeRequestDTO voi day du kich thuoc cac hinh.
      */
     public ShapeRequestDTO(
             double newRectangleWidth,
@@ -32,7 +32,7 @@ public class ShapeRequestDTO {
             double newTriangleSideA,
             double newTriangleSideB,
             double newTriangleSideC) {
-        // Store all dimensions transferred from the user interface layer.
+        // Luu tat ca kich thuoc truyen tu tang giao dien nguoi dung.
         this.rectangleWidth = newRectangleWidth;
         this.rectangleLength = newRectangleLength;
         this.circleRadius = newCircleRadius;
@@ -42,98 +42,98 @@ public class ShapeRequestDTO {
     }
 
     /**
-     * Returns the rectangle width.
+     * Tra ve chieu rong hinh chu nhat.
      */
     public double getRectangleWidth() {
-        // Return stored rectangle width.
+        // Tra ve chieu rong hinh chu nhat da luu.
         return this.rectangleWidth;
     }
 
     /**
-     * Updates the rectangle width.
+     * Cap nhat chieu rong hinh chu nhat.
      */
     public void setRectangleWidth(double newRectangleWidth) {
-        // Assign rectangle width value.
+        // Gan gia tri chieu rong hinh chu nhat.
         this.rectangleWidth = newRectangleWidth;
     }
 
     /**
-     * Returns the rectangle length.
+     * Tra ve chieu dai hinh chu nhat.
      */
     public double getRectangleLength() {
-        // Return stored rectangle length.
+        // Tra ve chieu dai hinh chu nhat da luu.
         return this.rectangleLength;
     }
 
     /**
-     * Updates the rectangle length.
+     * Cap nhat chieu dai hinh chu nhat.
      */
     public void setRectangleLength(double newRectangleLength) {
-        // Assign rectangle length value.
+        // Gan gia tri chieu dai hinh chu nhat.
         this.rectangleLength = newRectangleLength;
     }
 
     /**
-     * Returns the circle radius.
+     * Tra ve ban kinh hinh tron.
      */
     public double getCircleRadius() {
-        // Return stored circle radius.
+        // Tra ve ban kinh hinh tron da luu.
         return this.circleRadius;
     }
 
     /**
-     * Updates the circle radius.
+     * Cap nhat ban kinh hinh tron.
      */
     public void setCircleRadius(double newCircleRadius) {
-        // Assign circle radius value.
+        // Gan gia tri ban kinh hinh tron.
         this.circleRadius = newCircleRadius;
     }
 
     /**
-     * Returns side A of the triangle.
+     * Tra ve canh A cua hinh tam giac.
      */
     public double getTriangleSideA() {
-        // Return stored triangle side A.
+        // Tra ve do dai canh A da luu.
         return this.triangleSideA;
     }
 
     /**
-     * Updates side A of the triangle.
+     * Cap nhat canh A cua hinh tam giac.
      */
     public void setTriangleSideA(double newTriangleSideA) {
-        // Assign triangle side A value.
+        // Gan gia tri canh A cua tam giac.
         this.triangleSideA = newTriangleSideA;
     }
 
     /**
-     * Returns side B of the triangle.
+     * Tra ve canh B cua hinh tam giac.
      */
     public double getTriangleSideB() {
-        // Return stored triangle side B.
+        // Tra ve do dai canh B da luu.
         return this.triangleSideB;
     }
 
     /**
-     * Updates side B of the triangle.
+     * Cap nhat canh B cua hinh tam giac.
      */
     public void setTriangleSideB(double newTriangleSideB) {
-        // Assign triangle side B value.
+        // Gan gia tri canh B cua tam giac.
         this.triangleSideB = newTriangleSideB;
     }
 
     /**
-     * Returns side C of the triangle.
+     * Tra ve canh C cua hinh tam giac.
      */
     public double getTriangleSideC() {
-        // Return stored triangle side C.
+        // Tra ve do dai canh C da luu.
         return this.triangleSideC;
     }
 
     /**
-     * Updates side C of the triangle.
+     * Cap nhat canh C cua hinh tam giac.
      */
     public void setTriangleSideC(double newTriangleSideC) {
-        // Assign triangle side C value.
+        // Gan gia tri canh C cua tam giac.
         this.triangleSideC = newTriangleSideC;
     }
 }

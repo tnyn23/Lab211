@@ -7,22 +7,22 @@ import model.Student;
 public interface IStudentRepository {
 
     /**
-     * Adds a student enrollment entity to storage.
+     * Them mot thuc the dang ky sinh vien vao kho luu tru.
      */
     void addStudent(Student targetStudent);
 
     /**
-     * Returns a defensive copy of all stored student enrollments.
+     * Tra ve ban sao bao ve cua tat ca ban ghi dang ky da luu.
      */
     List<Student> findAllStudentList();
 
     /**
-     * Returns all enrollments matching the given student Id ignoring case.
+     * Tra ve tat ca ban ghi khop ma sinh vien khong phan biet hoa thuong.
      */
     List<Student> findStudentListById(String targetStudentId);
 
     /**
-     * Finds a single enrollment matching (studentId, semester, courseName).
+     * Tim mot ban ghi dang ky khop bo ba (studentId, semester, courseName).
      */
     Student findEnrollment(
             String targetStudentId,
@@ -30,12 +30,12 @@ public interface IStudentRepository {
             CourseName targetCourseName);
 
     /**
-     * Removes the given student enrollment instance from storage.
+     * Xoa doi tuong dang ky sinh vien da chi dinh khoi kho luu tru.
      */
     boolean removeStudent(Student targetStudent);
 
     /**
-     * Returns the total number of stored enrollment records.
+     * Tra ve tong so ban ghi dang ky dang luu tru.
      */
     int countStudentList();
 }

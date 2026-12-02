@@ -8,14 +8,14 @@ public class ShapeResponseDTO {
     private String details;
 
     /**
-     * Constructs a ShapeResponseDTO with computed shape output fields.
+     * Khoi tao ShapeResponseDTO voi cac truong ket qua da tinh toan.
      */
     public ShapeResponseDTO(
             String newShapeName,
             double newArea,
             double newPerimeter,
             String newDetails) {
-        // Store computed shape attributes for view presentation.
+        // Luu cac thuoc tinh hinh da tinh toan de view hien thi.
         this.shapeName = newShapeName;
         this.area = newArea;
         this.perimeter = newPerimeter;
@@ -23,66 +23,66 @@ public class ShapeResponseDTO {
     }
 
     /**
-     * Returns the name of the shape.
+     * Tra ve ten cua hinh.
      */
     public String getShapeName() {
-        // Return stored shape name.
+        // Tra ve ten hinh da luu.
         return this.shapeName;
     }
 
     /**
-     * Updates the name of the shape.
+     * Cap nhat ten cua hinh.
      */
     public void setShapeName(String newShapeName) {
-        // Assign new shape name.
+        // Gan ten hinh moi.
         this.shapeName = newShapeName;
     }
 
     /**
-     * Returns the computed area.
+     * Tra ve dien tich da tinh toan.
      */
     public double getArea() {
-        // Return stored area value.
+        // Tra ve gia tri dien tich da luu.
         return this.area;
     }
 
     /**
-     * Updates the computed area.
+     * Cap nhat dien tich da tinh toan.
      */
     public void setArea(double newArea) {
-        // Assign new area value.
+        // Gan gia tri dien tich moi.
         this.area = newArea;
     }
 
     /**
-     * Returns the computed perimeter.
+     * Tra ve chu vi da tinh toan.
      */
     public double getPerimeter() {
-        // Return stored perimeter value.
+        // Tra ve gia tri chu vi da luu.
         return this.perimeter;
     }
 
     /**
-     * Updates the computed perimeter.
+     * Cap nhat chu vi da tinh toan.
      */
     public void setPerimeter(double newPerimeter) {
-        // Assign new perimeter value.
+        // Gan gia tri chu vi moi.
         this.perimeter = newPerimeter;
     }
 
     /**
-     * Returns the formatted shape details text.
+     * Tra ve chuoi chi tiet hinh da dinh dang.
      */
     public String getDetails() {
-        // Return formatted details block.
+        // Tra ve khoi thong tin chi tiet da dinh dang.
         return this.details;
     }
 
     /**
-     * Updates the formatted shape details text.
+     * Cap nhat chuoi chi tiet hinh da dinh dang.
      */
     public void setDetails(String newDetails) {
-        // Assign formatted details block.
+        // Gan khoi thong tin chi tiet da dinh dang.
         this.details = newDetails;
     }
 }

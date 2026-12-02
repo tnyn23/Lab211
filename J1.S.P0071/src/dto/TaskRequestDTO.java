@@ -15,128 +15,128 @@ public class TaskRequestDTO {
     private String reviewer = "";
 
     /**
-     * Constructs an empty TaskRequestDTO for carrying user inputs.
+     * Khoi tao TaskRequestDTO rong de chua du lieu dau vao.
      */
     public TaskRequestDTO() {
     }
 
     /**
-     * Returns the target task Id.
+     * Tra ve ma Id cong viec muc tieu.
      */
     public int getTaskId() {
         return this.taskId;
     }
 
     /**
-     * Sets the target task Id.
+     * Gan ma Id cong viec muc tieu.
      */
     public void setTaskId(int newTaskId) {
-        // Store task Id for delete or lookup flows.
+        // Luu ma Id cong viec cho luong xoa hoac tra cuu.
         this.taskId = newTaskId;
     }
 
     /**
-     * Returns the requirement name.
+     * Tra ve ten yeu cau cong viec.
      */
     public String getRequirementName() {
         return this.requirementName;
     }
 
     /**
-     * Sets the requirement name.
+     * Gan ten yeu cau cong viec.
      */
     public void setRequirementName(String newRequirementName) {
-        // Store requirement name input.
+        // Luu ten yeu cau duoc nhap.
         this.requirementName = newRequirementName;
     }
 
     /**
-     * Returns the task type enum.
+     * Tra ve enum loai cong viec.
      */
     public TaskType getTaskType() {
         return this.taskType;
     }
 
     /**
-     * Sets the task type enum.
+     * Gan enum loai cong viec.
      */
     public void setTaskType(TaskType newTaskType) {
-        // Store task type enum selection.
+        // Luu loai cong viec da chon.
         this.taskType = newTaskType;
     }
 
     /**
-     * Returns the task date.
+     * Tra ve ngay thuc hien cong viec.
      */
     public LocalDate getTaskDate() {
         return this.taskDate;
     }
 
     /**
-     * Sets the task date.
+     * Gan ngay thuc hien cong viec.
      */
     public void setTaskDate(LocalDate newTaskDate) {
-        // Store parsed task date.
+        // Luu ngay cong viec da phan tich.
         this.taskDate = newTaskDate;
     }
 
     /**
-     * Returns the planned start hour.
+     * Tra ve gio bat dau du kien.
      */
     public double getPlanFrom() {
         return this.planFrom;
     }
 
     /**
-     * Sets the planned start hour.
+     * Gan gio bat dau du kien.
      */
     public void setPlanFrom(double newPlanFrom) {
-        // Store validated start hour.
+        // Luu gio bat dau hop le.
         this.planFrom = newPlanFrom;
     }
 
     /**
-     * Returns the planned end hour.
+     * Tra ve gio ket thuc du kien.
      */
     public double getPlanTo() {
         return this.planTo;
     }
 
     /**
-     * Sets the planned end hour.
+     * Gan gio ket thuc du kien.
      */
     public void setPlanTo(double newPlanTo) {
-        // Store validated end hour.
+        // Luu gio ket thuc hop le.
         this.planTo = newPlanTo;
     }
 
     /**
-     * Returns the assignee name.
+     * Tra ve ten nguoi phu trach.
      */
     public String getAssignee() {
         return this.assignee;
     }
 
     /**
-     * Sets the assignee name.
+     * Gan ten nguoi phu trach.
      */
     public void setAssignee(String newAssignee) {
-        // Store formatted assignee name.
+        // Luu ten nguoi phu trach da chuan hoa.
         this.assignee = newAssignee;
     }
 
     /**
-     * Returns the reviewer name.
+     * Tra ve ten nguoi kiem duyet.
      */
     public String getReviewer() {
         return this.reviewer;
     }
 
     /**
-     * Sets the reviewer name.
+     * Gan ten nguoi kiem duyet.
      */
     public void setReviewer(String newReviewer) {
-        // Store formatted reviewer name.
+        // Luu ten nguoi kiem duyet da chuan hoa.
         this.reviewer = newReviewer;
     }
 }

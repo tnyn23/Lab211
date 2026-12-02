@@ -12,17 +12,17 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Entry point coordinating menu input, RequestDTO creation, and controller calls.
+     * Diem vao chuong trinh, dieu phoi menu, tao RequestDTO va goi controller.
      */
     public static void main(String [] argsArray) {
         DoctorController doctorController = new DoctorController();
         DoctorRequestDTO requestDto = null;
         int menuChoice = 0;
 
-        // Open scanner with try-with-resources to close resource safely.
+        // Mo Scanner bang try-with-resources de dong tai nguyen an toan.
         try (Scanner inputScanner = new Scanner(System.in)) {
 
-            // Run menu loop until user selects Exit.
+            // Lap lai menu cho den khi nguoi dung chon Thoat.
             while (menuChoice != Constants.MENU_EXIT) {
                 System.out.println(Message.MAIN_MENU);
                 menuChoice = Main.readIntInRange(
@@ -31,7 +31,7 @@ public class Main {
                         Constants.MENU_EXIT
                 );
 
-                // Route selected option to a single controller call per workflow.
+                // Dieu huong lua chon den dung mot loi goi controller moi luong.
                 switch (menuChoice) {
                     case Constants.MENU_ADD_DOCTOR:
                         requestDto = Main.readAddDoctorRequestDto(inputScanner);
@@ -59,7 +59,7 @@ public class Main {
     }
 
     /**
-     * Reads and validates all fields required to add a new doctor.
+     * Doc va kiem tra hop le cac truong can thiet de them bac si moi.
      */
     private static DoctorRequestDTO readAddDoctorRequestDto(Scanner inputScanner) {
         DoctorRequestDTO addRequestDto = new DoctorRequestDTO();
@@ -68,7 +68,7 @@ public class Main {
         String specialization = "";
         int availability = 0;
 
-        // Print section header and read required text fields.
+        // In tieu de chuc nang va doc cac truong chuoi bat buoc.
         System.out.println(Message.HEADER_ADD);
         code = Main.readNonEmptyText(inputScanner, Message.PROMPT_CODE).toUpperCase();
         name = Main.readNonEmptyText(inputScanner, Message.PROMPT_NAME);
@@ -77,7 +77,7 @@ public class Main {
                 Message.PROMPT_SPECIALIZATION
         );
 
-        // Read non-negative integer availability.
+        // Doc so ca truc la so nguyen khong am.
         System.out.println(Message.PROMPT_AVAILABILITY);
         availability = Main.readIntInRange(
                 inputScanner,
@@ -85,7 +85,7 @@ public class Main {
                 Integer.MAX_VALUE
         );
 
-        // Populate request DTO with normalized values.
+        // Gan cac gia tri da chuan hoa vao request DTO.
         addRequestDto.setCode(code);
         addRequestDto.setName(Validation.formatProperText(name));
         addRequestDto.setSpecialization(Validation.formatProperText(specialization));
@@ -95,7 +95,7 @@ public class Main {
     }
 
     /**
-     * Reads code and optional replacement fields for updating a doctor.
+     * Doc ma bac si va cac truong tuy chon de cap nhat thong tin bac si.
      */
     private static DoctorRequestDTO readUpdateDoctorRequestDto(Scanner inputScanner) {
         DoctorRequestDTO updateRequestDto = new DoctorRequestDTO();
@@ -104,32 +104,32 @@ public class Main {
         String rawSpecialization = "";
         Integer newAvailability = null;
 
-        // Print header and read target doctor code.
+        // In tieu de va doc ma bac si can cap nhat.
         System.out.println(Message.HEADER_UPDATE);
         code = Main.readNonEmptyText(inputScanner, Message.PROMPT_CODE).toUpperCase();
         updateRequestDto.setCode(code);
 
-        // Read optional name (blank keeps existing value).
+        // Doc ten tuy chon (de trong de giu gia tri cu).
         System.out.println(Message.PROMPT_UPDATE_NAME);
         rawName = inputScanner.nextLine().trim();
 
-        // Format and store name only when user enters a replacement.
+        // Chuan hoa va luu ten khi nguoi dung nhap gia tri moi.
         if (!rawName.isEmpty()) {
             updateRequestDto.setName(Validation.formatProperText(rawName));
         }
 
-        // Read optional specialization (blank keeps existing value).
+        // Doc chuyen khoa tuy chon (de trong de giu gia tri cu).
         System.out.println(Message.PROMPT_UPDATE_SPEC);
         rawSpecialization = inputScanner.nextLine().trim();
 
-        // Format and store specialization only when user enters a replacement.
+        // Chuan hoa va luu chuyen khoa khi nguoi dung nhap gia tri moi.
         if (!rawSpecialization.isEmpty()) {
             updateRequestDto.setSpecialization(
                     Validation.formatProperText(rawSpecialization)
             );
         }
 
-        // Read optional non-negative availability.
+        // Doc so ca truc tuy chon khong am.
         newAvailability = Main.readOptionalAvailability(inputScanner);
         updateRequestDto.setAvailability(newAvailability);
 
@@ -137,13 +137,13 @@ public class Main {
     }
 
     /**
-     * Reads the doctor code to be deleted and wraps it in a RequestDTO.
+     * Doc ma bac si can xoa va dong goi vao RequestDTO.
      */
     private static DoctorRequestDTO readDeleteDoctorRequestDto(Scanner inputScanner) {
         DoctorRequestDTO deleteRequestDto = new DoctorRequestDTO();
         String code = "";
 
-        // Print header and read required code.
+        // In tieu de va doc ma bac si bat buoc.
         System.out.println(Message.HEADER_DELETE);
         code = Main.readNonEmptyText(inputScanner, Message.PROMPT_CODE).toUpperCase();
         deleteRequestDto.setCode(code);
@@ -152,13 +152,13 @@ public class Main {
     }
 
     /**
-     * Reads search text (blank allowed to list all doctors) into a RequestDTO.
+     * Doc tu khoa tim kiem (cho phep rong de lay tat ca) vao RequestDTO.
      */
     private static DoctorRequestDTO readSearchDoctorRequestDto(Scanner inputScanner) {
         DoctorRequestDTO searchRequestDto = new DoctorRequestDTO();
         String keyword = "";
 
-        // Print header and read keyword without rejecting empty string.
+        // In tieu de va doc tu khoa, khong chan chuoi rong.
         System.out.println(Message.HEADER_SEARCH);
         System.out.println(Message.PROMPT_SEARCH_TEXT);
         keyword = inputScanner.nextLine().trim();
@@ -168,19 +168,19 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a non-blank text string.
+     * Lap lai cho den khi nguoi dung nhap chuoi khong rong.
      */
     private static String readNonEmptyText(Scanner inputScanner, String promptText) {
         String resultText = "";
         String rawInput = "";
         boolean isValid = false;
 
-        // Repeat prompt until string is non-empty after trimming.
+        // Lap lai yeu cau nhap cho den khi chuoi sau khi cat khoang trang khac rong.
         while (!isValid) {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();
 
-            // Validate non-empty text and report input error if blank.
+            // Kiem tra chuoi khong rong va in loi neu nguoi dung bo trong.
             try {
                 resultText = Validation.parseNonEmptyString(rawInput);
                 isValid = true;
@@ -193,18 +193,18 @@ public class Main {
     }
 
     /**
-     * Loops until user enters an integer within [minValue, maxValue].
+     * Lap lai cho den khi nguoi dung nhap so nguyen trong khoang [minValue, maxValue].
      */
     private static int readIntInRange(Scanner inputScanner, int minValue, int maxValue) {
         int resultValue = 0;
         String rawInput = "";
         boolean isValid = false;
 
-        // Repeat until input parses cleanly inside [minValue, maxValue].
+        // Lap lai cho den khi chuyen doi thanh cong va nam trong [minValue, maxValue].
         while (!isValid) {
             rawInput = inputScanner.nextLine();
 
-            // Parse and validate range, printing error message on failure.
+            // Chuyen doi va kiem tra mien gia tri, in thong bao neu loi.
             try {
                 resultValue = Validation.parseIntInRange(rawInput, minValue, maxValue);
                 isValid = true;
@@ -217,19 +217,19 @@ public class Main {
     }
 
     /**
-     * Loops until user enters blank (null) or a valid non-negative integer.
+     * Lap lai cho den khi nguoi dung de trong (null) hoac nhap so nguyen >= 0.
      */
     private static Integer readOptionalAvailability(Scanner inputScanner) {
         Integer resultValue = null;
         String rawInput = "";
         boolean isValid = false;
 
-        // Repeat until user leaves blank or enters an integer >= 0.
+        // Lap lai cho den khi bo trong hoac nhap so nguyen >= 0.
         while (!isValid) {
             System.out.println(Message.PROMPT_UPDATE_AVAIL);
             rawInput = inputScanner.nextLine();
 
-            // Validate optional integer and report errors until valid.
+            // Kiem tra so nguyen tuy chon va in loi cho den khi hop le.
             try {
                 resultValue = Validation.parseOptionalIntInRange(
                         rawInput,

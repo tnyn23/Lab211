@@ -14,16 +14,16 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Entry point running the Handy Expense menu loop.
+     * Diem vao chinh chay vong lap menu chuong trinh Handy Expense.
      */
     public static void main(String [] argsArray) {
         ExpenseController expenseController = new ExpenseController();
         int menuChoice = 0;
 
-        // Open Scanner with try-with-resources to guarantee cleanup.
+        // Mo Scanner bang try-with-resources de dam bao giai phong tai nguyen.
         try (Scanner inputScanner = new Scanner(System.in)) {
 
-            // Repeat menu loop until user selects Quit.
+            // Lap menu cho den khi nguoi dung chon thoat.
             while (menuChoice != Constants.MENU_QUIT) {
                 System.out.println(Message.MAIN_MENU);
                 menuChoice = Main.readIntInRange(
@@ -32,7 +32,7 @@ public class Main {
                         Constants.MENU_QUIT
                 );
 
-                // Dispatch each workflow to controller exactly once.
+                // Dieu huong moi luong nghiep vu den controller dung mot lan.
                 switch (menuChoice) {
                     case Constants.MENU_ADD:
                         ExpenseRequestDTO addRequestDto =
@@ -57,7 +57,7 @@ public class Main {
     }
 
     /**
-     * Reads and validates user inputs to construct an add-expense request DTO.
+     * Doc va kiem tra du lieu nguoi dung de tao RequestDTO them chi phi.
      */
     private static ExpenseRequestDTO readAddExpenseRequest(Scanner inputScanner) {
         ExpenseRequestDTO requestDto = new ExpenseRequestDTO();
@@ -65,13 +65,13 @@ public class Main {
         double expenseAmount = 0.0;
         String expenseContent = "";
 
-        // Print section header and read validated fields.
+        // In tieu de chuc nang va doc cac truong da kiem tra hop le.
         System.out.println(Message.HEADER_ADD);
         expenseDate = Main.readStrictDate(inputScanner);
         expenseAmount = Main.readPositiveDouble(inputScanner, Message.PROMPT_AMOUNT);
         expenseContent = Main.readNonEmptyText(inputScanner, Message.PROMPT_CONTENT);
 
-        // Populate DTO before returning to caller.
+        // Dien du lieu vao DTO truoc khi tra ve cho ben goi.
         requestDto.setExpenseDate(expenseDate);
         requestDto.setAmount(expenseAmount);
         requestDto.setContent(expenseContent);
@@ -80,13 +80,13 @@ public class Main {
     }
 
     /**
-     * Reads and validates an expense Id to construct a delete-expense request DTO.
+     * Doc va kiem tra Id chi phi de tao RequestDTO xoa chi phi.
      */
     private static ExpenseRequestDTO readDeleteExpenseRequest(Scanner inputScanner) {
         ExpenseRequestDTO requestDto = new ExpenseRequestDTO();
         int targetId = 0;
 
-        // Print section header and read positive integer Id.
+        // In tieu de chuc nang va doc Id so nguyen duong.
         System.out.println(Message.HEADER_DELETE);
         System.out.println(Message.PROMPT_DELETE_ID);
         targetId = Main.readIntInRange(
@@ -100,7 +100,7 @@ public class Main {
     }
 
     /**
-     * Loops until user enters an integer within [minValue, maxValue].
+     * Lap cho den khi nguoi dung nhap so nguyen trong [minValue, maxValue].
      */
     private static int readIntInRange(
             Scanner inputScanner,
@@ -111,7 +111,7 @@ public class Main {
         boolean isValid = false;
         String rawInput = "";
 
-        // Retry reading until input parses within allowed bounds.
+        // Nhap lai cho den khi gia tri nam trong pham vi cho phep.
         while (!isValid) {
             rawInput = inputScanner.nextLine();
 
@@ -127,7 +127,7 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a positive double value.
+     * Lap cho den khi nguoi dung nhap so thuc duong hop le.
      */
     private static double readPositiveDouble(
             Scanner inputScanner,
@@ -137,7 +137,7 @@ public class Main {
         boolean isValid = false;
         String rawInput = "";
 
-        // Retry reading until input parses as a positive number.
+        // Nhap lai cho den khi chuoi chuyen doi duoc thanh so duong.
         while (!isValid) {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();
@@ -154,7 +154,7 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a non-empty text value.
+     * Lap cho den khi nguoi dung nhap chuoi khong rong.
      */
     private static String readNonEmptyText(
             Scanner inputScanner,
@@ -164,7 +164,7 @@ public class Main {
         boolean isValid = false;
         String rawInput = "";
 
-        // Retry reading until a non-blank string is entered.
+        // Nhap lai cho den khi nhan duoc chuoi khong rong.
         while (!isValid) {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();
@@ -181,14 +181,14 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a strictly valid dd-MM-yyyy date.
+     * Lap cho den khi nguoi dung nhap ngay hop le theo dinh dang dd-MM-yyyy.
      */
     private static LocalDate readStrictDate(Scanner inputScanner) {
         LocalDate resultDate = null;
         boolean isValid = false;
         String rawInput = "";
 
-        // Retry reading until strict calendar date parsing succeeds.
+        // Nhap lai cho den khi phan tich ngay lich nghiem ngat thanh cong.
         while (!isValid) {
             System.out.println(Message.PROMPT_DATE);
             rawInput = inputScanner.nextLine();

@@ -10,7 +10,7 @@ public class ExpenseResponseDTO {
     private String content = "";
 
     /**
-     * Constructs an ExpenseResponseDTO with all display properties.
+     * Khoi tao ExpenseResponseDTO voi day du thuoc tinh hien thi.
      */
     public ExpenseResponseDTO(
             int newExpenseId,
@@ -18,7 +18,7 @@ public class ExpenseResponseDTO {
             double newAmount,
             String newContent
     ) {
-        // Assign response fields from constructor arguments.
+        // Gan cac truong phan hoi tu tham so constructor.
         this.expenseId = newExpenseId;
         this.expenseDate = newExpenseDate;
         this.amount = newAmount;
@@ -26,66 +26,66 @@ public class ExpenseResponseDTO {
     }
 
     /**
-     * Returns the expense Id.
+     * Tra ve Id khoan chi phi.
      */
     public int getExpenseId() {
-        // Return stored expense Id.
+        // Tra ve Id khoan chi phi da luu.
         return this.expenseId;
     }
 
     /**
-     * Sets the expense Id.
+     * Cap nhat Id khoan chi phi.
      */
     public void setExpenseId(int newExpenseId) {
-        // Update stored expense Id.
+        // Gan Id khoan chi phi moi.
         this.expenseId = newExpenseId;
     }
 
     /**
-     * Returns the expense date.
+     * Tra ve ngay khoan chi phi.
      */
     public LocalDate getExpenseDate() {
-        // Return stored expense date.
+        // Tra ve ngay chi phi da luu.
         return this.expenseDate;
     }
 
     /**
-     * Sets the expense date.
+     * Cap nhat ngay khoan chi phi.
      */
     public void setExpenseDate(LocalDate newExpenseDate) {
-        // Update stored expense date.
+        // Gan ngay chi phi moi.
         this.expenseDate = newExpenseDate;
     }
 
     /**
-     * Returns the expense amount.
+     * Tra ve so tien khoan chi phi.
      */
     public double getAmount() {
-        // Return stored expense amount.
+        // Tra ve so tien chi phi da luu.
         return this.amount;
     }
 
     /**
-     * Sets the expense amount.
+     * Cap nhat so tien khoan chi phi.
      */
     public void setAmount(double newAmount) {
-        // Update stored expense amount.
+        // Gan so tien chi phi moi.
         this.amount = newAmount;
     }
 
     /**
-     * Returns the expense content.
+     * Tra ve noi dung khoan chi phi.
      */
     public String getContent() {
-        // Return stored expense content.
+        // Tra ve noi dung chi phi da luu.
         return this.content;
     }
 
     /**
-     * Sets the expense content.
+     * Cap nhat noi dung khoan chi phi.
      */
     public void setContent(String newContent) {
-        // Update stored expense content.
+        // Gan noi dung chi phi moi.
         this.content = newContent;
     }
 }

@@ -13,19 +13,19 @@ import java.time.format.ResolverStyle;
 public final class Validation {
 
     /**
-     * Prevent instantiation of validation utility class.
+     * Ngan khoi tao lop tien ich kiem tra du lieu.
      */
     private Validation() {
     }
 
     /**
-     * Validates non-empty string input and returns the trimmed value.
+     * Kiem tra chuoi dau vao khong rong va tra ve chuoi da cat khoang trang.
      */
     public static String parseNonEmptyString(String rawInput)
             throws InvalidInputException {
         String trimmedInput = "";
 
-        // Reject null or whitespace-only input.
+        // Tu choi chuoi null hoac chi chua khoang trang.
         if ((rawInput == null) || rawInput.trim().isEmpty()) {
             throw new InvalidInputException(Message.ERROR_EMPTY);
         }
@@ -35,24 +35,24 @@ public final class Validation {
     }
 
     /**
-     * Parses an integer within [minValue, maxValue].
+     * Phan tich so nguyen trong doan [minValue, maxValue].
      */
     public static int parseIntInRange(String rawInput, int minValue, int maxValue)
             throws InvalidInputException, OutOfRangeException {
         String trimmedInput = "";
         int parsedNumber = 0;
 
-        // Ensure input is not blank before numeric parsing.
+        // Dam bao chuoi khong rong truoc khi phan tich so.
         trimmedInput = Validation.parseNonEmptyString(rawInput);
 
-        // Parse string into integer value.
+        // Chuyen chuoi thanh gia tri so nguyen.
         try {
             parsedNumber = Integer.parseInt(trimmedInput);
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(Message.ERROR_INT);
         }
 
-        // Verify lower and upper numeric bounds.
+        // Kiem tra can duoi va can tren cua gia tri.
         if ((parsedNumber < minValue) || (parsedNumber > maxValue)) {
             throw new OutOfRangeException(Message.ERROR_RANGE);
         }
@@ -61,7 +61,7 @@ public final class Validation {
     }
 
     /**
-     * Parses a task time in [8.0, 17.5] with 0.5-hour increments.
+     * Phan tich gio cong viec trong [8.0, 17.5] voi buoc nhay 0.5 gio.
      */
     public static double parsePlanTime(String rawInput)
             throws InvalidInputException, OutOfRangeException {
@@ -69,26 +69,26 @@ public final class Validation {
         double parsedTime = 0.0;
         double remainder = 0.0;
 
-        // Ensure input is not blank before parsing double.
+        // Dam bao chuoi khong rong truoc khi phan tich so thuc.
         trimmedInput = Validation.parseNonEmptyString(rawInput);
 
-        // Convert trimmed input to double.
+        // Chuyen chuoi da cat khoang trang thanh so thuc double.
         try {
             parsedTime = Double.parseDouble(trimmedInput);
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(Message.ERROR_DOUBLE);
         }
 
-        // Check range [8.0, 17.5].
+        // Kiem tra khoang gia tri [8.0, 17.5].
         if ((parsedTime < Constants.MIN_PLAN_TIME)
                 || (parsedTime > Constants.MAX_PLAN_TIME)) {
             throw new OutOfRangeException(Message.ERROR_RANGE);
         }
 
-        // Check that time is an exact multiple of 0.5.
+        // Kiem tra gio co la boi so dung cua 0.5 hay khong.
         remainder = (parsedTime * Constants.TIME_STEP_MULTIPLIER) % 1.0;
 
-        // Reject values that do not fall on a 0.5-hour boundary.
+        // Tu choi gia tri khong nam tren moc buoc 0.5 gio.
         if (remainder != Constants.ZERO_REMAINDER) {
             throw new InvalidInputException(Message.ERROR_TIME_STEP);
         }
@@ -97,7 +97,7 @@ public final class Validation {
     }
 
     /**
-     * Strictly parses a date string using dd-MM-yyyy format.
+     * Phan tich nghiem ngat chuoi ngay theo dinh dang dd-MM-yyyy.
      */
     public static LocalDate parseStrictDate(String rawInput)
             throws InvalidInputException, DateFormatException {
@@ -107,10 +107,10 @@ public final class Validation {
                 .withResolverStyle(ResolverStyle.STRICT);
         LocalDate parsedDate = null;
 
-        // Reject blank date strings before parsing.
+        // Tu choi chuoi ngay trong truoc khi phan tich.
         trimmedInput = Validation.parseNonEmptyString(rawInput);
 
-        // Parse date strictly so invalid dates like 30-02 are rejected.
+        // Phan tich ngay nghiem ngat de loai bo ngay khong ton tai nhu 30-02.
         try {
             parsedDate = LocalDate.parse(trimmedInput, strictFormatter);
         } catch (DateTimeParseException ex) {
@@ -121,22 +121,22 @@ public final class Validation {
     }
 
     /**
-     * Normalizes spacing and capitalizes the first letter of each word.
+     * Chuan hoa khoang trang va viet hoa chu cai dau moi tu.
      */
     public static String formatProperName(String rawName) {
         String [] wordArray = rawName.trim().toLowerCase().split("\\s+");
         StringBuilder nameBuilder = new StringBuilder();
 
-        // Capitalize each word and join with a single space.
+        // Viet hoa tung tu va noi lai bang mot dau cach.
         for (int index = 0; index < wordArray.length; index++) {
             nameBuilder.append(Character.toUpperCase(wordArray[index].charAt(0)));
 
-            // Append remaining lowercase letters when word has more than 1 char.
+            // Noi phan chu thuong con lai khi tu co nhieu hon 1 ky tu.
             if (wordArray[index].length() > 1) {
                 nameBuilder.append(wordArray[index].substring(1));
             }
 
-            // Insert a single space between adjacent words.
+            // Chen mot dau cach giua hai tu lien ke.
             if (index < (wordArray.length - 1)) {
                 nameBuilder.append(" ");
             }

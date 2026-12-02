@@ -16,9 +16,9 @@ public final class Constants {
     public static final String TOTAL_FORMAT = "Total: %.2f";
 
     /**
-     * Prevents instantiation of the constants utility class.
+     * Ngan khoi tao doi tuong cua lop tien ich hang so.
      */
     private Constants() {
-        // Utility class should not be instantiated.
+        // Khong cho phep khoi tao lop tien ich.
     }
 }

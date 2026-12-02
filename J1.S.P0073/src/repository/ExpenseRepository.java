@@ -11,35 +11,35 @@ public class ExpenseRepository implements IExpenseRepository {
     private int lastAssignedId = Constants.INITIAL_ID_COUNTER;
 
     /**
-     * Generates the next unique expense Id without reusing deleted Ids.
+     * Sinh Id chi phi duy nhat tiep theo va khong tai su dung Id da xoa.
      */
     @Override
     public int generateNextId() {
-        // Increment monotonic counter so deleted Ids are never reused.
+        // Tang bo dem don dieu de khong bao gio dung lai Id da xoa.
         this.lastAssignedId = this.lastAssignedId + 1;
         return this.lastAssignedId;
     }
 
     /**
-     * Saves a new Expense entity into the in-memory list.
+     * Luu mot doi tuong Expense moi vao danh sach trong bo nho.
      */
     @Override
     public void saveExpense(Expense newExpense) {
-        // Append valid expense entity to storage.
+        // Them doi tuong chi phi hop le vao bo luu tru.
         if (newExpense != null) {
             this.expenseList.add(newExpense);
         }
     }
 
     /**
-     * Deletes an Expense matching targetId and returns whether deletion succeeded.
+     * Xoa Expense theo targetId va tra ve ket qua xoa co thanh cong hay khong.
      */
     @Override
     public boolean deleteById(int targetId) {
         int foundIndex = -1;
         boolean isDeleted = false;
 
-        // Locate matching expense index by Id.
+        // Tim chi so cua khoan chi phi khop Id.
         for (int index = 0; index < this.expenseList.size(); index++) {
             Expense currentExpense = this.expenseList.get(index);
 
@@ -49,7 +49,7 @@ public class ExpenseRepository implements IExpenseRepository {
             }
         }
 
-        // Remove located expense when found.
+        // Xoa khoan chi phi tai vi tri tim thay.
         if (foundIndex >= 0) {
             this.expenseList.remove(foundIndex);
             isDeleted = true;
@@ -59,11 +59,11 @@ public class ExpenseRepository implements IExpenseRepository {
     }
 
     /**
-     * Returns a defensive copy of all stored Expense entities.
+     * Tra ve ban sao phong ve cua tat ca doi tuong Expense da luu.
      */
     @Override
     public List<Expense> findAllExpenseList() {
-        // Return a fresh copy to preserve repository encapsulation.
+        // Tra ve ban sao moi de bao ve tinh dong goi cua repository.
         return new ArrayList<>(this.expenseList);
     }
 }

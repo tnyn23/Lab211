@@ -10,14 +10,14 @@ public class Student {
     private CourseName courseName = CourseName.JAVA;
 
     /**
-     * Constructs a Student enrollment record with Id, name, semester, and course.
+     * Khoi tao ban ghi dang ky Student voi Id, ten, hoc ky va khoa hoc.
      */
     public Student(
             String newStudentId,
             String newStudentName,
             String newSemester,
             CourseName newCourseName) {
-        // Initialize student entity fields from validated values.
+        // Khoi tao cac thuoc tinh thuc the sinh vien tu gia tri hop le.
         this.studentId = newStudentId;
         this.studentName = newStudentName;
         this.semester = newSemester;
@@ -25,62 +25,62 @@ public class Student {
     }
 
     /**
-     * Returns the student Id.
+     * Tra ve ma sinh vien.
      */
     public String getStudentId() {
         return this.studentId;
     }
 
     /**
-     * Updates the student Id.
+     * Cap nhat ma sinh vien.
      */
     public void setStudentId(String newStudentId) {
-        // Assign new student Id to this enrollment entity.
+        // Gan ma sinh vien moi cho thuc the dang ky nay.
         this.studentId = newStudentId;
     }
 
     /**
-     * Returns the student full name.
+     * Tra ve ho ten sinh vien.
      */
     public String getStudentName() {
         return this.studentName;
     }
 
     /**
-     * Updates the student full name.
+     * Cap nhat ho ten sinh vien.
      */
     public void setStudentName(String newStudentName) {
-        // Assign new student name to this enrollment entity.
+        // Gan ho ten sinh vien moi cho thuc the dang ky nay.
         this.studentName = newStudentName;
     }
 
     /**
-     * Returns the enrollment semester.
+     * Tra ve hoc ky dang ky.
      */
     public String getSemester() {
         return this.semester;
     }
 
     /**
-     * Updates the enrollment semester.
+     * Cap nhat hoc ky dang ky.
      */
     public void setSemester(String newSemester) {
-        // Assign new semester value to this enrollment entity.
+        // Gan hoc ky moi cho thuc the dang ky nay.
         this.semester = newSemester;
     }
 
     /**
-     * Returns the enrolled course enum.
+     * Tra ve enum khoa hoc da dang ky.
      */
     public CourseName getCourseName() {
         return this.courseName;
     }
 
     /**
-     * Updates the enrolled course enum.
+     * Cap nhat enum khoa hoc da dang ky.
      */
     public void setCourseName(CourseName newCourseName) {
-        // Assign new course enum value to this enrollment entity.
+        // Gan gia tri enum khoa hoc moi cho thuc the dang ky nay.
         this.courseName = newCourseName;
     }
 }

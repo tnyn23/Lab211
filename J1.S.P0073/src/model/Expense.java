@@ -10,14 +10,14 @@ public class Expense {
     private String content = "";
 
     /**
-     * Constructs an empty Expense entity with default values.
+     * Khoi tao doi tuong Expense rong voi gia tri mac dinh.
      */
     public Expense() {
-        // Keep field defaults initialized at declaration.
+        // Giu nguyen cac gia tri mac dinh da khai bao o truong.
     }
 
     /**
-     * Constructs an Expense entity with all required properties.
+     * Khoi tao doi tuong Expense voi day du thuoc tinh bat buoc.
      */
     public Expense(
             int newExpenseId,
@@ -25,7 +25,7 @@ public class Expense {
             double newAmount,
             String newContent
     ) {
-        // Assign all fields from constructor arguments.
+        // Gan tat ca cac truong tu tham so constructor.
         this.expenseId = newExpenseId;
         this.expenseDate = newExpenseDate;
         this.amount = newAmount;
@@ -33,66 +33,66 @@ public class Expense {
     }
 
     /**
-     * Returns the unique expense Id.
+     * Tra ve Id duy nhat cua khoan chi phi.
      */
     public int getExpenseId() {
-        // Return stored expense Id.
+        // Tra ve Id khoan chi phi da luu.
         return this.expenseId;
     }
 
     /**
-     * Sets the unique expense Id.
+     * Cap nhat Id duy nhat cua khoan chi phi.
      */
     public void setExpenseId(int newExpenseId) {
-        // Update stored expense Id.
+        // Gan Id khoan chi phi moi.
         this.expenseId = newExpenseId;
     }
 
     /**
-     * Returns the expense date.
+     * Tra ve ngay cua khoan chi phi.
      */
     public LocalDate getExpenseDate() {
-        // Return stored expense date.
+        // Tra ve ngay chi phi da luu.
         return this.expenseDate;
     }
 
     /**
-     * Sets the expense date.
+     * Cap nhat ngay cua khoan chi phi.
      */
     public void setExpenseDate(LocalDate newExpenseDate) {
-        // Update stored expense date.
+        // Gan ngay chi phi moi.
         this.expenseDate = newExpenseDate;
     }
 
     /**
-     * Returns the expense amount.
+     * Tra ve so tien cua khoan chi phi.
      */
     public double getAmount() {
-        // Return stored expense amount.
+        // Tra ve so tien chi phi da luu.
         return this.amount;
     }
 
     /**
-     * Sets the expense amount.
+     * Cap nhat so tien cua khoan chi phi.
      */
     public void setAmount(double newAmount) {
-        // Update stored expense amount.
+        // Gan so tien chi phi moi.
         this.amount = newAmount;
     }
 
     /**
-     * Returns the expense content description.
+     * Tra ve mo ta noi dung khoan chi phi.
      */
     public String getContent() {
-        // Return stored expense content.
+        // Tra ve noi dung chi phi da luu.
         return this.content;
     }
 
     /**
-     * Sets the expense content description.
+     * Cap nhat mo ta noi dung khoan chi phi.
      */
     public void setContent(String newContent) {
-        // Update stored expense content.
+        // Gan noi dung chi phi moi.
         this.content = newContent;
     }
 }

@@ -8,18 +8,18 @@ import exception.ExpenseBusinessException;
 public interface IExpenseService {
 
     /**
-     * Validates and adds a new expense, returning its response representation.
+     * Kiem tra hop le, them khoan chi phi moi va tra ve ResponseDTO.
      */
     ExpenseResponseDTO addExpense(ExpenseRequestDTO requestDto)
             throws ExpenseBusinessException;
 
     /**
-     * Retrieves all expenses along with their aggregated total amount.
+     * Lay tat ca khoan chi phi cung tong so tien da cong don.
      */
     ExpenseSummaryResponseDTO getAllExpenses();
 
     /**
-     * Deletes an expense identified by the Id inside the request DTO.
+     * Xoa khoan chi phi theo Id duoc truyen trong RequestDTO.
      */
     void deleteExpense(ExpenseRequestDTO requestDto)
             throws ExpenseBusinessException;

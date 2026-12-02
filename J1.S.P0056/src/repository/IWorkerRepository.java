@@ -7,27 +7,27 @@ import model.Worker;
 public interface IWorkerRepository {
 
     /**
-     * Persists a new Worker entity into repository storage.
+     * Luu mot doi tuong Worker moi vao bo luu tru repository.
      */
     void saveWorker(Worker newWorker);
 
     /**
-     * Finds a Worker by Id ignoring letter case, or returns null if absent.
+     * Tim Worker theo Id khong phan biet hoa thuong, tra ve null neu khong co.
      */
     Worker findWorkerById(String targetId);
 
     /**
-     * Checks whether a Worker with the given Id already exists.
+     * Kiem tra Worker co Id da ton tai trong repository hay chua.
      */
     boolean existsById(String targetId);
 
     /**
-     * Persists a SalaryHistory adjustment record into repository storage.
+     * Luu mot ban ghi lich su dieu chinh SalaryHistory vao repository.
      */
     void saveSalaryHistory(SalaryHistory newHistory);
 
     /**
-     * Returns a defensive copy of all stored SalaryHistory records.
+     * Tra ve ban sao phong ve cua tat ca ban ghi SalaryHistory da luu.
      */
     List<SalaryHistory> findAllHistoryList();
 }

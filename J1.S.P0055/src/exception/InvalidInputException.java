@@ -5,7 +5,7 @@ public class InvalidInputException extends Exception {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Constructs an InvalidInputException with the given error message.
+     * Khoi tao InvalidInputException voi thong bao loi duoc truyen vao.
      */
     public InvalidInputException(String errorMessage) {
         super(errorMessage);

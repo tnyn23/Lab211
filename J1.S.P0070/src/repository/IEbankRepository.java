@@ -6,17 +6,17 @@ import model.Account;
 public interface IEbankRepository {
 
     /**
-     * Stores an authenticated account login session.
+     * Luu mot phien dang nhap tai khoan da xac thuc.
      */
     void saveAccount(Account targetAccount);
 
     /**
-     * Returns a defensive copy of all stored account login sessions.
+     * Tra ve ban sao bao ve cua tat ca phien dang nhap da luu.
      */
     List<Account> findAllAccountList();
 
     /**
-     * Returns the total number of stored account login sessions.
+     * Tra ve tong so phien dang nhap da luu trong kho.
      */
     int countAccountList();
 }

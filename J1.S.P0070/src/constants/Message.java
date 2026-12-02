@@ -33,9 +33,9 @@ public final class Message {
     public static final String KEY_LABEL_SESSION_COUNT = "label.session.count";
 
     /**
-     * Prevents instantiation of this message constants class.
+     * Ngan khoi tao lop tien ich hang so thong bao.
      */
     private Message() {
-        // Utility class constructor intentionally kept private.
+        // Giu constructor private cho lop tien ich.
     }
 }

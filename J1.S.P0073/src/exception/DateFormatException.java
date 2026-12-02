@@ -5,10 +5,10 @@ public class DateFormatException extends Exception {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Constructs a DateFormatException with the specified detail message.
+     * Khoi tao DateFormatException voi thong bao loi chi tiet.
      */
     public DateFormatException(String errorMessage) {
-        // Delegate error message initialization to parent Exception class.
+        // Chuyen thong bao loi len constructor lop cha Exception.
         super(errorMessage);
     }
 }

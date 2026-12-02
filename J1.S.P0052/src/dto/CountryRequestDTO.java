@@ -9,10 +9,10 @@ public class CountryRequestDTO {
     private String searchKeyword;
 
     /**
-     * Constructs an empty CountryRequestDTO with default values.
+     * Khoi tao CountryRequestDTO rong voi gia tri mac dinh.
      */
     public CountryRequestDTO() {
-        // Initialize all string and numeric request fields to safe defaults.
+        // Gan gia tri mac dinh an toan cho cac truong chuoi va so.
         this.countryCode = "";
         this.countryName = "";
         this.totalArea = 0.0;
@@ -21,14 +21,14 @@ public class CountryRequestDTO {
     }
 
     /**
-     * Constructs a CountryRequestDTO for adding a new country.
+     * Khoi tao CountryRequestDTO cho nghiep vu them quoc gia moi.
      */
     public CountryRequestDTO(
             String newCountryCode,
             String newCountryName,
             double newTotalArea,
             String newCountryTerrain) {
-        // Store validated input fields for country creation.
+        // Luu cac truong dau vao da kiem tra cho thao tac tao quoc gia.
         this.countryCode = newCountryCode;
         this.countryName = newCountryName;
         this.totalArea = newTotalArea;
@@ -37,10 +37,10 @@ public class CountryRequestDTO {
     }
 
     /**
-     * Constructs a CountryRequestDTO for searching countries by name keyword.
+     * Khoi tao CountryRequestDTO cho nghiep vu tim kiem quoc gia theo ten.
      */
     public CountryRequestDTO(String newSearchKeyword) {
-        // Store search keyword while leaving creation fields at defaults.
+        // Luu tu khoa tim kiem va giu cac truong tao moi o gia tri mac dinh.
         this.countryCode = "";
         this.countryName = "";
         this.totalArea = 0.0;
@@ -49,82 +49,82 @@ public class CountryRequestDTO {
     }
 
     /**
-     * Returns the country code.
+     * Tra ve ma quoc gia.
      */
     public String getCountryCode() {
-        // Return stored country code.
+        // Tra ve ma quoc gia da luu.
         return this.countryCode;
     }
 
     /**
-     * Updates the country code.
+     * Cap nhat ma quoc gia.
      */
     public void setCountryCode(String newCountryCode) {
-        // Assign updated country code.
+        // Gan ma quoc gia moi.
         this.countryCode = newCountryCode;
     }
 
     /**
-     * Returns the country name.
+     * Tra ve ten quoc gia.
      */
     public String getCountryName() {
-        // Return stored country name.
+        // Tra ve ten quoc gia da luu.
         return this.countryName;
     }
 
     /**
-     * Updates the country name.
+     * Cap nhat ten quoc gia.
      */
     public void setCountryName(String newCountryName) {
-        // Assign updated country name.
+        // Gan ten quoc gia moi.
         this.countryName = newCountryName;
     }
 
     /**
-     * Returns the total area.
+     * Tra ve tong dien tich.
      */
     public double getTotalArea() {
-        // Return stored total area.
+        // Tra ve tong dien tich da luu.
         return this.totalArea;
     }
 
     /**
-     * Updates the total area.
+     * Cap nhat tong dien tich.
      */
     public void setTotalArea(double newTotalArea) {
-        // Assign updated total area.
+        // Gan tong dien tich moi.
         this.totalArea = newTotalArea;
     }
 
     /**
-     * Returns the country terrain.
+     * Tra ve dia hinh quoc gia.
      */
     public String getCountryTerrain() {
-        // Return stored country terrain.
+        // Tra ve dia hinh quoc gia da luu.
         return this.countryTerrain;
     }
 
     /**
-     * Updates the country terrain.
+     * Cap nhat dia hinh quoc gia.
      */
     public void setCountryTerrain(String newCountryTerrain) {
-        // Assign updated country terrain.
+        // Gan dia hinh quoc gia moi.
         this.countryTerrain = newCountryTerrain;
     }
 
     /**
-     * Returns the search keyword.
+     * Tra ve tu khoa tim kiem.
      */
     public String getSearchKeyword() {
-        // Return stored search keyword.
+        // Tra ve tu khoa tim kiem da luu.
         return this.searchKeyword;
     }
 
     /**
-     * Updates the search keyword.
+     * Cap nhat tu khoa tim kiem.
      */
     public void setSearchKeyword(String newSearchKeyword) {
-        // Assign updated search keyword.
+        // Gan tu khoa tim kiem moi.
         this.searchKeyword = newSearchKeyword;
     }
 }

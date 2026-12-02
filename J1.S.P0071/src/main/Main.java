@@ -15,17 +15,17 @@ import utils.Validation;
 public class Main {
 
     /**
-     * Application entry point coordinating menu input and single controller calls.
+     * Diem vao chuong trinh dieu phoi menu va goi controller mot lan moi luong.
      */
     public static void main(String [] argsArray) {
         TaskController taskController = new TaskController();
         TaskRequestDTO requestDto = null;
         int menuChoice = 0;
 
-        // Open scanner with try-with-resources to guarantee resource closure.
+        // Mo scanner bang try-with-resources de dam bao dong tai nguyen.
         try (Scanner inputScanner = new Scanner(System.in)) {
 
-            // Run menu loop until user selects Exit.
+            // Chay vong lap menu cho den khi nguoi dung chon Thoat.
             while (menuChoice != Constants.MENU_EXIT) {
                 System.out.println(Message.MAIN_MENU);
                 menuChoice = Main.readIntInRange(
@@ -34,7 +34,7 @@ public class Main {
                         Constants.MENU_EXIT
                 );
 
-                // Route user action to a single controller call per workflow.
+                // Dieu huong lua chon toi mot loi goi controller duy nhat.
                 switch (menuChoice) {
                     case Constants.MENU_ADD_TASK:
                         requestDto = Main.readTaskRequestDto(inputScanner);
@@ -57,7 +57,7 @@ public class Main {
     }
 
     /**
-     * Reads and validates all fields required to create a new TaskRequestDTO.
+     * Doc va kiem tra day du cac truong de tao TaskRequestDTO moi.
      */
     private static TaskRequestDTO readTaskRequestDto(Scanner inputScanner) {
         TaskRequestDTO newRequestDto = new TaskRequestDTO();
@@ -69,12 +69,12 @@ public class Main {
         double planFrom = 0.0;
         double planTo = 0.0;
 
-        // Print section header and read requirement name.
+        // In tieu de muc them cong viec va doc ten yeu cau.
         System.out.println(Message.HEADER_ADD);
         requirementName = Main.readNonEmptyText(inputScanner, Message.PROMPT_NAME);
         newRequestDto.setRequirementName(Validation.formatProperName(requirementName));
 
-        // Read and map numeric task type to enum.
+        // Doc va anh xa ma so loai cong viec sang enum.
         System.out.println(Message.PROMPT_TYPE);
         typeId = Main.readIntInRange(
                 inputScanner,
@@ -83,16 +83,16 @@ public class Main {
         );
         newRequestDto.setTaskType(TaskType.fromTypeId(typeId));
 
-        // Read and validate strict date.
+        // Doc va kiem tra ngay hop le theo lich.
         taskDate = Main.readStrictDate(inputScanner);
         newRequestDto.setTaskDate(taskDate);
 
-        // Read plan start and end times until From < To.
+        // Doc gio bat dau va ket thuc cho den khi From < To.
         while (true) {
             planFrom = Main.readPlanTime(inputScanner, Message.PROMPT_FROM);
             planTo = Main.readPlanTime(inputScanner, Message.PROMPT_TO);
 
-            // Exit loop when start time is strictly earlier than end time.
+            // Thoat vong lap khi gio bat dau nho hon gio ket thuc.
             if (planFrom < planTo) {
                 break;
             }
@@ -103,7 +103,7 @@ public class Main {
         newRequestDto.setPlanFrom(planFrom);
         newRequestDto.setPlanTo(planTo);
 
-        // Read assignee and reviewer names.
+        // Doc ten nguoi phu trach va nguoi kiem duyet.
         assignee = Main.readNonEmptyText(inputScanner, Message.PROMPT_ASSIGNEE);
         reviewer = Main.readNonEmptyText(inputScanner, Message.PROMPT_REVIEWER);
         newRequestDto.setAssignee(Validation.formatProperName(assignee));
@@ -113,13 +113,13 @@ public class Main {
     }
 
     /**
-     * Reads a validated task Id and packs it into a TaskRequestDTO for deletion.
+     * Doc ma Id cong viec hop le va dong goi vao TaskRequestDTO de xoa.
      */
     private static TaskRequestDTO readDeleteRequestDto(Scanner inputScanner) {
         TaskRequestDTO deleteRequestDto = new TaskRequestDTO();
         int targetId = 0;
 
-        // Prompt for task Id and validate integer range.
+        // Yeu cau nhap ma Id cong viec va kiem tra mien gia tri.
         System.out.println(Message.HEADER_DELETE);
         System.out.println(Message.PROMPT_DELETE_ID);
         targetId = Main.readIntInRange(
@@ -133,18 +133,18 @@ public class Main {
     }
 
     /**
-     * Loops until user enters an integer within [minValue, maxValue].
+     * Lap cho den khi nguoi dung nhap so nguyen trong doan [minValue, maxValue].
      */
     private static int readIntInRange(Scanner inputScanner, int minValue, int maxValue) {
         int resultValue = 0;
         boolean isValid = false;
         String rawInput = "";
 
-        // Repeat prompt until input parses cleanly inside range.
+        // Lap lai yeu cau nhap cho den khi so nguyen nam trong mien cho phep.
         while (!isValid) {
             rawInput = inputScanner.nextLine();
 
-            // Parse and validate integer bounds, printing errors on failure.
+            // Phan tich va kiem tra mien so nguyen, in loi neu khong hop le.
             try {
                 resultValue = Validation.parseIntInRange(rawInput, minValue, maxValue);
                 isValid = true;
@@ -157,19 +157,19 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a non-blank text string.
+     * Lap cho den khi nguoi dung nhap chuoi khong rong.
      */
     private static String readNonEmptyText(Scanner inputScanner, String promptText) {
         String resultText = "";
         boolean isValid = false;
         String rawInput = "";
 
-        // Repeat prompt until non-empty string is entered.
+        // Lap lai yeu cau nhap cho den khi chuoi khong bi trong.
         while (!isValid) {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();
 
-            // Validate non-empty text and print error when blank.
+            // Kiem tra chuoi khong rong va in loi neu bo trong.
             try {
                 resultText = Validation.parseNonEmptyString(rawInput);
                 isValid = true;
@@ -182,19 +182,19 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a valid plan time in [8.0, 17.5] with step 0.5.
+     * Lap cho den khi nguoi dung nhap gio hop le trong [8.0, 17.5] buoc 0.5.
      */
     private static double readPlanTime(Scanner inputScanner, String promptText) {
         double resultTime = 0.0;
         boolean isValid = false;
         String rawInput = "";
 
-        // Repeat prompt until valid task time is entered.
+        // Lap lai yeu cau nhap cho den khi gio cong viec hop le.
         while (!isValid) {
             System.out.println(promptText);
             rawInput = inputScanner.nextLine();
 
-            // Validate range and 0.5-hour step, printing errors on failure.
+            // Kiem tra mien gia tri va buoc nhay 0.5 gio, in loi neu sai.
             try {
                 resultTime = Validation.parsePlanTime(rawInput);
                 isValid = true;
@@ -207,19 +207,19 @@ public class Main {
     }
 
     /**
-     * Loops until user enters a strictly valid dd-MM-yyyy date.
+     * Lap cho den khi nguoi dung nhap ngay dd-MM-yyyy hop le theo lich.
      */
     private static LocalDate readStrictDate(Scanner inputScanner) {
         LocalDate resultDate = null;
         boolean isValid = false;
         String rawInput = "";
 
-        // Repeat prompt until date parses strictly.
+        // Lap lai yeu cau nhap cho den khi ngay phan tich thanh cong.
         while (!isValid) {
             System.out.println(Message.PROMPT_DATE);
             rawInput = inputScanner.nextLine();
 
-            // Parse strict date and report format error when invalid.
+            // Phan tich ngay nghiem ngat va bao loi dinh dang neu sai.
             try {
                 resultDate = Validation.parseStrictDate(rawInput);
                 isValid = true;

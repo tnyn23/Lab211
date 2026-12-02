@@ -20,15 +20,15 @@ public class WorkerService implements IWorkerService {
     private final IWorkerRepository workerRepository;
 
     /**
-     * Constructs WorkerService with the required repository dependency.
+     * Khoi tao WorkerService voi phu thuoc repository bat buoc.
      */
     public WorkerService(IWorkerRepository newWorkerRepository) {
-        // Store injected repository reference.
+        // Luu tham chieu repository duoc tiem vao.
         this.workerRepository = newWorkerRepository;
     }
 
     /**
-     * Validates worker constraints and persists the new worker entity.
+     * Kiem tra cac rang buoc nghiep vu va luu doi tuong cong nhan moi.
      */
     @Override
     public void addWorker(WorkerRequestDTO requestDto)
@@ -38,12 +38,12 @@ public class WorkerService implements IWorkerService {
         String trimmedLocation = "";
         Worker createdWorker = null;
 
-        // Guard against null request DTO.
+        // Chan RequestDTO bi null.
         if (requestDto == null) {
             throw new WorkerBusinessException(Message.ERROR_NULL_REQUEST);
         }
 
-        // Validate non-empty worker Id.
+        // Kiem tra Id cong nhan khong rong.
         if ((requestDto.getWorkerId() == null)
                 || requestDto.getWorkerId().trim().isEmpty()) {
             throw new WorkerBusinessException(Message.ERROR_EMPTY);
@@ -51,12 +51,12 @@ public class WorkerService implements IWorkerService {
 
         trimmedId = requestDto.getWorkerId().trim();
 
-        // Reject duplicate worker Id regardless of letter case.
+        // Tu choi trung Id cong nhan khong phan biet hoa thuong.
         if (this.workerRepository.existsById(trimmedId)) {
             throw new WorkerBusinessException(Message.ERROR_DUPLICATE_ID);
         }
 
-        // Validate non-empty worker name.
+        // Kiem tra ten cong nhan khong rong.
         if ((requestDto.getWorkerName() == null)
                 || requestDto.getWorkerName().trim().isEmpty()) {
             throw new WorkerBusinessException(Message.ERROR_EMPTY);
@@ -64,20 +64,20 @@ public class WorkerService implements IWorkerService {
 
         trimmedName = requestDto.getWorkerName().trim();
 
-        // Validate age within inclusive bounds [18, 50].
+        // Kiem tra tuoi nam trong khoang [18, 50].
         if ((requestDto.getAge() < Constants.MIN_AGE)
                 || (requestDto.getAge() > Constants.MAX_AGE)) {
             throw new WorkerBusinessException(Message.ERROR_INVALID_AGE);
         }
 
-        // Validate salary strictly greater than 0.
+        // Kiem tra muc luong lon hon 0 va huu han.
         if (Double.isNaN(requestDto.getSalary())
                 || Double.isInfinite(requestDto.getSalary())
                 || (requestDto.getSalary() <= Constants.MIN_SALARY)) {
             throw new WorkerBusinessException(Message.ERROR_SALARY_POSITIVE);
         }
 
-        // Validate non-empty work location.
+        // Kiem tra noi lam viec khong rong.
         if ((requestDto.getWorkLocation() == null)
                 || requestDto.getWorkLocation().trim().isEmpty()) {
             throw new WorkerBusinessException(Message.ERROR_EMPTY);
@@ -85,7 +85,7 @@ public class WorkerService implements IWorkerService {
 
         trimmedLocation = requestDto.getWorkLocation().trim();
 
-        // Construct and save the validated worker.
+        // Khoi tao va luu cong nhan da kiem tra hop le.
         createdWorker = new Worker(
                 trimmedId,
                 trimmedName,
@@ -97,7 +97,7 @@ public class WorkerService implements IWorkerService {
     }
 
     /**
-     * Increases target worker salary and appends an UP history entry.
+     * Tang luong cong nhan muc tieu va them mot ban ghi lich su trang thai UP.
      */
     @Override
     public void increaseSalary(SalaryAdjustRequestDTO requestDto)
@@ -106,10 +106,10 @@ public class WorkerService implements IWorkerService {
         double updatedSalary = 0.0;
         SalaryHistory historyRecord = null;
 
-        // Validate request fields and find target worker.
+        // Kiem tra cac truong yeu cau va tim cong nhan muc tieu.
         targetWorker = this.validateAndFindWorker(requestDto);
 
-        // Compute increased salary and guard against floating-point overflow.
+        // Tinh muc luong moi sau khi tang va chan tran so thuc.
         updatedSalary = targetWorker.getSalary() + requestDto.getAdjustAmount();
 
         if (Double.isInfinite(updatedSalary)) {
@@ -118,7 +118,7 @@ public class WorkerService implements IWorkerService {
 
         targetWorker.setSalary(updatedSalary);
 
-        // Record UP salary adjustment history with current date.
+        // Ghi nhan lich su tang luong UP voi ngay hien tai.
         historyRecord = new SalaryHistory(
                 targetWorker.getWorkerId(),
                 targetWorker.getWorkerName(),
@@ -131,7 +131,7 @@ public class WorkerService implements IWorkerService {
     }
 
     /**
-     * Decreases target worker salary if remaining salary stays positive.
+     * Giam luong cong nhan muc tieu neu muc luong con lai van lon hon 0.
      */
     @Override
     public void decreaseSalary(SalaryAdjustRequestDTO requestDto)
@@ -140,17 +140,17 @@ public class WorkerService implements IWorkerService {
         double updatedSalary = 0.0;
         SalaryHistory historyRecord = null;
 
-        // Validate request fields and find target worker.
+        // Kiem tra cac truong yeu cau va tim cong nhan muc tieu.
         targetWorker = this.validateAndFindWorker(requestDto);
 
-        // Ensure decreasing salary does not reduce it to zero or below.
+        // Dam bao viec giam luong khong lam muc luong ve 0 hoac am.
         updatedSalary = targetWorker.getSalary() - requestDto.getAdjustAmount();
 
         if (updatedSalary <= Constants.MIN_SALARY) {
             throw new WorkerBusinessException(Message.ERROR_INVALID_DOWN_AMOUNT);
         }
 
-        // Apply new salary and save DOWN history record.
+        // Ap dung muc luong moi va luu ban ghi lich su DOWN.
         targetWorker.setSalary(updatedSalary);
         historyRecord = new SalaryHistory(
                 targetWorker.getWorkerId(),
@@ -164,17 +164,17 @@ public class WorkerService implements IWorkerService {
     }
 
     /**
-     * Returns salary adjustment history sorted ascending by workerId.
+     * Tra ve lich su dieu chinh luong sap xep tang dan theo workerId.
      */
     @Override
     public List<SalaryHistoryResponseDTO> getSortedSalaryHistoryList() {
         List<SalaryHistory> historyList = this.workerRepository.findAllHistoryList();
         List<SalaryHistoryResponseDTO> responseList = new ArrayList<>();
 
-        // Sort defensive copy without mutating repository internal list.
+        // Sap xep ban sao phong ve ma khong lam thay doi danh sach goc.
         Collections.sort(historyList);
 
-        // Map each history entity into a ResponseDTO.
+        // Anh xa tung entity lich su sang ResponseDTO.
         for (SalaryHistory currentHistory : historyList) {
             SalaryHistoryResponseDTO currentDto = new SalaryHistoryResponseDTO(
                     currentHistory.getWorkerId(),
@@ -191,32 +191,32 @@ public class WorkerService implements IWorkerService {
     }
 
     /**
-     * Validates a salary adjustment request and resolves the target Worker.
+     * Kiem tra yeu cau dieu chinh luong va tim doi tuong Worker tuong ung.
      */
     private Worker validateAndFindWorker(SalaryAdjustRequestDTO requestDto)
             throws WorkerBusinessException {
         String trimmedId = "";
         Worker targetWorker = null;
 
-        // Guard against null adjustment request.
+        // Chan yeu cau dieu chinh bi null.
         if (requestDto == null) {
             throw new WorkerBusinessException(Message.ERROR_NULL_REQUEST);
         }
 
-        // Validate non-empty worker Id.
+        // Kiem tra Id cong nhan khong rong.
         if ((requestDto.getWorkerId() == null)
                 || requestDto.getWorkerId().trim().isEmpty()) {
             throw new WorkerBusinessException(Message.ERROR_EMPTY);
         }
 
-        // Validate positive adjustment amount.
+        // Kiem tra so tien dieu chinh phai duong va huu han.
         if (Double.isNaN(requestDto.getAdjustAmount())
                 || Double.isInfinite(requestDto.getAdjustAmount())
                 || (requestDto.getAdjustAmount() <= Constants.MIN_SALARY)) {
             throw new WorkerBusinessException(Message.ERROR_SALARY_POSITIVE);
         }
 
-        // Locate worker in repository and fail if absent.
+        // Tim cong nhan trong repository va bao loi neu khong ton tai.
         trimmedId = requestDto.getWorkerId().trim();
         targetWorker = this.workerRepository.findWorkerById(trimmedId);
 

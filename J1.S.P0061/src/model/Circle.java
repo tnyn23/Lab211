@@ -8,70 +8,70 @@ public class Circle extends Shape {
     private double radius;
 
     /**
-     * Constructs a Circle with the specified radius.
+     * Khoi tao hinh tron voi ban kinh duoc truyen vao.
      */
     public Circle(double newRadius) {
-        // Initialize circle radius dimension.
+        // Khoi tao kich thuoc ban kinh hinh tron.
         this.radius = newRadius;
     }
 
     /**
-     * Returns the radius of the circle.
+     * Tra ve ban kinh cua hinh tron.
      */
     public double getRadius() {
-        // Return current circle radius.
+        // Tra ve ban kinh hien tai cua hinh tron.
         return this.radius;
     }
 
     /**
-     * Updates the radius of the circle.
+     * Cap nhat ban kinh cua hinh tron.
      */
     public void setRadius(double newRadius) {
-        // Assign new circle radius.
+        // Gan ban kinh moi cho hinh tron.
         this.radius = newRadius;
     }
 
     /**
-     * Calculates the circumference (perimeter) of the circle.
+     * Tinh chu vi cua hinh tron.
      */
     @Override
     public double getPerimeter() {
         double perimeterValue = 0.0;
 
-        // Compute circle perimeter as 2 * PI * radius.
+        // Tinh chu vi hinh tron theo cong thuc 2 * PI * radius.
         perimeterValue = (Constants.CIRCLE_PERIMETER_MULTIPLIER * Math.PI) * this.radius;
         return perimeterValue;
     }
 
     /**
-     * Calculates the area of the circle.
+     * Tinh dien tich cua hinh tron.
      */
     @Override
     public double getArea() {
         double areaValue = 0.0;
 
-        // Compute circle area as PI * radius * radius.
+        // Tinh dien tich hinh tron theo cong thuc PI * radius * radius.
         areaValue = Math.PI * (this.radius * this.radius);
         return areaValue;
     }
 
     /**
-     * Returns the display name for Circle.
+     * Tra ve ten hien thi cua hinh tron.
      */
     @Override
     public String getShapeName() {
-        // Return constant circle shape name.
+        // Tra ve hang so ten hinh tron.
         return Constants.SHAPE_CIRCLE;
     }
 
     /**
-     * Builds the formatted details block for the circle.
+     * Tao khoi chuoi chi tiet da dinh dang cho hinh tron.
      */
     @Override
     public String buildDetails() {
         StringBuilder detailsBuilder = new StringBuilder();
 
-        // Append circle header, radius, area, and perimeter lines.
+        // Noi tieu de, ban kinh, dien tich va chu vi cua hinh tron.
         detailsBuilder.append(Message.HEADER_PREFIX);
         detailsBuilder.append(this.getShapeName());
         detailsBuilder.append(Message.HEADER_SUFFIX);

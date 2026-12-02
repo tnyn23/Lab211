@@ -9,89 +9,89 @@ public class WorkerRequestDTO {
     private String workLocation = "";
 
     /**
-     * Constructs an empty WorkerRequestDTO with default values.
+     * Khoi tao WorkerRequestDTO rong voi gia tri mac dinh.
      */
     public WorkerRequestDTO() {
-        // Keep field defaults initialized at declaration.
+        // Giu nguyen cac gia tri mac dinh da khai bao o truong.
     }
 
     /**
-     * Returns the requested worker Id.
+     * Tra ve Id cong nhan yeu cau.
      */
     public String getWorkerId() {
-        // Return stored worker Id.
+        // Tra ve Id cong nhan da luu.
         return this.workerId;
     }
 
     /**
-     * Sets the requested worker Id.
+     * Cap nhat Id cong nhan yeu cau.
      */
     public void setWorkerId(String newWorkerId) {
-        // Update stored worker Id.
+        // Gan Id cong nhan moi.
         this.workerId = newWorkerId;
     }
 
     /**
-     * Returns the requested worker name.
+     * Tra ve ten cong nhan yeu cau.
      */
     public String getWorkerName() {
-        // Return stored worker name.
+        // Tra ve ten cong nhan da luu.
         return this.workerName;
     }
 
     /**
-     * Sets the requested worker name.
+     * Cap nhat ten cong nhan yeu cau.
      */
     public void setWorkerName(String newWorkerName) {
-        // Update stored worker name.
+        // Gan ten cong nhan moi.
         this.workerName = newWorkerName;
     }
 
     /**
-     * Returns the requested worker age.
+     * Tra ve tuoi cong nhan yeu cau.
      */
     public int getAge() {
-        // Return stored worker age.
+        // Tra ve tuoi cong nhan da luu.
         return this.age;
     }
 
     /**
-     * Sets the requested worker age.
+     * Cap nhat tuoi cong nhan yeu cau.
      */
     public void setAge(int newAge) {
-        // Update stored worker age.
+        // Gan tuoi cong nhan moi.
         this.age = newAge;
     }
 
     /**
-     * Returns the requested worker initial salary.
+     * Tra ve muc luong ban dau cua cong nhan.
      */
     public double getSalary() {
-        // Return stored worker salary.
+        // Tra ve muc luong cong nhan da luu.
         return this.salary;
     }
 
     /**
-     * Sets the requested worker initial salary.
+     * Cap nhat muc luong ban dau cua cong nhan.
      */
     public void setSalary(double newSalary) {
-        // Update stored worker salary.
+        // Gan muc luong cong nhan moi.
         this.salary = newSalary;
     }
 
     /**
-     * Returns the requested work location.
+     * Tra ve noi lam viec yeu cau.
      */
     public String getWorkLocation() {
-        // Return stored work location.
+        // Tra ve noi lam viec da luu.
         return this.workLocation;
     }
 
     /**
-     * Sets the requested work location.
+     * Cap nhat noi lam viec yeu cau.
      */
     public void setWorkLocation(String newWorkLocation) {
-        // Update stored work location.
+        // Gan noi lam viec moi.
         this.workLocation = newWorkLocation;
     }
 }

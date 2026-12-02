@@ -10,24 +10,24 @@ import java.util.List;
 public interface IStudentService {
 
     /**
-     * Creates a student enrollment after enforcing all business invariants.
+     * Tao moi dang ky sinh vien sau khi kiem tra cac rang buoc nghiep vu.
      */
     StudentResponseDTO createStudent(
             StudentRequestDTO requestDTO) throws StudentBusinessException;
 
     /**
-     * Filters student enrollments by name keyword and sorts ascending by name.
+     * Loc ban ghi sinh vien theo tu khoa ten va sap xep tang dan theo ten.
      */
     List<StudentResponseDTO> findAndSortStudentList(StudentRequestDTO requestDTO);
 
     /**
-     * Processes either an Update (U) or Delete (D) action on a student enrollment.
+     * Xu ly thao tac Cap nhat (U) hoac Xoa (D) tren ban ghi sinh vien.
      */
     StudentResponseDTO processUpdateOrDelete(
             StudentUpdateRequestDTO requestDTO) throws StudentBusinessException;
 
     /**
-     * Aggregates total course counts per student and course into report entries.
+     * Tong hop tong so khoa hoc theo tung sinh vien va khoa hoc de bao cao.
      */
     List<StudentReportResponseDTO> generateReportList();
 }

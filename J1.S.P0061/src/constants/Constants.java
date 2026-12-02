@@ -14,9 +14,9 @@ public final class Constants {
     public static final String DOUBLE_FORMAT = "%.2f";
 
     /**
-     * Prevents instantiation of the constants utility class.
+     * Ngan viec khoi tao doi tuong tu lop hang so.
      */
     private Constants() {
-        // Utility class constructor intentionally left empty.
+        // Constructor rong co chu dich cho lop tien ich.
     }
 }

@@ -6,17 +6,17 @@ import model.Shape;
 public interface IShapeRepository {
 
     /**
-     * Persists a shape object into the repository collection.
+     * Luu mot doi tuong hinh vao danh sach cua repository.
      */
     void saveShape(Shape newShape);
 
     /**
-     * Returns all stored shapes in insertion order.
+     * Tra ve tat ca cac hinh da luu theo thu tu them vao.
      */
     List<Shape> findAllShapeList();
 
     /**
-     * Removes all shapes from the repository collection.
+     * Xoa toan bo cac hinh trong danh sach cua repository.
      */
     void clearShapeList();
 }

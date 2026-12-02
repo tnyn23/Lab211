@@ -8,22 +8,22 @@ import java.util.Map;
 public interface IDoctorService {
 
     /**
-     * Validates and adds a new doctor through the repository.
+     * Kiem tra hop le va them bac si moi thong qua repository.
      */
     boolean addDoctor(DoctorRequestDTO requestDto) throws DoctorException;
 
     /**
-     * Validates and updates an existing doctor through the repository.
+     * Kiem tra hop le va cap nhat bac si hien co thong qua repository.
      */
     boolean updateDoctor(DoctorRequestDTO requestDto) throws DoctorException;
 
     /**
-     * Validates and deletes an existing doctor by code.
+     * Kiem tra hop le va xoa bac si hien co theo ma.
      */
     boolean deleteDoctor(String targetCode) throws DoctorException;
 
     /**
-     * Searches doctors whose fields contain the keyword (case-insensitive).
+     * Tim kiem bac si co truong chua tu khoa (khong phan biet hoa thuong).
      */
     Map<String, DoctorResponseDTO> searchDoctor(String keyword) throws DoctorException;
 }
