@@ -1,0 +1,9 @@
+*.class
+out/
+build/
+dist/
+.idea/
+*.iml
+nbproject/private/
+.DS_Store
+Thumbs.db
