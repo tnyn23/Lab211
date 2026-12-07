@@ -1,97 +1,77 @@
 package dto;
 
+import constants.SalaryStatus;
+
 public class WorkerRequestDTO {
 
-    private String workerId = "";
-    private String workerName = "";
+    private String id = "";
+    private String name = "";
     private int age = 0;
     private double salary = 0.0;
-    private String workLocation = "";
+    private String location = "";
+    private SalaryStatus status = SalaryStatus.UP;
 
-    /**
-     * Khoi tao WorkerRequestDTO rong voi gia tri mac dinh.
-     */
+    // Khoi tao WorkerRequestDTO rong
     public WorkerRequestDTO() {
-        // Giu nguyen cac gia tri mac dinh da khai bao o truong.
     }
 
-    /**
-     * Tra ve Id cong nhan yeu cau.
-     */
-    public String getWorkerId() {
-        // Tra ve Id cong nhan da luu.
-        return this.workerId;
+    // Lay ma Id cong nhan
+    public String getId() {
+        return this.id;
     }
 
-    /**
-     * Cap nhat Id cong nhan yeu cau.
-     */
-    public void setWorkerId(String newWorkerId) {
-        // Gan Id cong nhan moi.
-        this.workerId = newWorkerId;
+    // Gan ma Id cong nhan
+    public void setId(String newId) {
+        this.id = newId;
     }
 
-    /**
-     * Tra ve ten cong nhan yeu cau.
-     */
-    public String getWorkerName() {
-        // Tra ve ten cong nhan da luu.
-        return this.workerName;
+    // Lay ten cong nhan
+    public String getName() {
+        return this.name;
     }
 
-    /**
-     * Cap nhat ten cong nhan yeu cau.
-     */
-    public void setWorkerName(String newWorkerName) {
-        // Gan ten cong nhan moi.
-        this.workerName = newWorkerName;
+    // Gan ten cong nhan
+    public void setName(String newName) {
+        this.name = newName;
     }
 
-    /**
-     * Tra ve tuoi cong nhan yeu cau.
-     */
+    // Lay tuoi cong nhan
     public int getAge() {
-        // Tra ve tuoi cong nhan da luu.
         return this.age;
     }
 
-    /**
-     * Cap nhat tuoi cong nhan yeu cau.
-     */
+    // Gan tuoi cong nhan
     public void setAge(int newAge) {
-        // Gan tuoi cong nhan moi.
         this.age = newAge;
     }
 
-    /**
-     * Tra ve muc luong ban dau cua cong nhan.
-     */
+    // Lay muc luong hoac so tien dieu chinh
     public double getSalary() {
-        // Tra ve muc luong cong nhan da luu.
         return this.salary;
     }
 
-    /**
-     * Cap nhat muc luong ban dau cua cong nhan.
-     */
+    // Gan muc luong hoac so tien dieu chinh
     public void setSalary(double newSalary) {
-        // Gan muc luong cong nhan moi.
         this.salary = newSalary;
     }
 
-    /**
-     * Tra ve noi lam viec yeu cau.
-     */
-    public String getWorkLocation() {
-        // Tra ve noi lam viec da luu.
-        return this.workLocation;
+    // Lay dia diem lam viec
+    public String getLocation() {
+        return this.location;
     }
 
-    /**
-     * Cap nhat noi lam viec yeu cau.
-     */
-    public void setWorkLocation(String newWorkLocation) {
-        // Gan noi lam viec moi.
-        this.workLocation = newWorkLocation;
+    // Gan dia diem lam viec
+    public void setLocation(String newLocation) {
+        this.location = newLocation;
+    }
+
+    // Lay trang thai tang hoac giam luong
+    public SalaryStatus getStatus() {
+        return this.status;
+    }
+
+    // Gan trang thai tang hoac giam luong
+    public void setStatus(SalaryStatus newStatus) {
+        this.status = newStatus;
     }
 }

@@ -1,115 +1,69 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Worker {
 
-    private String workerId = "";
-    private String workerName = "";
-    private int age = 0;
-    private double salary = 0.0;
-    private String workLocation = "";
+    private final String id;
+    private final String name;
+    private final int age;
+    private double currentSalary = 0.0;
+    private final String workLocation;
+    private final List<SalaryHistory> historyList = new ArrayList<>();
 
-    /**
-     * Khoi tao doi tuong Worker rong voi gia tri mac dinh.
-     */
-    public Worker() {
-        // Giu nguyen cac gia tri mac dinh da khai bao o truong.
-    }
-
-    /**
-     * Khoi tao doi tuong Worker voi day du cac truong bat buoc.
-     */
+    // Khoi tao doi tuong Worker voi thong tin ban dau
     public Worker(
-            String newWorkerId,
-            String newWorkerName,
+            String newId,
+            String newName,
             int newAge,
             double newSalary,
-            String newWorkLocation
+            String newLocation
     ) {
-        // Gan tat ca cac truong tu tham so constructor.
-        this.workerId = newWorkerId;
-        this.workerName = newWorkerName;
+        this.id = newId;
+        this.name = newName;
         this.age = newAge;
-        this.salary = newSalary;
-        this.workLocation = newWorkLocation;
+        this.currentSalary = newSalary;
+        this.workLocation = newLocation;
     }
 
-    /**
-     * Tra ve ma Id cong nhan.
-     */
-    public String getWorkerId() {
-        // Tra ve Id cong nhan da luu.
-        return this.workerId;
+    // Lay ma Id cong nhan
+    public String getId() {
+        return this.id;
     }
 
-    /**
-     * Cap nhat ma Id cong nhan.
-     */
-    public void setWorkerId(String newWorkerId) {
-        // Gan Id cong nhan moi.
-        this.workerId = newWorkerId;
+    // Lay ten cong nhan
+    public String getName() {
+        return this.name;
     }
 
-    /**
-     * Tra ve ten cong nhan.
-     */
-    public String getWorkerName() {
-        // Tra ve ten cong nhan da luu.
-        return this.workerName;
-    }
-
-    /**
-     * Cap nhat ten cong nhan.
-     */
-    public void setWorkerName(String newWorkerName) {
-        // Gan ten cong nhan moi.
-        this.workerName = newWorkerName;
-    }
-
-    /**
-     * Tra ve tuoi cong nhan.
-     */
+    // Lay tuoi cong nhan
     public int getAge() {
-        // Tra ve tuoi cong nhan da luu.
         return this.age;
     }
 
-    /**
-     * Cap nhat tuoi cong nhan.
-     */
-    public void setAge(int newAge) {
-        // Gan tuoi cong nhan moi.
-        this.age = newAge;
+    // Lay muc luong hien tai
+    public double getCurrentSalary() {
+        return this.currentSalary;
     }
 
-    /**
-     * Tra ve muc luong hien tai cua cong nhan.
-     */
-    public double getSalary() {
-        // Tra ve muc luong cong nhan da luu.
-        return this.salary;
+    // Cap nhat muc luong hien tai
+    public void setCurrentSalary(double newSalary) {
+        this.currentSalary = newSalary;
     }
 
-    /**
-     * Cap nhat muc luong hien tai cua cong nhan.
-     */
-    public void setSalary(double newSalary) {
-        // Gan muc luong cong nhan moi.
-        this.salary = newSalary;
-    }
-
-    /**
-     * Tra ve noi lam viec cua cong nhan.
-     */
+    // Lay noi lam viec cua cong nhan
     public String getWorkLocation() {
-        // Tra ve noi lam viec da luu.
         return this.workLocation;
     }
 
-    /**
-     * Cap nhat noi lam viec cua cong nhan.
-     */
-    public void setWorkLocation(String newWorkLocation) {
-        // Gan noi lam viec moi.
-        this.workLocation = newWorkLocation;
+    // Lay ban sao danh sach lich su luong
+    public List<SalaryHistory> getHistoryList() {
+        return new ArrayList<>(this.historyList);
+    }
+
+    // Them ban ghi lich su thay doi luong moi
+    public void addHistory(SalaryHistory newHistory) {
+        this.historyList.add(newHistory);
     }
 }

@@ -1,33 +1,22 @@
 package repository;
 
 import java.util.List;
-import model.SalaryHistory;
 import model.Worker;
 
 public interface IWorkerRepository {
 
-    /**
-     * Luu mot doi tuong Worker moi vao bo luu tru repository.
-     */
-    void saveWorker(Worker newWorker);
+    // Luu doi tuong Worker vao kho du lieu
+    void save(Worker worker);
 
-    /**
-     * Tim Worker theo Id khong phan biet hoa thuong, tra ve null neu khong co.
-     */
-    Worker findWorkerById(String targetId);
+    // Tim Worker theo ma Id
+    Worker findById(String workerId);
 
-    /**
-     * Kiem tra Worker co Id da ton tai trong repository hay chua.
-     */
-    boolean existsById(String targetId);
+    // Kiem tra ma Id da ton tai hay chua
+    boolean exists(String workerId);
 
-    /**
-     * Luu mot ban ghi lich su dieu chinh SalaryHistory vao repository.
-     */
-    void saveSalaryHistory(SalaryHistory newHistory);
+    // Kiem tra kho du lieu co dang rong khong
+    boolean isEmpty();
 
-    /**
-     * Tra ve ban sao phong ve cua tat ca ban ghi SalaryHistory da luu.
-     */
-    List<SalaryHistory> findAllHistoryList();
+    // Lay danh sach tat ca Worker theo thu tu Id tang dan
+    List<Worker> findAll();
 }

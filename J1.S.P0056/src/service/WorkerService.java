@@ -3,227 +3,99 @@ package service;
 import constants.Constants;
 import constants.Message;
 import constants.SalaryStatus;
-import dto.SalaryAdjustRequestDTO;
 import dto.SalaryHistoryResponseDTO;
 import dto.WorkerRequestDTO;
-import exception.WorkerBusinessException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import model.SalaryHistory;
 import model.Worker;
 import repository.IWorkerRepository;
+import repository.WorkerRepository;
 
-public class WorkerService implements IWorkerService {
+public class WorkerService {
 
+    // Phu thuoc vao interface IWorkerRepository (D trong SOLID)
     private final IWorkerRepository workerRepository;
 
-    /**
-     * Khoi tao WorkerService voi phu thuoc repository bat buoc.
-     */
-    public WorkerService(IWorkerRepository newWorkerRepository) {
-        // Luu tham chieu repository duoc tiem vao.
-        this.workerRepository = newWorkerRepository;
+    // Khoi tao WorkerService voi WorkerRepository mac dinh
+    public WorkerService() {
+        this.workerRepository = new WorkerRepository();
     }
 
-    /**
-     * Kiem tra cac rang buoc nghiep vu va luu doi tuong cong nhan moi.
-     */
-    @Override
-    public void addWorker(WorkerRequestDTO requestDto)
-            throws WorkerBusinessException {
-        String trimmedId = "";
-        String trimmedName = "";
-        String trimmedLocation = "";
-        Worker createdWorker = null;
-
-        // Chan RequestDTO bi null.
-        if (requestDto == null) {
-            throw new WorkerBusinessException(Message.ERROR_NULL_REQUEST);
+    // Kiem tra trung ma va luu nhan vien moi
+    public void addWorker(WorkerRequestDTO dto) throws Exception {
+        // Bao loi neu ma Id da ton tai
+        if (this.workerRepository.exists(dto.getId())) {
+            throw new Exception(Message.DUPLICATE);
         }
 
-        // Kiem tra Id cong nhan khong rong.
-        if ((requestDto.getWorkerId() == null)
-                || requestDto.getWorkerId().trim().isEmpty()) {
-            throw new WorkerBusinessException(Message.ERROR_EMPTY);
+        this.workerRepository.save(new Worker(
+                dto.getId(),
+                dto.getName(),
+                dto.getAge(),
+                dto.getSalary(),
+                dto.getLocation()
+        ));
+    }
+
+    // Xu ly chung cho ca tang luong (UP) va giam luong (DOWN)
+    public void adjustSalary(WorkerRequestDTO dto) throws Exception {
+        Worker worker = null;
+        double newSalary = 0.0;
+
+        // Bao loi neu kho du lieu chua co nhan vien nao
+        if (this.workerRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
         }
 
-        trimmedId = requestDto.getWorkerId().trim();
+        worker = this.workerRepository.findById(dto.getId());
 
-        // Tu choi trung Id cong nhan khong phan biet hoa thuong.
-        if (this.workerRepository.existsById(trimmedId)) {
-            throw new WorkerBusinessException(Message.ERROR_DUPLICATE_ID);
+        // Bao loi neu khong tim thay nhan vien theo Id
+        if (worker == null) {
+            throw new Exception(Message.WORKER_NULL);
         }
 
-        // Kiem tra ten cong nhan khong rong.
-        if ((requestDto.getWorkerName() == null)
-                || requestDto.getWorkerName().trim().isEmpty()) {
-            throw new WorkerBusinessException(Message.ERROR_EMPTY);
+        // Tinh luong moi dua theo trang thai UP hoac DOWN
+        if (dto.getStatus() == SalaryStatus.UP) {
+            newSalary = (worker.getCurrentSalary() + dto.getSalary());
+        } else {
+            newSalary = (worker.getCurrentSalary() - dto.getSalary());
+
+            // Bao loi neu luong sau khi giam nho hon hoac bang 0
+            if (newSalary <= Constants.MIN_SALARY) {
+                throw new Exception(Message.INVALID_DECREASE);
+            }
         }
 
-        trimmedName = requestDto.getWorkerName().trim();
-
-        // Kiem tra tuoi nam trong khoang [18, 50].
-        if ((requestDto.getAge() < Constants.MIN_AGE)
-                || (requestDto.getAge() > Constants.MAX_AGE)) {
-            throw new WorkerBusinessException(Message.ERROR_INVALID_AGE);
-        }
-
-        // Kiem tra muc luong lon hon 0 va huu han.
-        if (Double.isNaN(requestDto.getSalary())
-                || Double.isInfinite(requestDto.getSalary())
-                || (requestDto.getSalary() <= Constants.MIN_SALARY)) {
-            throw new WorkerBusinessException(Message.ERROR_SALARY_POSITIVE);
-        }
-
-        // Kiem tra noi lam viec khong rong.
-        if ((requestDto.getWorkLocation() == null)
-                || requestDto.getWorkLocation().trim().isEmpty()) {
-            throw new WorkerBusinessException(Message.ERROR_EMPTY);
-        }
-
-        trimmedLocation = requestDto.getWorkLocation().trim();
-
-        // Khoi tao va luu cong nhan da kiem tra hop le.
-        createdWorker = new Worker(
-                trimmedId,
-                trimmedName,
-                requestDto.getAge(),
-                requestDto.getSalary(),
-                trimmedLocation
+        worker.setCurrentSalary(newSalary);
+        worker.addHistory(
+                new SalaryHistory(newSalary, dto.getStatus(), LocalDate.now())
         );
-        this.workerRepository.saveWorker(createdWorker);
     }
 
-    /**
-     * Tang luong cong nhan muc tieu va them mot ban ghi lich su trang thai UP.
-     */
-    @Override
-    public void increaseSalary(SalaryAdjustRequestDTO requestDto)
-            throws WorkerBusinessException {
-        Worker targetWorker = null;
-        double updatedSalary = 0.0;
-        SalaryHistory historyRecord = null;
+    // Chuyen toan bo lich su luong sang danh sach ResponseDTO
+    public List<SalaryHistoryResponseDTO> getSalaryHistory() {
+        List<SalaryHistoryResponseDTO> resultList = new ArrayList<>();
+        List<Worker> workerList = this.workerRepository.findAll();
 
-        // Kiem tra cac truong yeu cau va tim cong nhan muc tieu.
-        targetWorker = this.validateAndFindWorker(requestDto);
+        // Duyet tung Worker theo thu tu Id tang dan tu TreeMap
+        for (Worker worker : workerList) {
+            List<SalaryHistory> historyList = worker.getHistoryList();
 
-        // Tinh muc luong moi sau khi tang va chan tran so thuc.
-        updatedSalary = targetWorker.getSalary() + requestDto.getAdjustAmount();
-
-        if (Double.isInfinite(updatedSalary)) {
-            throw new WorkerBusinessException(Message.ERROR_SALARY_POSITIVE);
+            // Gom tung ban ghi lich su cua Worker vao danh sach ket qua
+            for (SalaryHistory history : historyList) {
+                resultList.add(new SalaryHistoryResponseDTO(
+                        worker.getId(),
+                        worker.getName(),
+                        worker.getAge(),
+                        history.getSalaryAfter(),
+                        history.getStatus().name(),
+                        history.getDate()
+                ));
+            }
         }
 
-        targetWorker.setSalary(updatedSalary);
-
-        // Ghi nhan lich su tang luong UP voi ngay hien tai.
-        historyRecord = new SalaryHistory(
-                targetWorker.getWorkerId(),
-                targetWorker.getWorkerName(),
-                targetWorker.getAge(),
-                updatedSalary,
-                SalaryStatus.UP,
-                LocalDate.now()
-        );
-        this.workerRepository.saveSalaryHistory(historyRecord);
-    }
-
-    /**
-     * Giam luong cong nhan muc tieu neu muc luong con lai van lon hon 0.
-     */
-    @Override
-    public void decreaseSalary(SalaryAdjustRequestDTO requestDto)
-            throws WorkerBusinessException {
-        Worker targetWorker = null;
-        double updatedSalary = 0.0;
-        SalaryHistory historyRecord = null;
-
-        // Kiem tra cac truong yeu cau va tim cong nhan muc tieu.
-        targetWorker = this.validateAndFindWorker(requestDto);
-
-        // Dam bao viec giam luong khong lam muc luong ve 0 hoac am.
-        updatedSalary = targetWorker.getSalary() - requestDto.getAdjustAmount();
-
-        if (updatedSalary <= Constants.MIN_SALARY) {
-            throw new WorkerBusinessException(Message.ERROR_INVALID_DOWN_AMOUNT);
-        }
-
-        // Ap dung muc luong moi va luu ban ghi lich su DOWN.
-        targetWorker.setSalary(updatedSalary);
-        historyRecord = new SalaryHistory(
-                targetWorker.getWorkerId(),
-                targetWorker.getWorkerName(),
-                targetWorker.getAge(),
-                updatedSalary,
-                SalaryStatus.DOWN,
-                LocalDate.now()
-        );
-        this.workerRepository.saveSalaryHistory(historyRecord);
-    }
-
-    /**
-     * Tra ve lich su dieu chinh luong sap xep tang dan theo workerId.
-     */
-    @Override
-    public List<SalaryHistoryResponseDTO> getSortedSalaryHistoryList() {
-        List<SalaryHistory> historyList = this.workerRepository.findAllHistoryList();
-        List<SalaryHistoryResponseDTO> responseList = new ArrayList<>();
-
-        // Sap xep ban sao phong ve ma khong lam thay doi danh sach goc.
-        Collections.sort(historyList);
-
-        // Anh xa tung entity lich su sang ResponseDTO.
-        for (SalaryHistory currentHistory : historyList) {
-            SalaryHistoryResponseDTO currentDto = new SalaryHistoryResponseDTO(
-                    currentHistory.getWorkerId(),
-                    currentHistory.getWorkerName(),
-                    currentHistory.getAge(),
-                    currentHistory.getSalary(),
-                    currentHistory.getStatus(),
-                    currentHistory.getAdjustDate()
-            );
-            responseList.add(currentDto);
-        }
-
-        return responseList;
-    }
-
-    /**
-     * Kiem tra yeu cau dieu chinh luong va tim doi tuong Worker tuong ung.
-     */
-    private Worker validateAndFindWorker(SalaryAdjustRequestDTO requestDto)
-            throws WorkerBusinessException {
-        String trimmedId = "";
-        Worker targetWorker = null;
-
-        // Chan yeu cau dieu chinh bi null.
-        if (requestDto == null) {
-            throw new WorkerBusinessException(Message.ERROR_NULL_REQUEST);
-        }
-
-        // Kiem tra Id cong nhan khong rong.
-        if ((requestDto.getWorkerId() == null)
-                || requestDto.getWorkerId().trim().isEmpty()) {
-            throw new WorkerBusinessException(Message.ERROR_EMPTY);
-        }
-
-        // Kiem tra so tien dieu chinh phai duong va huu han.
-        if (Double.isNaN(requestDto.getAdjustAmount())
-                || Double.isInfinite(requestDto.getAdjustAmount())
-                || (requestDto.getAdjustAmount() <= Constants.MIN_SALARY)) {
-            throw new WorkerBusinessException(Message.ERROR_SALARY_POSITIVE);
-        }
-
-        // Tim cong nhan trong repository va bao loi neu khong ton tai.
-        trimmedId = requestDto.getWorkerId().trim();
-        targetWorker = this.workerRepository.findWorkerById(trimmedId);
-
-        if (targetWorker == null) {
-            throw new WorkerBusinessException(Message.ERROR_WORKER_NOT_FOUND);
-        }
-
-        return targetWorker;
+        return resultList;
     }
 }

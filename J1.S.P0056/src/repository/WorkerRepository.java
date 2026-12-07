@@ -2,76 +2,47 @@ package repository;
 
 import java.util.ArrayList;
 import java.util.List;
-import model.SalaryHistory;
+import java.util.Map;
+import java.util.TreeMap;
 import model.Worker;
 
 public class WorkerRepository implements IWorkerRepository {
 
-    private final List<Worker> workerList = new ArrayList<>();
-    private final List<SalaryHistory> historyList = new ArrayList<>();
+    // TreeMap tu dong sap xep va khong phan biet hoa thuong theo Id
+    private final Map<String, Worker> workerMap =
+            new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
-    /**
-     * Luu mot doi tuong Worker moi vao danh sach cong nhan trong bo nho.
-     */
-    @Override
-    public void saveWorker(Worker newWorker) {
-        // Luu doi tuong cong nhan khi khac null.
-        if (newWorker != null) {
-            this.workerList.add(newWorker);
-        }
+    // Khoi tao kho luu tru WorkerRepository
+    public WorkerRepository() {
     }
 
-    /**
-     * Tim kiem Worker khop targetId khong phan biet hoa thuong.
-     */
+    // Luu Worker vao workerMap theo khoa Id
     @Override
-    public Worker findWorkerById(String targetId) {
-        Worker foundWorker = null;
-
-        // Tra ve null ngay khi targetId bi thieu.
-        if (targetId == null) {
-            return foundWorker;
-        }
-
-        // Duyet danh sach cong nhan de tim Id khop khong phan biet hoa thuong.
-        for (Worker currentWorker : this.workerList) {
-            if (currentWorker.getWorkerId().equalsIgnoreCase(targetId)) {
-                foundWorker = currentWorker;
-                break;
-            }
-        }
-
-        return foundWorker;
+    public void save(Worker worker) {
+        this.workerMap.put(worker.getId(), worker);
     }
 
-    /**
-     * Kiem tra co Worker nao luu tru khop Id voi targetId hay khong.
-     */
+    // Tim va tra ve Worker theo Id
     @Override
-    public boolean existsById(String targetId) {
-        Worker matchedWorker = this.findWorkerById(targetId);
-
-        // Tra ve true khi tim thay cong nhan trung khop.
-        return matchedWorker != null;
+    public Worker findById(String workerId) {
+        return this.workerMap.get(workerId);
     }
 
-    /**
-     * Them mot ban ghi SalaryHistory vao cuoi danh sach lich su trong bo nho.
-     */
+    // Kiem tra Id da ton tai trong workerMap hay chua
     @Override
-    public void saveSalaryHistory(SalaryHistory newHistory) {
-        // Luu ban ghi lich su luong khi khac null.
-        if (newHistory != null) {
-            this.historyList.add(newHistory);
-        }
+    public boolean exists(String workerId) {
+        return this.workerMap.containsKey(workerId);
     }
 
-    /**
-     * Tra ve ban sao phong ve cua tat ca ban ghi SalaryHistory.
-     */
+    // Kiem tra workerMap co dang trong khong
     @Override
-    public List<SalaryHistory> findAllHistoryList() {
-        // Tra ve ban sao moi de ben goi khong sua doi bo luu tru noi bo.
-        return new ArrayList<>(this.historyList);
+    public boolean isEmpty() {
+        return this.workerMap.isEmpty();
+    }
+
+    // Tra ve danh sach Worker da duoc TreeMap sap xep theo Id
+    @Override
+    public List<Worker> findAll() {
+        return new ArrayList<>(this.workerMap.values());
     }
 }
