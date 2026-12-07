@@ -1,122 +1,73 @@
 package service;
 
-import constants.Constants;
 import constants.Message;
 import dto.ExpenseRequestDTO;
 import dto.ExpenseResponseDTO;
-import dto.ExpenseSummaryResponseDTO;
-import exception.ExpenseBusinessException;
 import java.util.ArrayList;
 import java.util.List;
 import model.Expense;
+import repository.ExpenseRepository;
 import repository.IExpenseRepository;
 
-public class ExpenseService implements IExpenseService {
+public class ExpenseService {
 
+    // Phu thuoc vao interface IExpenseRepository (D trong SOLID)
     private final IExpenseRepository expenseRepository;
 
-    /**
-     * Khoi tao ExpenseService voi phu thuoc repository bat buoc.
-     */
-    public ExpenseService(IExpenseRepository newExpenseRepository) {
-        // Luu tham chieu repository duoc tiem vao.
-        this.expenseRepository = newExpenseRepository;
+    // Khoi tao ExpenseService voi ExpenseRepository mac dinh
+    public ExpenseService() {
+        this.expenseRepository = new ExpenseRepository();
     }
 
-    /**
-     * Kiem tra quy tac nghiep vu, luu chi phi moi va tra ve ResponseDTO.
-     */
-    @Override
-    public ExpenseResponseDTO addExpense(ExpenseRequestDTO requestDto)
-            throws ExpenseBusinessException {
-        int nextExpenseId = 0;
-        Expense createdExpense = null;
-        ExpenseResponseDTO responseDto = null;
+    // Sinh Id tu tang va luu khoan chi phi moi
+    public void addExpense(ExpenseRequestDTO dto) {
+        int nextId = this.expenseRepository.generateNextId();
 
-        // Chan RequestDTO bi null.
-        if (requestDto == null) {
-            throw new ExpenseBusinessException(Message.ERROR_NULL_REQUEST);
-        }
-
-        // Chan truong hop thieu ngay chi phi.
-        if (requestDto.getExpenseDate() == null) {
-            throw new ExpenseBusinessException(Message.ERROR_DATE);
-        }
-
-        // Chan so tien chi phi khong duong hoac khong huu han.
-        if (Double.isNaN(requestDto.getAmount())
-                || Double.isInfinite(requestDto.getAmount())
-                || (requestDto.getAmount() <= Constants.MIN_AMOUNT)) {
-            throw new ExpenseBusinessException(Message.ERROR_AMOUNT_POSITIVE);
-        }
-
-        // Chan noi dung chi phi bi rong.
-        if ((requestDto.getContent() == null)
-                || requestDto.getContent().trim().isEmpty()) {
-            throw new ExpenseBusinessException(Message.ERROR_EMPTY);
-        }
-
-        // Sinh Id duy nhat, luu entity va chuyen sang ResponseDTO.
-        nextExpenseId = this.expenseRepository.generateNextId();
-        createdExpense = new Expense(
-                nextExpenseId,
-                requestDto.getExpenseDate(),
-                requestDto.getAmount(),
-                requestDto.getContent().trim()
-        );
-        this.expenseRepository.saveExpense(createdExpense);
-        responseDto = new ExpenseResponseDTO(
-                createdExpense.getExpenseId(),
-                createdExpense.getExpenseDate(),
-                createdExpense.getAmount(),
-                createdExpense.getContent()
-        );
-
-        return responseDto;
+        this.expenseRepository.save(new Expense(
+                nextId,
+                dto.getDate(),
+                dto.getAmount(),
+                dto.getContent()
+        ));
     }
 
-    /**
-     * Tai tat ca chi phi, chuyen sang ResponseDTO va tinh tong so tien.
-     */
-    @Override
-    public ExpenseSummaryResponseDTO getAllExpenses() {
-        List<Expense> storedExpenseList = this.expenseRepository.findAllExpenseList();
-        List<ExpenseResponseDTO> responseList = new ArrayList<>();
-        double totalAmount = Constants.INITIAL_TOTAL;
+    // Xoa khoan chi phi theo Id hoac bao loi neu khong ton tai
+    public void deleteExpense(ExpenseRequestDTO dto) throws Exception {
+        boolean isDeleted = this.expenseRepository.deleteById(dto.getId());
 
-        // Chuyen tung entity sang DTO va cong don tong chi phi.
-        for (Expense currentExpense : storedExpenseList) {
-            ExpenseResponseDTO currentDto = new ExpenseResponseDTO(
-                    currentExpense.getExpenseId(),
-                    currentExpense.getExpenseDate(),
-                    currentExpense.getAmount(),
-                    currentExpense.getContent()
-            );
-            responseList.add(currentDto);
-            totalAmount = totalAmount + currentExpense.getAmount();
-        }
-
-        return new ExpenseSummaryResponseDTO(responseList, totalAmount);
-    }
-
-    /**
-     * Xoa chi phi theo Id hoac nem ExpenseBusinessException neu khong tim thay.
-     */
-    @Override
-    public void deleteExpense(ExpenseRequestDTO requestDto)
-            throws ExpenseBusinessException {
-        boolean isDeleted = false;
-
-        // Chan yeu cau xoa bi null.
-        if (requestDto == null) {
-            throw new ExpenseBusinessException(Message.ERROR_NULL_REQUEST);
-        }
-
-        // Thuc hien xoa trong repository va bao loi neu Id khong ton tai.
-        isDeleted = this.expenseRepository.deleteById(requestDto.getExpenseId());
-
+        // Bao loi neu khong tim thay Id can xoa trong danh sach
         if (!isDeleted) {
-            throw new ExpenseBusinessException(Message.ERROR_EXPENSE_NOT_FOUND);
+            throw new Exception(Message.EXPENSE_NOT_FOUND);
         }
+    }
+
+    // Chuyen danh sach Expense trong kho sang ResponseDTO
+    public List<ExpenseResponseDTO> getExpenseList() {
+        List<ExpenseResponseDTO> resultList = new ArrayList<>();
+        List<Expense> storedList = this.expenseRepository.findAll();
+
+        // Map tung doi tuong Expense sang ExpenseResponseDTO
+        for (Expense item : storedList) {
+            resultList.add(new ExpenseResponseDTO(
+                    item.getId(),
+                    item.getDate(),
+                    item.getAmount(),
+                    item.getContent()
+            ));
+        }
+
+        return resultList;
+    }
+
+    // Nghiep vu tinh tong so tien cua toan bo danh sach chi phi
+    public double calculateTotal(List<ExpenseResponseDTO> dataList) {
+        double total = 0.0;
+
+        // Cong don so tien cua tung khoan chi phi
+        for (ExpenseResponseDTO item : dataList) {
+            total = (total + item.getAmount());
+        }
+
+        return total;
     }
 }

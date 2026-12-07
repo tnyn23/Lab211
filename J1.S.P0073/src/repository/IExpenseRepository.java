@@ -5,23 +5,15 @@ import model.Expense;
 
 public interface IExpenseRepository {
 
-    /**
-     * Sinh Id chi phi duy nhat tang dan don dieu tiep theo.
-     */
+    // Sinh ma Id tu tang duy nhat khong tai su dung
     int generateNextId();
 
-    /**
-     * Luu mot doi tuong Expense moi vao bo luu tru repository.
-     */
-    void saveExpense(Expense newExpense);
+    // Luu khoan chi phi moi vao kho du lieu
+    void save(Expense expense);
 
-    /**
-     * Xoa Expense co Id khop va tra ve true neu xoa thanh cong.
-     */
-    boolean deleteById(int targetId);
+    // Xoa khoan chi phi theo ma Id
+    boolean deleteById(int expenseId);
 
-    /**
-     * Tra ve ban sao phong ve cua tat ca doi tuong Expense da luu.
-     */
-    List<Expense> findAllExpenseList();
+    // Lay danh sach toan bo khoan chi phi
+    List<Expense> findAll();
 }
