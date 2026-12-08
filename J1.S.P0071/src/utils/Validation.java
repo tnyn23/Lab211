@@ -2,9 +2,6 @@ package utils;
 
 import constants.Constants;
 import constants.Message;
-import exception.DateFormatException;
-import exception.InvalidInputException;
-import exception.OutOfRangeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -12,136 +9,79 @@ import java.time.format.ResolverStyle;
 
 public final class Validation {
 
-    /**
-     * Ngan khoi tao lop tien ich kiem tra du lieu.
-     */
+    // Ngan khoi tao doi tuong Validation
     private Validation() {
     }
 
-    /**
-     * Kiem tra chuoi dau vao khong rong va tra ve chuoi da cat khoang trang.
-     */
-    public static String parseNonEmptyString(String rawInput)
-            throws InvalidInputException {
-        String trimmedInput = "";
-
-        // Tu choi chuoi null hoac chi chua khoang trang.
-        if ((rawInput == null) || rawInput.trim().isEmpty()) {
-            throw new InvalidInputException(Message.ERROR_EMPTY);
+    // Kiem tra chuoi khong null va khong de trong
+    public static String getString(String input) throws Exception {
+        // Bao loi neu chuoi null hoac chi co khoang trang
+        if ((input == null) || input.trim().isEmpty()) {
+            throw new Exception(Message.EMPTY_INPUT);
         }
 
-        trimmedInput = rawInput.trim();
-        return trimmedInput;
+        return input.trim();
     }
 
-    /**
-     * Phan tich so nguyen trong doan [minValue, maxValue].
-     */
-    public static int parseIntInRange(String rawInput, int minValue, int maxValue)
-            throws InvalidInputException, OutOfRangeException {
-        String trimmedInput = "";
-        int parsedNumber = 0;
+    // Kiem tra so nguyen nam trong khoang [min, max]
+    public static int getInt(String input, int min, int max) throws Exception {
+        String trimmed = Validation.getString(input);
+        int value = 0;
 
-        // Dam bao chuoi khong rong truoc khi phan tich so.
-        trimmedInput = Validation.parseNonEmptyString(rawInput);
-
-        // Chuyen chuoi thanh gia tri so nguyen.
+        // Parse so nguyen va kiem tra bien [min, max]
         try {
-            parsedNumber = Integer.parseInt(trimmedInput);
-        } catch (NumberFormatException ex) {
-            throw new InvalidInputException(Message.ERROR_INT);
-        }
+            value = Integer.parseInt(trimmed);
 
-        // Kiem tra can duoi va can tren cua gia tri.
-        if ((parsedNumber < minValue) || (parsedNumber > maxValue)) {
-            throw new OutOfRangeException(Message.ERROR_RANGE);
-        }
+            // Bao loi neu gia tri nam ngoai bien cho phep
+            if ((value < min) || (value > max)) {
+                throw new Exception(String.format(Message.INVALID_RANGE, min, max));
+            }
 
-        return parsedNumber;
+            return value;
+        } catch (NumberFormatException e) {
+            // Bao loi khi nhap chu thay vi so nguyen
+            throw new Exception(Message.INVALID_NUMBER);
+        }
     }
 
-    /**
-     * Phan tich gio cong viec trong [8.0, 17.5] voi buoc nhay 0.5 gio.
-     */
-    public static double parsePlanTime(String rawInput)
-            throws InvalidInputException, OutOfRangeException {
-        String trimmedInput = "";
-        double parsedTime = 0.0;
-        double remainder = 0.0;
-
-        // Dam bao chuoi khong rong truoc khi phan tich so thuc.
-        trimmedInput = Validation.parseNonEmptyString(rawInput);
-
-        // Chuyen chuoi da cat khoang trang thanh so thuc double.
-        try {
-            parsedTime = Double.parseDouble(trimmedInput);
-        } catch (NumberFormatException ex) {
-            throw new InvalidInputException(Message.ERROR_DOUBLE);
-        }
-
-        // Kiem tra khoang gia tri [8.0, 17.5].
-        if ((parsedTime < Constants.MIN_PLAN_TIME)
-                || (parsedTime > Constants.MAX_PLAN_TIME)) {
-            throw new OutOfRangeException(Message.ERROR_RANGE);
-        }
-
-        // Kiem tra gio co la boi so dung cua 0.5 hay khong.
-        remainder = (parsedTime * Constants.TIME_STEP_MULTIPLIER) % 1.0;
-
-        // Tu choi gia tri khong nam tren moc buoc 0.5 gio.
-        if (remainder != Constants.ZERO_REMAINDER) {
-            throw new InvalidInputException(Message.ERROR_TIME_STEP);
-        }
-
-        return parsedTime;
-    }
-
-    /**
-     * Phan tich nghiem ngat chuoi ngay theo dinh dang dd-MM-yyyy.
-     */
-    public static LocalDate parseStrictDate(String rawInput)
-            throws InvalidInputException, DateFormatException {
-        String trimmedInput = "";
-        DateTimeFormatter strictFormatter = DateTimeFormatter
-                .ofPattern(Constants.DATE_PATTERN)
+    // Kiem tra ngay hop le nghiem ngat theo dinh dang dd-MM-yyyy
+    public static LocalDate getStrictDate(String input) throws Exception {
+        String trimmed = Validation.getString(input);
+        DateTimeFormatter formatter = DateTimeFormatter
+                .ofPattern(Constants.DATE_PARSE_PATTERN)
                 .withResolverStyle(ResolverStyle.STRICT);
-        LocalDate parsedDate = null;
 
-        // Tu choi chuoi ngay trong truoc khi phan tich.
-        trimmedInput = Validation.parseNonEmptyString(rawInput);
-
-        // Phan tich ngay nghiem ngat de loai bo ngay khong ton tai nhu 30-02.
+        // Parse ngay nghiem ngat de chan ngay khong ton tai nhu 30-02
         try {
-            parsedDate = LocalDate.parse(trimmedInput, strictFormatter);
-        } catch (DateTimeParseException ex) {
-            throw new DateFormatException(Message.ERROR_DATE);
+            return LocalDate.parse(trimmed, formatter);
+        } catch (DateTimeParseException e) {
+            // Bao loi khi nhap sai dinh dang hoac sai ngay lich
+            throw new Exception(Message.INVALID_DATE);
         }
-
-        return parsedDate;
     }
 
-    /**
-     * Chuan hoa khoang trang va viet hoa chu cai dau moi tu.
-     */
-    public static String formatProperName(String rawName) {
-        String [] wordArray = rawName.trim().toLowerCase().split("\\s+");
-        StringBuilder nameBuilder = new StringBuilder();
+    // Kiem tra gio lam viec nam trong [8.0, 17.5] va chia het cho 0.5
+    public static double getPlanTime(String input) throws Exception {
+        String trimmed = Validation.getString(input);
+        double time = 0.0;
 
-        // Viet hoa tung tu va noi lai bang mot dau cach.
-        for (int index = 0; index < wordArray.length; index++) {
-            nameBuilder.append(Character.toUpperCase(wordArray[index].charAt(0)));
+        // Parse so thuc va kiem tra khung gio cung buoc nhay 0.5
+        try {
+            time = Double.parseDouble(trimmed);
 
-            // Noi phan chu thuong con lai khi tu co nhieu hon 1 ky tu.
-            if (wordArray[index].length() > 1) {
-                nameBuilder.append(wordArray[index].substring(1));
+            // Bao loi neu gio nam ngoai [8.0, 17.5] hoac khong chan nua tieng
+            if (Double.isNaN(time)
+                    || Double.isInfinite(time)
+                    || (time < Constants.MIN_TIME)
+                    || (time > Constants.MAX_TIME)
+                    || (((time * Constants.HALF_HOUR_FACTOR) % 1.0) != 0.0)) {
+                throw new Exception(Message.INVALID_TIME);
             }
 
-            // Chen mot dau cach giua hai tu lien ke.
-            if (index < (wordArray.length - 1)) {
-                nameBuilder.append(" ");
-            }
+            return time;
+        } catch (NumberFormatException e) {
+            // Bao loi khi nhap sai dinh dang so thuc
+            throw new Exception(Message.INVALID_NUMBER);
         }
-
-        return nameBuilder.toString();
     }
 }

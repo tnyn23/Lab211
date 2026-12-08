@@ -1,56 +1,39 @@
 package utils;
 
+import constants.Constants;
 import constants.Message;
-import exception.InvalidInputException;
-import exception.OutOfRangeException;
 
 public final class Validation {
 
-    /**
-     * Ngan viec khoi tao doi tuong tu lop tien ich kiem tra du lieu.
-     */
+    // Ngan khoi tao doi tuong Validation
     private Validation() {
     }
 
-    /**
-     * Chuyen chuoi thanh so nguyen sau khi kiem tra dau vao khong rong.
-     */
-    public static int parseInt(String rawInput) throws InvalidInputException {
-        int parsedNumber = 0;
-        String trimmedInput = "";
-
-        // Tu choi chuoi null hoac rong truoc khi chuyen doi.
-        if ((rawInput == null) || rawInput.trim().isEmpty()) {
-            throw new InvalidInputException(Message.ERROR_EMPTY_INPUT);
+    // Kiem tra chuoi nhap vao la so nguyen hop le
+    public static int getInt(String input) throws Exception {
+        // Bao loi neu chuoi null hoac de trong
+        if ((input == null) || input.trim().isEmpty()) {
+            throw new Exception(Message.EMPTY_INPUT);
         }
 
-        trimmedInput = rawInput.trim();
-
-        // Chuyen chuoi da cat khoang trang sang so nguyen va boc loi dinh dang.
+        // Chuyen doi chuoi sang so nguyen
         try {
-            parsedNumber = Integer.parseInt(trimmedInput);
-        } catch (NumberFormatException ex) {
-            throw new InvalidInputException(Message.ERROR_INVALID_INTEGER);
+            return Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            // Bao loi khi nhap ky tu khong phai so nguyen
+            throw new Exception(Message.INVALID_NUMBER);
         }
-
-        return parsedNumber;
     }
 
-    /**
-     * Chuyen chuoi thanh so nguyen va kiem tra nam trong [minValue, maxValue].
-     */
-    public static int parseIntInRange(String rawInput, int minValue, int maxValue)
-            throws InvalidInputException, OutOfRangeException {
-        int parsedNumber = 0;
+    // Kiem tra kich thuoc mang la so nguyen duong >= 1
+    public static int getPositiveSize(String input) throws Exception {
+        int size = Validation.getInt(input);
 
-        // Chuyen doi so nguyen bang phuong thuc co ban.
-        parsedNumber = Validation.parseInt(rawInput);
-
-        // Kiem tra gioi han duoi va gioi han tren.
-        if ((parsedNumber < minValue) || (parsedNumber > maxValue)) {
-            throw new OutOfRangeException(Message.ERROR_OUT_OF_RANGE);
+        // Bao loi neu kich thuoc mang nho hon 1
+        if (size < Constants.MIN_SIZE) {
+            throw new Exception(Message.POSITIVE_SIZE);
         }
 
-        return parsedNumber;
+        return size;
     }
 }

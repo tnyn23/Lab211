@@ -2,129 +2,52 @@ package dto;
 
 public class CountryRequestDTO {
 
-    private String countryCode;
-    private String countryName;
-    private double totalArea;
-    private String countryTerrain;
-    private String searchKeyword;
+    private String code = "";
+    private String name = "";
+    private double area = 0.0;
+    private String terrain = "";
 
-    /**
-     * Khoi tao CountryRequestDTO rong voi gia tri mac dinh.
-     */
+    // Khoi tao CountryRequestDTO rong
     public CountryRequestDTO() {
-        // Gan gia tri mac dinh an toan cho cac truong chuoi va so.
-        this.countryCode = "";
-        this.countryName = "";
-        this.totalArea = 0.0;
-        this.countryTerrain = "";
-        this.searchKeyword = "";
     }
 
-    /**
-     * Khoi tao CountryRequestDTO cho nghiep vu them quoc gia moi.
-     */
-    public CountryRequestDTO(
-            String newCountryCode,
-            String newCountryName,
-            double newTotalArea,
-            String newCountryTerrain) {
-        // Luu cac truong dau vao da kiem tra cho thao tac tao quoc gia.
-        this.countryCode = newCountryCode;
-        this.countryName = newCountryName;
-        this.totalArea = newTotalArea;
-        this.countryTerrain = newCountryTerrain;
-        this.searchKeyword = "";
+    // Lay ma quoc gia
+    public String getCode() {
+        return this.code;
     }
 
-    /**
-     * Khoi tao CountryRequestDTO cho nghiep vu tim kiem quoc gia theo ten.
-     */
-    public CountryRequestDTO(String newSearchKeyword) {
-        // Luu tu khoa tim kiem va giu cac truong tao moi o gia tri mac dinh.
-        this.countryCode = "";
-        this.countryName = "";
-        this.totalArea = 0.0;
-        this.countryTerrain = "";
-        this.searchKeyword = newSearchKeyword;
+    // Gan ma quoc gia
+    public void setCode(String newCode) {
+        this.code = newCode;
     }
 
-    /**
-     * Tra ve ma quoc gia.
-     */
-    public String getCountryCode() {
-        // Tra ve ma quoc gia da luu.
-        return this.countryCode;
+    // Lay ten quoc gia hoac tu khoa tim kiem
+    public String getName() {
+        return this.name;
     }
 
-    /**
-     * Cap nhat ma quoc gia.
-     */
-    public void setCountryCode(String newCountryCode) {
-        // Gan ma quoc gia moi.
-        this.countryCode = newCountryCode;
+    // Gan ten quoc gia hoac tu khoa tim kiem
+    public void setName(String newName) {
+        this.name = newName;
     }
 
-    /**
-     * Tra ve ten quoc gia.
-     */
-    public String getCountryName() {
-        // Tra ve ten quoc gia da luu.
-        return this.countryName;
+    // Lay tong dien tich
+    public double getArea() {
+        return this.area;
     }
 
-    /**
-     * Cap nhat ten quoc gia.
-     */
-    public void setCountryName(String newCountryName) {
-        // Gan ten quoc gia moi.
-        this.countryName = newCountryName;
+    // Gan tong dien tich
+    public void setArea(double newArea) {
+        this.area = newArea;
     }
 
-    /**
-     * Tra ve tong dien tich.
-     */
-    public double getTotalArea() {
-        // Tra ve tong dien tich da luu.
-        return this.totalArea;
+    // Lay dia hinh quoc gia
+    public String getTerrain() {
+        return this.terrain;
     }
 
-    /**
-     * Cap nhat tong dien tich.
-     */
-    public void setTotalArea(double newTotalArea) {
-        // Gan tong dien tich moi.
-        this.totalArea = newTotalArea;
-    }
-
-    /**
-     * Tra ve dia hinh quoc gia.
-     */
-    public String getCountryTerrain() {
-        // Tra ve dia hinh quoc gia da luu.
-        return this.countryTerrain;
-    }
-
-    /**
-     * Cap nhat dia hinh quoc gia.
-     */
-    public void setCountryTerrain(String newCountryTerrain) {
-        // Gan dia hinh quoc gia moi.
-        this.countryTerrain = newCountryTerrain;
-    }
-
-    /**
-     * Tra ve tu khoa tim kiem.
-     */
-    public String getSearchKeyword() {
-        // Tra ve tu khoa tim kiem da luu.
-        return this.searchKeyword;
-    }
-
-    /**
-     * Cap nhat tu khoa tim kiem.
-     */
-    public void setSearchKeyword(String newSearchKeyword) {
-        // Gan tu khoa tim kiem moi.
-        this.searchKeyword = newSearchKeyword;
+    // Gan dia hinh quoc gia
+    public void setTerrain(String newTerrain) {
+        this.terrain = newTerrain;
     }
 }

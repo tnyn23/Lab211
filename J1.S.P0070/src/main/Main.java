@@ -4,219 +4,121 @@ import constants.Constants;
 import constants.Message;
 import controller.EbankController;
 import dto.LoginRequestDTO;
-import exception.InvalidInputException;
-import exception.OutOfRangeException;
 import java.util.Locale;
+import java.util.ResourceBundle;
 import java.util.Scanner;
 import utils.CaptchaUtils;
 import utils.Validation;
 
 public class Main {
 
-    /**
-     * Diem vao chuong trinh khoi chay luong dang nhap Ebank tren console.
-     */
+    // Diem khoi chay chuong trinh va dieu khien menu chon ngon ngu Ebank
     public static void main(String [] argsArray) {
-        Main application = new Main();
+        EbankController controller = new EbankController();
 
-        // Chay luong tren doi tuong instance de khong dung trang thai static.
-        application.run();
-    }
+        // Mo Scanner bang try-with-resources de tu dong dong an toan
+        try (Scanner sc = new Scanner(System.in)) {
 
-    /**
-     * Chay vong lap menu chinh va dieu phoi thao tac sang EbankController.
-     */
-    private void run() {
-        EbankController ebankController = new EbankController();
-        boolean isRunning = true;
-        int selectedChoice = 0;
+            // Lap menu cho den khi nguoi dung chon Exit
+            while (true) {
+                System.out.println(Message.MENU);
+                System.out.print(Message.ENTER_CHOICE);
 
-        // Quan ly vong doi Scanner console bang try-with-resources.
-        try (Scanner inputScanner = new Scanner(System.in)) {
-            while (isRunning) {
-                System.out.println(Message.MAIN_MENU);
-                selectedChoice = readMenuChoice(inputScanner);
+                // Bat va in thong bao loi khi nhap sai lua chon menu
+                try {
+                    int choice = Validation.getInt(
+                            sc.nextLine(),
+                            Constants.MENU_VI,
+                            Constants.MENU_EXIT
+                    );
+                    String langCode = Constants.LANG_EN;
+                    ResourceBundle bundle = null;
+                    String account = "";
+                    String password = "";
 
-                // Dieu huong lua chon sang dang nhap tieng Viet, tieng Anh hoac thoat.
-                switch (selectedChoice) {
-                    case Constants.MENU_VIETNAMESE:
-                        processLoginWorkflow(
-                                inputScanner,
-                                ebankController,
-                                Locale.forLanguageTag(Constants.LOCALE_VIETNAMESE));
-                        break;
-                    case Constants.MENU_ENGLISH:
-                        processLoginWorkflow(
-                                inputScanner,
-                                ebankController,
-                                Locale.forLanguageTag(Constants.LOCALE_ENGLISH));
-                        break;
-                    case Constants.MENU_EXIT:
-                        System.out.println(Message.INFO_EXIT);
-                        isRunning = false;
-                        break;
-                    default:
-                        break;
+                    // Thoat chuong trinh ngay khi chon Exit
+                    if (choice == Constants.MENU_EXIT) {
+                        return;
+                    }
+
+                    // Chon ma ngon ngu Tieng Viet hoac Tieng Anh
+                    if (choice == Constants.MENU_VI) {
+                        langCode = Constants.LANG_VI;
+                    }
+
+                    bundle = ResourceBundle.getBundle(
+                            Constants.BUNDLE_BASE,
+                            Locale.forLanguageTag(langCode)
+                    );
+                    account = Main.readByRegex(
+                            sc,
+                            bundle.getString(Message.KEY_ACCOUNT),
+                            Constants.ACCOUNT_REGEX,
+                            bundle.getString(Message.KEY_ERR_ACCOUNT)
+                    );
+                    password = Main.readByRegex(
+                            sc,
+                            bundle.getString(Message.KEY_PASSWORD),
+                            Constants.PASSWORD_REGEX,
+                            bundle.getString(Message.KEY_ERR_PASSWORD)
+                    );
+                    Main.verifyCaptcha(sc, bundle);
+                    controller.login(new LoginRequestDTO(account, password, langCode));
+                } catch (Exception e) {
+                    // Hien thi thong bao loi lua chon menu
+                    System.out.println(e.getMessage());
                 }
             }
         }
     }
 
-    /**
-     * Yeu cau nhap cho den khi chon muc menu hop le tu 1 den 3.
-     */
-    private int readMenuChoice(Scanner inputScanner) {
-        String rawInput = "";
-        int parsedChoice = 0;
-        boolean isValid = false;
+    // Lap nhap lieu cho den khi chuoi khop Regex (dung cho Account va Password)
+    private static String readByRegex(
+            Scanner sc,
+            String prompt,
+            String regex,
+            String errorMsg
+    ) {
+        // Lap den khi nguoi dung nhap dung dinh dang yeu cau
+        while (true) {
+            System.out.print(prompt);
 
-        // Lap cho den khi so nguyen nhap vao nam trong mien menu hop le.
-        while (!isValid) {
-            System.out.print(Message.PROMPT_MENU_CHOICE);
-            rawInput = inputScanner.nextLine();
-
+            // Goi Validation kiem tra theo bieu thuc chinh quy
             try {
-                parsedChoice = Validation.parseIntegerInRange(
-                        rawInput,
-                        Constants.MENU_VIETNAMESE,
-                        Constants.MENU_EXIT,
-                        Message.ERROR_MENU_RANGE);
-                isValid = true;
-            } catch (InvalidInputException | OutOfRangeException ex) {
-                System.out.println(ex.getMessage());
+                return Validation.getByRegex(sc.nextLine(), regex, errorMsg);
+            } catch (Exception e) {
+                // In thong bao loi theo ngon ngu va cho nhap lai
+                System.out.println(e.getMessage());
             }
         }
-
-        return parsedChoice;
     }
 
-    /**
-     * Thu thap du lieu dang nhap theo ngon ngu va goi EbankController mot lan.
-     */
-    private void processLoginWorkflow(
-            Scanner inputScanner,
-            EbankController ebankController,
-            Locale targetLocale) {
-        String headerText = "";
-        String accountNumber = "";
-        String password = "";
-        String generatedCaptcha = "";
-        String inputCaptcha = "";
-        LoginRequestDTO loginRequestDTO = null;
+    // Sinh Captcha moi va yeu cau nhap lai den khi trung khop
+    private static void verifyCaptcha(Scanner sc, ResourceBundle bundle) {
+        StringBuilder labelBuilder = new StringBuilder();
+        String generated = "";
 
-        // Hien thi tieu de muc dang nhap theo ngon ngu da chon.
-        headerText = Validation.getLocalizedMessage(targetLocale, Message.KEY_HEADER_LOGIN);
-        System.out.println(headerText);
+        // Lap sinh Captcha va doi chieu voi du lieu nhap
+        while (true) {
+            generated = CaptchaUtils.generateCaptcha();
+            labelBuilder.setLength(0);
+            labelBuilder.append(bundle.getString(Message.KEY_CAPTCHA));
+            labelBuilder.append(generated);
+            System.out.println(labelBuilder.toString());
+            System.out.print(bundle.getString(Message.KEY_CAPTCHA_INPUT));
 
-        // Doc va kiem tra lan luot so tai khoan, mat khau va ma captcha.
-        accountNumber = readValidAccountNumber(inputScanner, targetLocale);
-        password = readValidPassword(inputScanner, targetLocale);
-        generatedCaptcha = CaptchaUtils.generateCaptcha(Constants.CAPTCHA_LENGTH);
-        inputCaptcha = readValidCaptcha(inputScanner, generatedCaptcha, targetLocale);
-
-        // Dong goi RequestDTO va goi controller dung mot lan cho luong nay.
-        loginRequestDTO = new LoginRequestDTO(
-                targetLocale,
-                accountNumber,
-                password,
-                generatedCaptcha,
-                inputCaptcha);
-        ebankController.handleLogin(loginRequestDTO);
-    }
-
-    /**
-     * Yeu cau nhap cho den khi so tai khoan hop le gom dung 10 chu so.
-     */
-    private String readValidAccountNumber(Scanner inputScanner, Locale targetLocale) {
-        String promptText = Validation.getLocalizedMessage(
-                targetLocale,
-                Message.KEY_PROMPT_ACCOUNT);
-        String rawInput = "";
-        String validAccount = "";
-        boolean isValid = false;
-
-        // Lap lai yeu cau cho den khi so tai khoan dung dinh dang 10 chu so.
-        while (!isValid) {
-            System.out.print(promptText);
-            rawInput = inputScanner.nextLine();
-
+            // Kiem tra chuoi Captcha nguoi dung go vao
             try {
-                validAccount = Validation.validateAccountNumber(rawInput, targetLocale);
-                isValid = true;
-            } catch (InvalidInputException ex) {
-                System.out.println(ex.getMessage());
+                Validation.checkCaptcha(
+                        sc.nextLine(),
+                        generated,
+                        bundle.getString(Message.KEY_ERR_CAPTCHA)
+                );
+                return;
+            } catch (Exception e) {
+                // In loi Captcha sai va sinh ma moi o vong tiep theo
+                System.out.println(e.getMessage());
             }
         }
-
-        return validAccount;
-    }
-
-    /**
-     * Yeu cau nhap cho den khi mat khau hop le 8-31 ky tu gom chu va so.
-     */
-    private String readValidPassword(Scanner inputScanner, Locale targetLocale) {
-        String promptText = Validation.getLocalizedMessage(
-                targetLocale,
-                Message.KEY_PROMPT_PASSWORD);
-        String rawInput = "";
-        String validPassword = "";
-        boolean isValid = false;
-
-        // Lap lai yeu cau cho den khi mat khau dai 8-31 ky tu co ca chu va so.
-        while (!isValid) {
-            System.out.print(promptText);
-            rawInput = inputScanner.nextLine();
-
-            try {
-                validPassword = Validation.validatePassword(rawInput, targetLocale);
-                isValid = true;
-            } catch (InvalidInputException ex) {
-                System.out.println(ex.getMessage());
-            }
-        }
-
-        return validPassword;
-    }
-
-    /**
-     * Hien thi ma captcha da sinh va yeu cau nhap den khi trung khop.
-     */
-    private String readValidCaptcha(
-            Scanner inputScanner,
-            String generatedCaptcha,
-            Locale targetLocale) {
-        String captchaLabel = Validation.getLocalizedMessage(
-                targetLocale,
-                Message.KEY_LABEL_CAPTCHA);
-        String promptText = Validation.getLocalizedMessage(
-                targetLocale,
-                Message.KEY_PROMPT_CAPTCHA);
-        StringBuilder captchaDisplayBuilder = new StringBuilder();
-        String rawInput = "";
-        String validCaptcha = "";
-        boolean isValid = false;
-
-        // Hien thi ma captcha da sinh mot lan truoc khi yeu cau nhap.
-        captchaDisplayBuilder.append(captchaLabel);
-        captchaDisplayBuilder.append(generatedCaptcha);
-        System.out.println(captchaDisplayBuilder.toString());
-
-        // Lap lai yeu cau cho den khi nguoi dung nhap dung ma captcha.
-        while (!isValid) {
-            System.out.print(promptText);
-            rawInput = inputScanner.nextLine();
-
-            try {
-                validCaptcha = Validation.validateCaptcha(
-                        rawInput,
-                        generatedCaptcha,
-                        targetLocale);
-                isValid = true;
-            } catch (InvalidInputException ex) {
-                System.out.println(ex.getMessage());
-            }
-        }
-
-        return validCaptcha;
     }
 }

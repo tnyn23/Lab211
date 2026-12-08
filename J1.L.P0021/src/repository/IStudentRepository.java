@@ -1,41 +1,25 @@
 package repository;
 
-import constants.CourseName;
 import java.util.List;
 import model.Student;
 
 public interface IStudentRepository {
 
-    /**
-     * Them mot thuc the dang ky sinh vien vao kho luu tru.
-     */
-    void addStudent(Student targetStudent);
+    // Luu ho so sinh vien vao kho du lieu
+    void save(Student student);
 
-    /**
-     * Tra ve ban sao bao ve cua tat ca ban ghi dang ky da luu.
-     */
-    List<Student> findAllStudentList();
+    // Tim sinh vien theo ma Id khong phan biet hoa thuong
+    Student findById(String studentId);
 
-    /**
-     * Tra ve tat ca ban ghi khop ma sinh vien khong phan biet hoa thuong.
-     */
-    List<Student> findStudentListById(String targetStudentId);
+    // Xoa sinh vien theo ma Id
+    void deleteById(String studentId);
 
-    /**
-     * Tim mot ban ghi dang ky khop bo ba (studentId, semester, courseName).
-     */
-    Student findEnrollment(
-            String targetStudentId,
-            String targetSemester,
-            CourseName targetCourseName);
+    // Kiem tra kho du lieu co dang trong khong
+    boolean isEmpty();
 
-    /**
-     * Xoa doi tuong dang ky sinh vien da chi dinh khoi kho luu tru.
-     */
-    boolean removeStudent(Student targetStudent);
+    // Dem tong so sinh vien hien co trong kho
+    int count();
 
-    /**
-     * Tra ve tong so ban ghi dang ky dang luu tru.
-     */
-    int countStudentList();
+    // Lay danh sach tat ca sinh vien trong kho
+    List<Student> findAll();
 }

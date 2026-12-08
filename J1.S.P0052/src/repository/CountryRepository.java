@@ -6,51 +6,26 @@ import model.EastAsiaCountries;
 
 public class CountryRepository implements ICountryRepository {
 
-    private final List<EastAsiaCountries> countryList;
+    private final List<EastAsiaCountries> countryList = new ArrayList<>();
 
-    /**
-     * Khoi tao CountryRepository voi danh sach trong bo nho rong.
-     */
+    // Khoi tao kho luu tru CountryRepository
     public CountryRepository() {
-        // Khoi tao danh sach luu tru quoc gia trong bo nho.
-        this.countryList = new ArrayList<>();
     }
 
-    /**
-     * Them mot quoc gia moi vao cuoi danh sach repository.
-     */
+    // Them quoc gia moi vao cuoi danh sach de giu thu tu nhap
     @Override
-    public void saveCountry(EastAsiaCountries newCountry) {
-        // Chi luu ban ghi khi doi tuong quoc gia khac null.
-        if (newCountry != null) {
-            this.countryList.add(newCountry);
-        }
+    public void save(EastAsiaCountries country) {
+        this.countryList.add(country);
     }
 
-    /**
-     * Tra ve ban sao phong ve cua tat ca quoc gia da luu.
-     */
+    // Kiem tra trung ma quoc gia khong phan biet hoa thuong
     @Override
-    public List<EastAsiaCountries> findAllCountryList() {
-        List<EastAsiaCountries> copiedCountryList = new ArrayList<>(this.countryList);
+    public boolean existsByCode(String countryCode) {
+        // Duyet danh sach de doi chieu ma quoc gia
+        for (EastAsiaCountries item : this.countryList) {
 
-        // Tra ve ban sao de ben goi khong lam thay doi thu tu goc trong repository.
-        return copiedCountryList;
-    }
-
-    /**
-     * Tra ve true neu co quoc gia trung ma khong phan biet hoa thuong.
-     */
-    @Override
-    public boolean existsByCodeIgnoreCase(String targetCode) {
-        // Tu choi ngay khi ma tim kiem bi null.
-        if (targetCode == null) {
-            return false;
-        }
-
-        // Duyet danh sach hien co de kiem tra ma khop khong phan biet hoa thuong.
-        for (EastAsiaCountries currentCountry : this.countryList) {
-            if (currentCountry.getCountryCode().equalsIgnoreCase(targetCode)) {
+            // Tra ve true ngay khi tim thay ma trung
+            if (item.getCountryCode().equalsIgnoreCase(countryCode)) {
                 return true;
             }
         }
@@ -58,15 +33,21 @@ public class CountryRepository implements ICountryRepository {
         return false;
     }
 
-    /**
-     * Tra ve so luong quoc gia hien dang luu tru.
-     */
+    // Kiem tra countryList co dang rong khong
     @Override
-    public int countCountries() {
-        int totalCount = 0;
+    public boolean isEmpty() {
+        return this.countryList.isEmpty();
+    }
 
-        // Lay kich thuoc hien tai cua danh sach.
-        totalCount = this.countryList.size();
-        return totalCount;
+    // Dem so luong quoc gia da luu
+    @Override
+    public int count() {
+        return this.countryList.size();
+    }
+
+    // Tra ve ban sao danh sach quoc gia de bao ve thu tu goc
+    @Override
+    public List<EastAsiaCountries> findAll() {
+        return new ArrayList<>(this.countryList);
     }
 }

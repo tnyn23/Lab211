@@ -60,6 +60,7 @@ public class WorkerService {
         if (dto.getStatus() == SalaryStatus.UP) {
             newSalary = (worker.getCurrentSalary() + dto.getSalary());
         } else {
+            // Tru luong hien tai khi o che do giam luong
             newSalary = (worker.getCurrentSalary() - dto.getSalary());
 
             // Bao loi neu luong sau khi giam nho hon hoac bang 0

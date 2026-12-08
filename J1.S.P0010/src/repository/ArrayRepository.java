@@ -4,23 +4,21 @@ import model.ArrayEntity;
 
 public class ArrayRepository implements IArrayRepository {
 
-    private final ArrayEntity arrayEntity = new ArrayEntity();
+    private final ArrayEntity entity = new ArrayEntity();
 
-    /**
-     * Luu mang so nguyen duoc truyen vao ben trong ArrayEntity.
-     */
-    @Override
-    public void saveNumberArray(int [] newNumberArray) {
-        // Uy quyen viec sao chep va luu tru an toan cho ArrayEntity.
-        this.arrayEntity.setNumberArray(newNumberArray);
+    // Khoi tao kho luu tru ArrayRepository
+    public ArrayRepository() {
     }
 
-    /**
-     * Tra ve ban sao cua mang so nguyen luu trong ArrayEntity.
-     */
+    // Luu mang so nguyen vao doi tuong ArrayEntity
     @Override
-    public int [] findNumberArray() {
-        // Tra ve ban sao mang tu thuc the model.
-        return this.arrayEntity.getNumberArray();
+    public void save(int [] newNumberArray) {
+        this.entity.setNumberArray(newNumberArray);
+    }
+
+    // Lay mang so nguyen dang luu trong ArrayEntity
+    @Override
+    public int [] findArray() {
+        return this.entity.getNumberArray();
     }
 }

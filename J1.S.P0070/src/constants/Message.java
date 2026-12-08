@@ -2,40 +2,28 @@ package constants;
 
 public final class Message {
 
-    public static final String MAIN_MENU =
-            "\n-------Login Program-------\n"
-            + "1. Vietnamese\n"
-            + "2. English\n"
-            + "3. Exit";
-
-    public static final String PROMPT_MENU_CHOICE = "Please choice one option: ";
-    public static final String INFO_EXIT = "Exiting Ebank Login System. Goodbye!";
-
-    public static final String ERROR_EMPTY_INPUT = "Error: Input cannot be empty.";
-    public static final String ERROR_INVALID_INTEGER = "Error: Please enter a valid integer.";
-    public static final String ERROR_MENU_RANGE =
-            "Error: Choice must be between 1 and 3.";
-    public static final String ERROR_NULL_REQUEST = "Error: Login request is missing.";
-    public static final String ERROR_INVALID_CAPTCHA_LENGTH =
-            "Error: Captcha length must be greater than zero.";
-
-    public static final String KEY_HEADER_LOGIN = "header.login";
-    public static final String KEY_PROMPT_ACCOUNT = "prompt.account";
-    public static final String KEY_PROMPT_PASSWORD = "prompt.password";
-    public static final String KEY_LABEL_CAPTCHA = "label.captcha";
-    public static final String KEY_PROMPT_CAPTCHA = "prompt.captcha";
-    public static final String KEY_ERROR_EMPTY = "error.empty";
-    public static final String KEY_ERROR_ACCOUNT = "error.account";
-    public static final String KEY_ERROR_PASSWORD = "error.password";
-    public static final String KEY_ERROR_CAPTCHA = "error.captcha";
-    public static final String KEY_SUCCESS_LOGIN = "success.login";
-    public static final String KEY_LABEL_ACCOUNT_LOGGED = "label.account.logged";
-    public static final String KEY_LABEL_SESSION_COUNT = "label.session.count";
-
-    /**
-     * Ngan khoi tao lop tien ich hang so thong bao.
-     */
+    // Ngan khoi tao doi tuong Message
     private Message() {
-        // Giu constructor private cho lop tien ich.
     }
+
+    public static final String MENU = """
+            ------- Login Program -------
+            1. Vietnamese
+            2. English
+            3. Exit""";
+
+    public static final String ENTER_CHOICE = "Please choice one option: ";
+    public static final String EMPTY_INPUT = "Input cannot be empty!";
+    public static final String INVALID_NUMBER = "Invalid number!";
+    public static final String INVALID_RANGE = "Choice must be from %d to %d!";
+
+    public static final String KEY_ACCOUNT = "prompt.account";
+    public static final String KEY_PASSWORD = "prompt.password";
+    public static final String KEY_CAPTCHA = "label.captcha";
+    public static final String KEY_CAPTCHA_INPUT = "prompt.captcha";
+    public static final String KEY_ERR_ACCOUNT = "error.account";
+    public static final String KEY_ERR_PASSWORD = "error.password";
+    public static final String KEY_ERR_CAPTCHA = "error.captcha";
+    public static final String KEY_LOGIN_SUCCESS = "login.success";
+    public static final String KEY_LOGIN_FAIL = "login.fail";
 }

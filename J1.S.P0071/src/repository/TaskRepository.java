@@ -7,72 +7,34 @@ import model.Task;
 public class TaskRepository implements ITaskRepository {
 
     private final List<Task> taskList = new ArrayList<>();
-    private int lastAssignedId = 0;
+    private int lastId = 0;
 
-    /**
-     * Tang va tra ve ma Id cong viec duy nhat tiep theo.
-     */
+    // Khoi tao kho luu tru TaskRepository
+    public TaskRepository() {
+    }
+
+    // Tang bo dem de sinh ma Id moi khong bi trung khi da xoa
     @Override
     public int generateNextId() {
-        // Tang bo dem don dieu de khong tai su dung ma Id da xoa.
-        this.lastAssignedId = this.lastAssignedId + 1;
-        return this.lastAssignedId;
+        this.lastId = (this.lastId + 1);
+        return this.lastId;
     }
 
-    /**
-     * Them mot cong viec moi vao danh sach noi bo.
-     */
+    // Them doi tuong Task moi vao taskList
     @Override
-    public void saveTask(Task newTask) {
-        // Luu cong viec vao danh sach cua repository.
-        this.taskList.add(newTask);
+    public void save(Task task) {
+        this.taskList.add(task);
     }
 
-    /**
-     * Tim kiem cong viec trong kho du lieu theo targetId.
-     */
+    // Xoa cong viec co ma Id trung khop
     @Override
-    public Task findById(int targetId) {
-        Task matchedTask = null;
-
-        // Duyet qua danh sach cong viec de tim ma Id khop.
-        for (Task currentTask : this.taskList) {
-
-            // Dung ngay khi tim thay cong viec co ma Id trung khop.
-            if (currentTask.getTaskId() == targetId) {
-                matchedTask = currentTask;
-                break;
-            }
-        }
-
-        return matchedTask;
+    public boolean deleteById(int taskId) {
+        return this.taskList.removeIf(item -> (item.getId() == taskId));
     }
 
-    /**
-     * Xoa cong viec co ma targetId neu ton tai.
-     */
+    // Tra ve ban sao danh sach toan bo cong viec
     @Override
-    public boolean deleteById(int targetId) {
-        Task existingTask = null;
-        boolean isDeleted = false;
-
-        // Tim cong viec truoc khi tien hanh xoa.
-        existingTask = this.findById(targetId);
-
-        // Xoa cong viec tim thay va ghi nhan ket qua.
-        if (existingTask != null) {
-            isDeleted = this.taskList.remove(existingTask);
-        }
-
-        return isDeleted;
-    }
-
-    /**
-     * Tra ve ban sao bao ve cua danh sach cong viec dang luu.
-     */
-    @Override
-    public List<Task> findAllTaskList() {
-        // Tra ve ban sao de bao ve tinh dong goi cua danh sach noi bo.
+    public List<Task> findAll() {
         return new ArrayList<>(this.taskList);
     }
 }

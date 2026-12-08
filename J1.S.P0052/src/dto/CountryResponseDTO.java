@@ -1,88 +1,36 @@
 package dto;
 
+import constants.Constants;
+
 public class CountryResponseDTO {
 
-    private String countryCode;
-    private String countryName;
-    private double totalArea;
-    private String countryTerrain;
+    private final String code;
+    private final String name;
+    private final double area;
+    private final String terrain;
 
-    /**
-     * Khoi tao CountryResponseDTO voi du lieu quoc gia san sang hien thi.
-     */
+    // Khoi tao du lieu mot dong quoc gia tra ve cho View
     public CountryResponseDTO(
-            String newCountryCode,
-            String newCountryName,
-            double newTotalArea,
-            String newCountryTerrain) {
-        // Luu cac thuoc tinh quoc gia de truyen sang tang hien thi.
-        this.countryCode = newCountryCode;
-        this.countryName = newCountryName;
-        this.totalArea = newTotalArea;
-        this.countryTerrain = newCountryTerrain;
+            String newCode,
+            String newName,
+            double newArea,
+            String newTerrain
+    ) {
+        this.code = newCode;
+        this.name = newName;
+        this.area = newArea;
+        this.terrain = newTerrain;
     }
 
-    /**
-     * Tra ve ma quoc gia.
-     */
-    public String getCountryCode() {
-        // Tra ve ma quoc gia da luu.
-        return this.countryCode;
-    }
-
-    /**
-     * Cap nhat ma quoc gia.
-     */
-    public void setCountryCode(String newCountryCode) {
-        // Gan ma quoc gia moi.
-        this.countryCode = newCountryCode;
-    }
-
-    /**
-     * Tra ve ten quoc gia.
-     */
-    public String getCountryName() {
-        // Tra ve ten quoc gia da luu.
-        return this.countryName;
-    }
-
-    /**
-     * Cap nhat ten quoc gia.
-     */
-    public void setCountryName(String newCountryName) {
-        // Gan ten quoc gia moi.
-        this.countryName = newCountryName;
-    }
-
-    /**
-     * Tra ve tong dien tich.
-     */
-    public double getTotalArea() {
-        // Tra ve tong dien tich da luu.
-        return this.totalArea;
-    }
-
-    /**
-     * Cap nhat tong dien tich.
-     */
-    public void setTotalArea(double newTotalArea) {
-        // Gan tong dien tich moi.
-        this.totalArea = newTotalArea;
-    }
-
-    /**
-     * Tra ve dia hinh quoc gia.
-     */
-    public String getCountryTerrain() {
-        // Tra ve dia hinh quoc gia da luu.
-        return this.countryTerrain;
-    }
-
-    /**
-     * Cap nhat dia hinh quoc gia.
-     */
-    public void setCountryTerrain(String newCountryTerrain) {
-        // Gan dia hinh quoc gia moi.
-        this.countryTerrain = newCountryTerrain;
+    // Dinh dang quoc gia thanh mot dong trong bang hien thi
+    @Override
+    public String toString() {
+        return String.format(
+                Constants.ROW_FORMAT,
+                this.code,
+                this.name,
+                this.area,
+                this.terrain
+        );
     }
 }

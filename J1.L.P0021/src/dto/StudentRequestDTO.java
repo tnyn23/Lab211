@@ -1,75 +1,77 @@
 package dto;
 
-import constants.CourseName;
+import constants.CourseType;
 
 public class StudentRequestDTO {
 
-    private final String studentId;
-    private final String studentName;
-    private final String semester;
-    private final CourseName courseName;
-    private final String searchKeyword;
+    private String id = "";
+    private String name = "";
+    private String semester = "";
+    private CourseType course = CourseType.JAVA;
+    private String action = "";
+    private String keyword = "";
 
-    /**
-     * Khoi tao StudentRequestDTO de tao moi ban ghi dang ky sinh vien.
-     */
-    public StudentRequestDTO(
-            String newStudentId,
-            String newStudentName,
-            String newSemester,
-            CourseName newCourseName) {
-        // Khoi tao cac truong dang ky va de trong tu khoa tim kiem.
-        this.studentId = newStudentId;
-        this.studentName = newStudentName;
-        this.semester = newSemester;
-        this.courseName = newCourseName;
-        this.searchKeyword = "";
+    // Khoi tao StudentRequestDTO rong
+    public StudentRequestDTO() {
     }
 
-    /**
-     * Khoi tao StudentRequestDTO de tim kiem va sap xep sinh vien theo ten.
-     */
-    public StudentRequestDTO(String newSearchKeyword) {
-        // Khoi tao tu khoa tim kiem va dat mac dinh cac truong khong dung.
-        this.studentId = "";
-        this.studentName = "";
-        this.semester = "";
-        this.courseName = null;
-        this.searchKeyword = newSearchKeyword;
+    // Lay ma Id sinh vien
+    public String getId() {
+        return this.id;
     }
 
-    /**
-     * Tra ve ma sinh vien.
-     */
-    public String getStudentId() {
-        return this.studentId;
+    // Gan ma Id sinh vien
+    public void setId(String newId) {
+        this.id = newId;
     }
 
-    /**
-     * Tra ve ten sinh vien.
-     */
-    public String getStudentName() {
-        return this.studentName;
+    // Lay ho ten sinh vien
+    public String getName() {
+        return this.name;
     }
 
-    /**
-     * Tra ve chuoi hoc ky.
-     */
+    // Gan ho ten sinh vien
+    public void setName(String newName) {
+        this.name = newName;
+    }
+
+    // Lay hoc ky
     public String getSemester() {
         return this.semester;
     }
 
-    /**
-     * Tra ve enum khoa hoc da chon.
-     */
-    public CourseName getCourseName() {
-        return this.courseName;
+    // Gan hoc ky
+    public void setSemester(String newSemester) {
+        this.semester = newSemester;
     }
 
-    /**
-     * Tra ve tu khoa tim kiem cho chuc nang Find and Sort.
-     */
-    public String getSearchKeyword() {
-        return this.searchKeyword;
+    // Lay mon hoc
+    public CourseType getCourse() {
+        return this.course;
+    }
+
+    // Gan mon hoc
+    public void setCourse(CourseType newCourse) {
+        this.course = newCourse;
+    }
+
+    // Lay thao tac U (Update) hoac D (Delete)
+    public String getAction() {
+        return this.action;
+    }
+
+    // Gan thao tac U (Update) hoac D (Delete)
+    public void setAction(String newAction) {
+        this.action = newAction;
+    }
+
+    // Lay tu khoa tim kiem ten sinh vien
+    public String getKeyword() {
+        return this.keyword;
+    }
+
+    // Gan tu khoa tim kiem ten sinh vien
+    public void setKeyword(String newKeyword) {
+        this.keyword = newKeyword;
     }
 }

@@ -43,6 +43,7 @@ public class ExpenseView {
             if (this.dataList.isEmpty()) {
                 builder.append(Message.EMPTY_LIST);
             } else {
+                // In tieu de bang, danh sach chi phi va dong tong tien
                 builder.append(Message.TABLE_HEADER);
 
                 // Ghep tung dong chi phi vao StringBuilder
@@ -55,6 +56,7 @@ public class ExpenseView {
                 );
             }
         } else {
+            // Hien thi thong bao trang thai don khi khong o che do in bang
             builder.append(this.message);
         }
 

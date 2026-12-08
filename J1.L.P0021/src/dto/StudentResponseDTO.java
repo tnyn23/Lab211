@@ -1,52 +1,32 @@
 package dto;
 
+import constants.Constants;
+
 public class StudentResponseDTO {
 
-    private final String studentId;
     private final String studentName;
-    private final String semester;
-    private final String courseLabel;
+    private final String secondColumn;
+    private final String thirdColumn;
 
-    /**
-     * Khoi tao StudentResponseDTO de hien thi mot dong dang ky sinh vien.
-     */
+    // Khoi tao mot dong ket qua cho Find/Sort hoac Report
     public StudentResponseDTO(
-            String newStudentId,
             String newStudentName,
-            String newSemester,
-            String newCourseLabel) {
-        // Luu cac gia tri hien thi bat bien tach biet khoi model.
-        this.studentId = newStudentId;
+            String newSecondColumn,
+            String newThirdColumn
+    ) {
         this.studentName = newStudentName;
-        this.semester = newSemester;
-        this.courseLabel = newCourseLabel;
+        this.secondColumn = newSecondColumn;
+        this.thirdColumn = newThirdColumn;
     }
 
-    /**
-     * Tra ve ma sinh vien.
-     */
-    public String getStudentId() {
-        return this.studentId;
-    }
-
-    /**
-     * Tra ve ho ten sinh vien.
-     */
-    public String getStudentName() {
-        return this.studentName;
-    }
-
-    /**
-     * Tra ve hoc ky dang ky.
-     */
-    public String getSemester() {
-        return this.semester;
-    }
-
-    /**
-     * Tra ve ten hien thi cua khoa hoc.
-     */
-    public String getCourseLabel() {
-        return this.courseLabel;
+    // Dinh dang ban ghi thanh mot dong 3 cot ngan cach boi dau |
+    @Override
+    public String toString() {
+        return String.format(
+                Constants.ROW_FORMAT,
+                this.studentName,
+                this.secondColumn,
+                this.thirdColumn
+        );
     }
 }

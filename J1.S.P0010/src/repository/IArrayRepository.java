@@ -2,13 +2,9 @@ package repository;
 
 public interface IArrayRepository {
 
-    /**
-     * Luu mang so nguyen da sinh vao repository.
-     */
-    void saveNumberArray(int [] newNumberArray);
+    // Luu mang so nguyen vao kho du lieu
+    void save(int [] newNumberArray);
 
-    /**
-     * Lay ban sao cua mang so nguyen dang luu tru.
-     */
-    int [] findNumberArray();
+    // Lay mang so nguyen tu kho du lieu
+    int [] findArray();
 }

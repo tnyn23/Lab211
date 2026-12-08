@@ -2,42 +2,22 @@ package dto;
 
 public class SearchRequestDTO {
 
-    private int arraySize = 0;
-    private int searchValue = 0;
+    private final int arraySize;
+    private final int searchValue;
 
-    /**
-     * Khoi tao mot doi tuong SearchRequestDTO rong.
-     */
-    public SearchRequestDTO() {
+    // Khoi tao yeu cau sinh mang va gia tri can tim kiem
+    public SearchRequestDTO(int newArraySize, int newSearchValue) {
+        this.arraySize = newArraySize;
+        this.searchValue = newSearchValue;
     }
 
-    /**
-     * Tra ve kich thuoc mang nguoi dung yeu cau.
-     */
+    // Lay kich thuoc mang can sinh
     public int getArraySize() {
         return this.arraySize;
     }
 
-    /**
-     * Gan kich thuoc mang cho request DTO.
-     */
-    public void setArraySize(int newArraySize) {
-        // Gan kich thuoc mang da kiem tra hop le vao request DTO.
-        this.arraySize = newArraySize;
-    }
-
-    /**
-     * Tra ve gia tri so nguyen can tim kiem.
-     */
+    // Lay gia tri so nguyen can tim
     public int getSearchValue() {
         return this.searchValue;
-    }
-
-    /**
-     * Gan gia tri so nguyen can tim kiem cho request DTO.
-     */
-    public void setSearchValue(int newSearchValue) {
-        // Gan gia tri tim kiem da kiem tra hop le vao request DTO.
-        this.searchValue = newSearchValue;
     }
 }

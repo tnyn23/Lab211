@@ -66,6 +66,7 @@ public class Main {
                             if (choice == Constants.MENU_UP_SALARY) {
                                 dto.setStatus(SalaryStatus.UP);
                             } else {
+                                // Gan trang thai DOWN khi chon giam luong
                                 dto.setStatus(SalaryStatus.DOWN);
                             }
 

@@ -2,88 +2,64 @@ package utils;
 
 import constants.Constants;
 import constants.Message;
-import exception.InvalidInputException;
-import exception.OutOfRangeException;
 
 public final class Validation {
 
-    /**
-     * Ngan khoi tao doi tuong cua lop tien ich kiem tra du lieu.
-     */
+    // Ngan khoi tao doi tuong Validation
     private Validation() {
-        // Constructor lop tien ich duoc de trong co chu dich.
     }
 
-    /**
-     * Kiem tra chuoi dau vao khong rong va tra ve chuoi da cat khoang trang.
-     */
-    public static String parseNonEmptyString(String rawInput)
-            throws InvalidInputException {
-        String trimmedInput = "";
-
-        // Tu choi chuoi bi null hoac chi chua khoang trang.
-        if ((rawInput == null) || rawInput.trim().isEmpty()) {
-            throw new InvalidInputException(Message.ERROR_EMPTY);
+    // Kiem tra chuoi khong null va khong de trong
+    public static String getString(String input) throws Exception {
+        // Bao loi neu chuoi null hoac chi co khoang trang
+        if ((input == null) || input.trim().isEmpty()) {
+            throw new Exception(Message.EMPTY_INPUT);
         }
 
-        trimmedInput = rawInput.trim();
-        return trimmedInput;
+        return input.trim();
     }
 
-    /**
-     * Chuyen doi chuoi sang so nguyen nam trong khoang [minValue, maxValue].
-     */
-    public static int parseIntInRange(String rawInput, int minValue, int maxValue)
-            throws InvalidInputException, OutOfRangeException {
-        String trimmedInput = "";
-        int parsedNumber = 0;
+    // Kiem tra so nguyen nam trong khoang [min, max]
+    public static int getInt(String input, int min, int max) throws Exception {
+        String trimmed = Validation.getString(input);
+        int value = 0;
 
-        // Dam bao chuoi dau vao khong rong truoc khi chuyen sang so.
-        trimmedInput = Validation.parseNonEmptyString(rawInput);
-
-        // Chuyen chuoi da cat khoang trang thanh so nguyen.
+        // Parse so nguyen va kiem tra bien [min, max]
         try {
-            parsedNumber = Integer.parseInt(trimmedInput);
-        } catch (NumberFormatException ex) {
-            throw new InvalidInputException(Message.ERROR_INT);
-        }
+            value = Integer.parseInt(trimmed);
 
-        // Kiem tra so nguyen co nam trong pham vi cho phep hay khong.
-        if ((parsedNumber < minValue) || (parsedNumber > maxValue)) {
-            throw new OutOfRangeException(Message.ERROR_MENU_RANGE);
-        }
+            // Bao loi neu gia tri nam ngoai bien cho phep
+            if ((value < min) || (value > max)) {
+                throw new Exception(String.format(Message.INVALID_RANGE, min, max));
+            }
 
-        return parsedNumber;
+            return value;
+        } catch (NumberFormatException e) {
+            // Bao loi khi nhap chu thay vi so nguyen
+            throw new Exception(Message.INVALID_NUMBER);
+        }
     }
 
-    /**
-     * Chuyen doi chuoi sang so thuc huu han lon hon 0 cho dien tich quoc gia.
-     */
-    public static double parsePositiveDouble(String rawInput)
-            throws InvalidInputException, OutOfRangeException {
-        String trimmedInput = "";
-        double parsedValue = 0.0;
+    // Kiem tra dien tich la so thuc duong lon hon 0
+    public static double getPositiveDouble(String input) throws Exception {
+        String trimmed = Validation.getString(input);
+        double number = 0.0;
 
-        // Dam bao chuoi dau vao khong rong truoc khi chuyen sang so.
-        trimmedInput = Validation.parseNonEmptyString(rawInput);
-
-        // Chuyen chuoi da cat khoang trang thanh so thuc.
+        // Parse so thuc va kiem tra lon hon 0
         try {
-            parsedValue = Double.parseDouble(trimmedInput);
-        } catch (NumberFormatException ex) {
-            throw new InvalidInputException(Message.ERROR_DOUBLE);
-        }
+            number = Double.parseDouble(trimmed);
 
-        // Tu choi cac gia tri khong huu han nhu NaN hoac Infinity.
-        if (Double.isNaN(parsedValue) || Double.isInfinite(parsedValue)) {
-            throw new InvalidInputException(Message.ERROR_DOUBLE);
-        }
+            // Bao loi neu la so am, bang 0 hoac khong hop le
+            if (Double.isNaN(number)
+                    || Double.isInfinite(number)
+                    || (number <= Constants.MIN_AREA)) {
+                throw new Exception(Message.POSITIVE_AREA);
+            }
 
-        // Kiem tra gia tri dien tich phai lon hon 0.
-        if (parsedValue <= Constants.MIN_TOTAL_AREA) {
-            throw new OutOfRangeException(Message.ERROR_POSITIVE_AREA);
+            return number;
+        } catch (NumberFormatException e) {
+            // Bao loi khi nhap sai dinh dang so thuc
+            throw new Exception(Message.INVALID_NUMBER);
         }
-
-        return parsedValue;
     }
 }

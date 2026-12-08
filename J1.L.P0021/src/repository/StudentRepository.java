@@ -1,112 +1,54 @@
 package repository;
 
-import constants.CourseName;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import model.Student;
 
 public class StudentRepository implements IStudentRepository {
 
-    private final List<Student> studentList;
+    // TreeMap tra cuu theo Id khong phan biet hoa thuong giong bai Worker
+    private final Map<String, Student> studentMap =
+            new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
-    /**
-     * Khoi tao StudentRepository luu tru trong bo nho bang ArrayList.
-     */
+    // Khoi tao kho luu tru StudentRepository
     public StudentRepository() {
-        // Khoi tao danh sach luu cac ban ghi dang ky sinh vien.
-        this.studentList = new ArrayList<>();
     }
 
-    /**
-     * Luu mot thuc the dang ky sinh vien khac null.
-     */
+    // Luu ho so Student vao studentMap
     @Override
-    public void addStudent(Student targetStudent) {
-        // Them ban ghi dang ky hop le vao danh sach.
-        if (targetStudent != null) {
-            this.studentList.add(targetStudent);
-        }
+    public void save(Student student) {
+        this.studentMap.put(student.getId(), student);
     }
 
-    /**
-     * Tra ve ban sao bao ve cua tat ca ban ghi dang ky da luu.
-     */
+    // Tim Student theo ma Id
     @Override
-    public List<Student> findAllStudentList() {
-        // Tra ve ban sao nong de ben goi sap xep khong doi du lieu goc.
-        return new ArrayList<>(this.studentList);
+    public Student findById(String studentId) {
+        return this.studentMap.get(studentId);
     }
 
-    /**
-     * Tra ve tat ca ban ghi khop ma sinh vien khong phan biet hoa thuong.
-     */
+    // Xoa Student khoi studentMap theo ma Id
     @Override
-    public List<Student> findStudentListById(String targetStudentId) {
-        List<Student> matchedList = new ArrayList<>();
-
-        // Tra ve danh sach rong khi ma sinh vien can tim la null.
-        if (targetStudentId == null) {
-            return matchedList;
-        }
-
-        // Thu thap tat ca ban ghi dang ky thuoc ma sinh vien muc tieu.
-        for (Student currentStudent : this.studentList) {
-            if (currentStudent.getStudentId().equalsIgnoreCase(targetStudentId)) {
-                matchedList.add(currentStudent);
-            }
-        }
-
-        return matchedList;
+    public void deleteById(String studentId) {
+        this.studentMap.remove(studentId);
     }
 
-    /**
-     * Tim ban ghi dang ky khop chinh xac (studentId, semester, courseName).
-     */
+    // Kiem tra studentMap co dang rong khong
     @Override
-    public Student findEnrollment(
-            String targetStudentId,
-            String targetSemester,
-            CourseName targetCourseName) {
-        Student matchedStudent = null;
-
-        // Kiem tra chong thieu thanh phan cua khoa ket hop.
-        if ((targetStudentId == null)
-                || (targetSemester == null)
-                || (targetCourseName == null)) {
-            return null;
-        }
-
-        // Duyet danh sach de tim ban ghi khop du ba thanh phan khoa.
-        for (Student currentStudent : this.studentList) {
-            if (currentStudent.getStudentId().equalsIgnoreCase(targetStudentId)
-                    && currentStudent.getSemester().equalsIgnoreCase(targetSemester)
-                    && (currentStudent.getCourseName() == targetCourseName)) {
-                matchedStudent = currentStudent;
-                break;
-            }
-        }
-
-        return matchedStudent;
+    public boolean isEmpty() {
+        return this.studentMap.isEmpty();
     }
 
-    /**
-     * Xoa doi tuong dang ky sinh vien da chi dinh khoi kho luu tru.
-     */
+    // Tra ve so luong sinh vien dang luu trong studentMap
     @Override
-    public boolean removeStudent(Student targetStudent) {
-        // Kiem tra chong tham so can xoa bi null.
-        if (targetStudent == null) {
-            return false;
-        }
-
-        return this.studentList.remove(targetStudent);
+    public int count() {
+        return this.studentMap.size();
     }
 
-    /**
-     * Tra ve so luong ban ghi dang ky hien dang luu tru.
-     */
+    // Tra ve danh sach toan bo Student
     @Override
-    public int countStudentList() {
-        return this.studentList.size();
+    public List<Student> findAll() {
+        return new ArrayList<>(this.studentMap.values());
     }
 }

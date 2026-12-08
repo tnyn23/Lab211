@@ -26,6 +26,7 @@ public class WorkerView {
         if ((this.dataList == null) || this.dataList.isEmpty()) {
             builder.append(Message.EMPTY_HISTORY);
         } else {
+            // In tieu de cot va duyet danh sach lich su
             builder.append(Message.TABLE_HEADER);
 
             // Ghep tung dong lich su vao StringBuilder

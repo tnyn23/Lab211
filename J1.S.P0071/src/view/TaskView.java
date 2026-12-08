@@ -6,47 +6,49 @@ import java.util.List;
 
 public class TaskView {
 
-    private List<TaskResponseDTO> taskResponseList = null;
-    private String statusMessage = "";
+    private String message = "";
+    private List<TaskResponseDTO> dataList = null;
 
-    /**
-     * Gan danh sach TaskResponseDTO thong qua thuoc tinh cua lop.
-     */
-    public void setTaskResponseList(List<TaskResponseDTO> newTaskResponseList) {
-        // Nhan danh sach DTO qua thuoc tinh thay vi tham so ham render.
-        this.taskResponseList = newTaskResponseList;
+    // Khoi tao TaskView mac dinh
+    public TaskView() {
     }
 
-    /**
-     * Gan thong bao trang thai hoac loi thong qua thuoc tinh cua lop.
-     */
-    public void setStatusMessage(String newStatusMessage) {
-        // Nhan thong bao trang thai qua thuoc tinh thay vi tham so ham render.
-        this.statusMessage = newStatusMessage;
+    // Nhan thong bao don tu Controller
+    public void setMessage(String newMessage) {
+        this.message = newMessage;
+        this.dataList = null;
     }
 
-    /**
-     * Ghep noi dung bang StringBuilder va in ra man hinh dung mot lan.
-     */
-    public void render() {
-        StringBuilder outputBuilder = new StringBuilder();
+    // Nhan danh sach cong viec tu Controller qua setter
+    public void setDataList(List<TaskResponseDTO> newDataList) {
+        this.dataList = newDataList;
+        this.message = "";
+    }
 
-        // Hien thi thong bao neu co, nguoc lai hien thi bang cong viec.
-        if ((this.statusMessage != null) && !this.statusMessage.isEmpty()) {
-            outputBuilder.append(this.statusMessage);
-        } else if ((this.taskResponseList == null) || this.taskResponseList.isEmpty()) {
-            outputBuilder.append(Message.INFO_EMPTY_LIST);
-        } else {
-            outputBuilder.append(Message.HEADER_LIST);
+    // Gom toan bo ket qua bang StringBuilder va in ra man hinh 1 lan
+    public void display() {
+        StringBuilder builder = new StringBuilder();
 
-            // Noi tung dong DTO cong viec da dinh dang tren dong rieng.
-            for (TaskResponseDTO currentTask : this.taskResponseList) {
-                outputBuilder.append("\n");
-                outputBuilder.append(currentTask.toString());
+        // Kiem tra che do in bang cong viec hay in thong bao don
+        if (this.dataList != null) {
+
+            // In thong bao trong neu chua co cong viec nao
+            if (this.dataList.isEmpty()) {
+                builder.append(Message.EMPTY_LIST);
+            } else {
+                // In tieu de bang va danh sach cac dong cong viec
+                builder.append(Message.TABLE_HEADER);
+
+                // Ghep tung dong cong viec vao StringBuilder
+                for (TaskResponseDTO item : this.dataList) {
+                    builder.append("\n").append(item.toString());
+                }
             }
+        } else {
+            // Hien thi thong bao trang thai don khi khong o che do in bang
+            builder.append(this.message);
         }
 
-        // Xuat toan bo noi dung view ra console dung mot lan.
-        System.out.println(outputBuilder.toString());
+        System.out.println(builder.toString());
     }
 }

@@ -1,149 +1,101 @@
 package service;
 
-import constants.Constants;
 import constants.Message;
 import dto.TaskRequestDTO;
 import dto.TaskResponseDTO;
-import exception.TaskBusinessException;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import model.Task;
 import repository.ITaskRepository;
+import repository.TaskRepository;
 
-public class TaskService implements ITaskService {
+public class TaskService {
 
+    // Phu thuoc vao interface ITaskRepository (D trong SOLID)
     private final ITaskRepository taskRepository;
 
-    /**
-     * Khoi tao TaskService voi phu thuoc repository.
-     */
-    public TaskService(ITaskRepository newTaskRepository) {
-        // Tiem repository de tach biet nghiep vu khoi tang luu tru.
-        this.taskRepository = newTaskRepository;
+    // Khoi tao TaskService voi TaskRepository mac dinh
+    public TaskService() {
+        this.taskRepository = new TaskRepository();
     }
 
-    /**
-     * Kiem tra thu tu gio va trung lich, sau do luu cong viec moi.
-     */
-    @Override
-    public int addTask(TaskRequestDTO requestDto) throws TaskBusinessException {
-        int assignedId = 0;
-        Task createdTask = null;
+    // Kiem tra thu tu gio, trung lich va luu cong viec moi
+    public void addTask(TaskRequestDTO dto) throws Exception {
+        int nextId = 0;
 
-        // Dam bao gio bat dau du kien nho hon han gio ket thuc.
-        if (requestDto.getPlanFrom() >= requestDto.getPlanTo()) {
-            throw new TaskBusinessException(Message.ERROR_TIME_ORDER);
+        // Bao loi neu gio bat dau lon hon hoac bang gio ket thuc
+        if (dto.getPlanFrom() >= dto.getPlanTo()) {
+            throw new Exception(Message.INVALID_TIME_ORDER);
         }
 
-        // Ngan trung lich cua cung nguoi phu trach trong cung mot ngay.
-        if (this.hasScheduleConflict(
-                requestDto.getAssignee(),
-                requestDto.getTaskDate(),
-                requestDto.getPlanFrom(),
-                requestDto.getPlanTo()
-        )) {
-            throw new TaskBusinessException(Message.ERROR_OVERLAP);
+        // Bao loi neu nguoi thuc hien bi trung gio trong cung ngay
+        if (this.isOverlapped(dto)) {
+            throw new Exception(Message.OVERLAP_TASK);
         }
 
-        // Sinh ma Id, tao thuc the va luu qua repository.
-        assignedId = this.taskRepository.generateNextId();
-        createdTask = new Task(
-                assignedId,
-                requestDto.getRequirementName(),
-                requestDto.getTaskType(),
-                requestDto.getTaskDate(),
-                requestDto.getPlanFrom(),
-                requestDto.getPlanTo(),
-                requestDto.getAssignee(),
-                requestDto.getReviewer()
-        );
-        this.taskRepository.saveTask(createdTask);
-
-        return assignedId;
+        nextId = this.taskRepository.generateNextId();
+        this.taskRepository.save(new Task(
+                nextId,
+                dto.getRequirementName(),
+                dto.getTaskType(),
+                dto.getDate(),
+                dto.getPlanFrom(),
+                dto.getPlanTo(),
+                dto.getAssignee(),
+                dto.getReviewer()
+        ));
     }
 
-    /**
-     * Xoa cong viec theo Id hoac nem TaskBusinessException neu khong tim thay.
-     */
-    @Override
-    public void deleteTaskById(int targetId) throws TaskBusinessException {
-        boolean isDeleted = false;
+    // Xoa cong viec theo Id hoac bao loi neu khong ton tai
+    public void deleteTask(TaskRequestDTO dto) throws Exception {
+        boolean isDeleted = this.taskRepository.deleteById(dto.getId());
 
-        // Gui yeu cau xoa xuong repository.
-        isDeleted = this.taskRepository.deleteById(targetId);
-
-        // Nem ngoai le nghiep vu khi khong co cong viec nao khop Id.
+        // Bao loi neu khong tim thay Id can xoa
         if (!isDeleted) {
-            throw new TaskBusinessException(Message.ERROR_NOT_FOUND);
+            throw new Exception(Message.TASK_NOT_FOUND);
         }
     }
 
-    /**
-     * Tra ve tat ca cong viec da anh xa sang TaskResponseDTO.
-     */
-    @Override
-    public List<TaskResponseDTO> getAllTaskList() {
-        List<Task> storedTaskList = this.taskRepository.findAllTaskList();
-        List<TaskResponseDTO> responseList = new ArrayList<>();
+    // Tinh thoi luong (planTo - planFrom) va chuyen sang ResponseDTO
+    public List<TaskResponseDTO> getTaskList() {
+        List<TaskResponseDTO> resultList = new ArrayList<>();
+        List<Task> storedList = this.taskRepository.findAll();
 
-        // Chuyen tung thuc the Task sang TaskResponseDTO de hien thi.
-        for (Task currentTask : storedTaskList) {
-            responseList.add(this.mapToResponseDto(currentTask));
+        // Chuyen tung Task sang TaskResponseDTO kem duration
+        for (Task item : storedList) {
+            double duration = (item.getPlanTo() - item.getPlanFrom());
+
+            resultList.add(new TaskResponseDTO(
+                    item.getId(),
+                    item.getRequirementName(),
+                    item.getTaskType().getTypeName(),
+                    item.getDate(),
+                    duration,
+                    item.getAssignee(),
+                    item.getReviewer()
+            ));
         }
 
-        return responseList;
+        return resultList;
     }
 
-    /**
-     * Kiem tra nguoi phu trach da co cong viec trung gio trong ngay hay chua.
-     */
-    private boolean hasScheduleConflict(String targetAssignee, LocalDate targetDate,
-            double newStart, double newEnd) {
-        List<Task> existingTaskList = this.taskRepository.findAllTaskList();
-        boolean hasConflict = false;
-        boolean isSameAssignee = false;
-        boolean isSameDate = false;
-        boolean isTimeOverlap = false;
+    // Kiem tra trung lich cung Assignee trong cung ngay
+    private boolean isOverlapped(TaskRequestDTO dto) {
+        List<Task> storedList = this.taskRepository.findAll();
 
-        // So sanh lich moi voi tung cong viec da luu.
-        for (Task currentTask : existingTaskList) {
-            isSameAssignee = currentTask.getAssignee().equalsIgnoreCase(targetAssignee);
-            isSameDate = currentTask.getTaskDate().equals(targetDate);
-            isTimeOverlap = (newStart < currentTask.getPlanTo())
-                    && (newEnd > currentTask.getPlanFrom());
+        // So sanh khung gio moi voi tung cong viec da luu
+        for (Task item : storedList) {
+            boolean sameAssignee = item.getAssignee().equalsIgnoreCase(dto.getAssignee());
+            boolean sameDate = item.getDate().equals(dto.getDate());
+            boolean timeOverlap = (dto.getPlanFrom() < item.getPlanTo())
+                    && (dto.getPlanTo() > item.getPlanFrom());
 
-            // Bao trung lich khi cung nguoi phu trach, cung ngay va chong gio.
-            if (isSameAssignee && isSameDate && isTimeOverlap) {
-                hasConflict = true;
-                break;
+            // Ket luan trung lich khi trung ca nguoi, ngay va khung gio
+            if (sameAssignee && sameDate && timeOverlap) {
+                return true;
             }
         }
 
-        return hasConflict;
-    }
-
-    /**
-     * Chuyen thuc the Task sang TaskResponseDTO cho tang view.
-     */
-    private TaskResponseDTO mapToResponseDto(Task sourceTask) {
-        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern(
-                Constants.DISPLAY_DATE_PATTERN
-        );
-        String formattedDate = "";
-
-        // Dinh dang chuoi ngay truoc khi tao response DTO.
-        formattedDate = sourceTask.getTaskDate().format(dateFormatter);
-
-        return new TaskResponseDTO(
-                sourceTask.getTaskId(),
-                sourceTask.getRequirementName(),
-                sourceTask.getTaskType().getTypeName(),
-                formattedDate,
-                sourceTask.calculateDuration(),
-                sourceTask.getAssignee(),
-                sourceTask.getReviewer()
-        );
+        return false;
     }
 }

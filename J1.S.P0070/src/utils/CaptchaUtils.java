@@ -1,42 +1,27 @@
 package utils;
 
 import constants.Constants;
-import constants.Message;
-import java.security.SecureRandom;
+import java.util.Random;
 
 public final class CaptchaUtils {
 
-    private static final SecureRandom RANDOM_GENERATOR = new SecureRandom();
-
-    /**
-     * Ngan khoi tao lop tien ich sinh ma captcha.
-     */
+    // Ngan khoi tao doi tuong CaptchaUtils
     private CaptchaUtils() {
-        // Giu constructor private cho lop tien ich.
     }
 
-    /**
-     * Sinh chuoi captcha ngau nhien gom chu va so theo do dai yeu cau.
-     */
-    public static String generateCaptcha(int targetLength) {
-        StringBuilder captchaBuilder = new StringBuilder();
-        int charsetLength = Constants.CAPTCHA_CHARSET.length();
-        int currentIndex = 0;
-        int randomIndex = 0;
-        char selectedChar = ' ';
+    // Sinh ngau nhien chuoi Captcha gom 6 ky tu chu va so
+    public static String generateCaptcha() {
+        Random random = new Random();
+        StringBuilder builder = new StringBuilder();
+        int poolLength = Constants.CAPTCHA_CHARS.length();
 
-        // Tu choi ngay neu do dai captcha khong duong.
-        if (targetLength <= 0) {
-            throw new IllegalArgumentException(Message.ERROR_INVALID_CAPTCHA_LENGTH);
+        // Lay ngau nhien tung ky tu ghep vao StringBuilder
+        for (int index = 0; index < Constants.CAPTCHA_LENGTH; index++) {
+            int randomIndex = random.nextInt(poolLength);
+
+            builder.append(Constants.CAPTCHA_CHARS.charAt(randomIndex));
         }
 
-        // Ghep tung ky tu captcha ngau nhien bang SecureRandom.
-        for (currentIndex = 0; currentIndex < targetLength; currentIndex++) {
-            randomIndex = CaptchaUtils.RANDOM_GENERATOR.nextInt(charsetLength);
-            selectedChar = Constants.CAPTCHA_CHARSET.charAt(randomIndex);
-            captchaBuilder.append(selectedChar);
-        }
-
-        return captchaBuilder.toString();
+        return builder.toString();
     }
 }

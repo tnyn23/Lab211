@@ -1,124 +1,77 @@
 package model;
 
-import constants.Constants;
 import constants.TaskType;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
 public class Task {
 
-    private int taskId = 0;
-    private String requirementName = "";
-    private TaskType taskType = TaskType.CODE;
-    private LocalDate taskDate = null;
-    private double planFrom = 0.0;
-    private double planTo = 0.0;
-    private String assignee = "";
-    private String reviewer = "";
+    private final int id;
+    private final String requirementName;
+    private final TaskType taskType;
+    private final LocalDate date;
+    private final double planFrom;
+    private final double planTo;
+    private final String assignee;
+    private final String reviewer;
 
-    /**
-     * Khoi tao thuc the Task voi day du thong tin.
-     */
-    public Task(int newTaskId, String newRequirementName, TaskType newTaskType,
-            LocalDate newTaskDate, double newPlanFrom, double newPlanTo,
-            String newAssignee, String newReviewer) {
-        // Gan toan bo thuoc tinh thuc the tu tham so khoi tao.
-        this.taskId = newTaskId;
-        this.requirementName = newRequirementName;
-        this.taskType = newTaskType;
-        this.taskDate = newTaskDate;
-        this.planFrom = newPlanFrom;
-        this.planTo = newPlanTo;
+    // Khoi tao doi tuong Task voi day du thong tin
+    public Task(
+            int newId,
+            String newName,
+            TaskType newType,
+            LocalDate newDate,
+            double newFrom,
+            double newTo,
+            String newAssignee,
+            String newReviewer
+    ) {
+        this.id = newId;
+        this.requirementName = newName;
+        this.taskType = newType;
+        this.date = newDate;
+        this.planFrom = newFrom;
+        this.planTo = newTo;
         this.assignee = newAssignee;
         this.reviewer = newReviewer;
     }
 
-    /**
-     * Tra ve ma Id cong viec.
-     */
-    public int getTaskId() {
-        return this.taskId;
+    // Lay ma Id cong viec
+    public int getId() {
+        return this.id;
     }
 
-    /**
-     * Tra ve ten yeu cau cong viec.
-     */
+    // Lay ten yeu cau cong viec
     public String getRequirementName() {
         return this.requirementName;
     }
 
-    /**
-     * Tra ve enum loai cong viec.
-     */
+    // Lay loai cong viec
     public TaskType getTaskType() {
         return this.taskType;
     }
 
-    /**
-     * Tra ve ngay thuc hien cong viec.
-     */
-    public LocalDate getTaskDate() {
-        return this.taskDate;
+    // Lay ngay thuc hien cong viec
+    public LocalDate getDate() {
+        return this.date;
     }
 
-    /**
-     * Tra ve gio bat dau cong viec.
-     */
+    // Lay gio bat dau
     public double getPlanFrom() {
         return this.planFrom;
     }
 
-    /**
-     * Tra ve gio ket thuc cong viec.
-     */
+    // Lay gio ket thuc
     public double getPlanTo() {
         return this.planTo;
     }
 
-    /**
-     * Tra ve ten nguoi phu trach.
-     */
+    // Lay nguoi thuc hien
     public String getAssignee() {
         return this.assignee;
     }
 
-    /**
-     * Tra ve ten nguoi kiem duyet.
-     */
+    // Lay nguoi kiem duyet
     public String getReviewer() {
         return this.reviewer;
-    }
-
-    /**
-     * Tinh tong thoi luong cong viec theo gio.
-     */
-    public double calculateDuration() {
-        // Tinh hieu giua gio ket thuc va gio bat dau.
-        return (this.planTo - this.planFrom);
-    }
-
-    /**
-     * Dinh dang cong viec thanh mot dong can le trong bang.
-     */
-    @Override
-    public String toString() {
-        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern(
-                Constants.DISPLAY_DATE_PATTERN
-        );
-        String formattedDate = "";
-
-        // Dinh dang ngay cong viec truoc khi ghep dong bang.
-        formattedDate = this.taskDate.format(dateFormatter);
-
-        return String.format(
-                "%-4d %-18s %-10s %-12s %-6.1f %-14s %-14s",
-                this.taskId,
-                this.requirementName,
-                this.taskType.getTypeName(),
-                formattedDate,
-                this.calculateDuration(),
-                this.assignee,
-                this.reviewer
-        );
     }
 }

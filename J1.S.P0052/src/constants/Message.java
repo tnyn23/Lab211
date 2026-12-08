@@ -2,49 +2,38 @@ package constants;
 
 public final class Message {
 
-    public static final String MAIN_MENU =
-            "================================MENU================================\n"
-            + "1. Input the information of 11 countries in East Asia\n"
-            + "2. Display the information of country you've just input\n"
-            + "3. Search the information of country by user-entered name\n"
-            + "4. Display the information of countries sorted name in ascending order\n"
-            + "5. Exit\n"
-            + "====================================================================";
-
-    public static final String PROMPT_MENU_CHOICE = "Enter your choice: ";
-    public static final String PROMPT_COUNTRY_CODE = "Enter code of country: ";
-    public static final String PROMPT_COUNTRY_NAME = "Enter name of country: ";
-    public static final String PROMPT_TOTAL_AREA = "Enter total Area: ";
-    public static final String PROMPT_COUNTRY_TERRAIN = "Enter terrain of country: ";
-    public static final String PROMPT_SEARCH_NAME = "Enter the name you want to search for: ";
-
-    public static final String ERROR_EMPTY = "Input cannot be empty. Please try again.";
-    public static final String ERROR_INT = "Input must be an integer. Please try again.";
-    public static final String ERROR_DOUBLE = "Input must be a valid number. Please try again.";
-    public static final String ERROR_MENU_RANGE =
-            "Choice must be between 1 and 5. Please try again.";
-    public static final String ERROR_POSITIVE_AREA =
-            "Total area must be greater than 0. Please try again.";
-    public static final String ERROR_MAX_COUNTRIES =
-            "Cannot add more countries: maximum limit of 11 reached.";
-    public static final String ERROR_DUPLICATE_CODE = "Country code already exists: ";
-    public static final String ERROR_NULL_REQUEST = "Country input data cannot be null.";
-
-    public static final String INFO_EMPTY_LIST = "No countries have been entered yet.";
-    public static final String INFO_NO_SEARCH_RESULT = "No country matched the entered name.";
-    public static final String SUCCESS_ADD_COUNTRY = "Country added successfully.";
-    public static final String INFO_EXIT =
-            "Exiting East Asia Countries Management Program. Goodbye!";
-
-    public static final String HEADER_CODE = "ID";
-    public static final String HEADER_NAME = "Name";
-    public static final String HEADER_TOTAL_AREA = "Total Area";
-    public static final String HEADER_TERRAIN = "Terrain";
-
-    /**
-     * Ngan khoi tao doi tuong cua lop tien ich thong bao.
-     */
+    // Ngan khoi tao doi tuong Message
     private Message() {
-        // Constructor lop tien ich duoc de trong co chu dich.
     }
+
+    public static final String MENU = """
+            ==================== MENU ====================
+            1. Input the information of 11 countries in East Asia
+            2. Display the information of country you've just input
+            3. Search the information of country by user-entered name
+            4. Display the information of countries sorted name in ascending order
+            5. Exit""";
+
+    public static final String ENTER_CHOICE = "Enter your choice: ";
+    public static final String ENTER_CODE = "Enter code of country: ";
+    public static final String ENTER_NAME = "Enter name of country: ";
+    public static final String ENTER_AREA = "Enter total Area: ";
+    public static final String ENTER_TERRAIN = "Enter terrain of country: ";
+    public static final String ENTER_SEARCH_NAME =
+            "Enter the name you want to search for: ";
+
+    public static final String TABLE_HEADER = String.format(
+            "%-10s %-18s %-14s %-15s",
+            "ID", "Name", "Total Area", "Terrain"
+    );
+
+    public static final String ADD_SUCCESS = "Add country successful!";
+    public static final String EMPTY_INPUT = "Input cannot be empty!";
+    public static final String INVALID_RANGE = "Value must be from %d to %d!";
+    public static final String INVALID_NUMBER = "Invalid number!";
+    public static final String POSITIVE_AREA = "Total area must be greater than 0!";
+    public static final String MAX_LIMIT = "Maximum 11 East Asia countries reached!";
+    public static final String DUPLICATE_CODE = "Country code already exists!";
+    public static final String EMPTY_DATABASE = "Country list is empty!";
+    public static final String COUNTRY_NOT_FOUND = "No matching country found!";
 }

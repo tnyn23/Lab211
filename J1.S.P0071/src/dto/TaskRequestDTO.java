@@ -5,138 +5,96 @@ import java.time.LocalDate;
 
 public class TaskRequestDTO {
 
-    private int taskId = 0;
+    private int id = 0;
     private String requirementName = "";
-    private TaskType taskType = null;
-    private LocalDate taskDate = null;
+    private TaskType taskType = TaskType.CODE;
+    private LocalDate date = LocalDate.now();
     private double planFrom = 0.0;
     private double planTo = 0.0;
     private String assignee = "";
     private String reviewer = "";
 
-    /**
-     * Khoi tao TaskRequestDTO rong de chua du lieu dau vao.
-     */
+    // Khoi tao TaskRequestDTO rong
     public TaskRequestDTO() {
     }
 
-    /**
-     * Tra ve ma Id cong viec muc tieu.
-     */
-    public int getTaskId() {
-        return this.taskId;
+    // Lay ma Id cong viec can xoa
+    public int getId() {
+        return this.id;
     }
 
-    /**
-     * Gan ma Id cong viec muc tieu.
-     */
-    public void setTaskId(int newTaskId) {
-        // Luu ma Id cong viec cho luong xoa hoac tra cuu.
-        this.taskId = newTaskId;
+    // Gan ma Id cong viec can xoa
+    public void setId(int newId) {
+        this.id = newId;
     }
 
-    /**
-     * Tra ve ten yeu cau cong viec.
-     */
+    // Lay ten yeu cau cong viec
     public String getRequirementName() {
         return this.requirementName;
     }
 
-    /**
-     * Gan ten yeu cau cong viec.
-     */
-    public void setRequirementName(String newRequirementName) {
-        // Luu ten yeu cau duoc nhap.
-        this.requirementName = newRequirementName;
+    // Gan ten yeu cau cong viec
+    public void setRequirementName(String newName) {
+        this.requirementName = newName;
     }
 
-    /**
-     * Tra ve enum loai cong viec.
-     */
+    // Lay loai cong viec
     public TaskType getTaskType() {
         return this.taskType;
     }
 
-    /**
-     * Gan enum loai cong viec.
-     */
-    public void setTaskType(TaskType newTaskType) {
-        // Luu loai cong viec da chon.
-        this.taskType = newTaskType;
+    // Gan loai cong viec
+    public void setTaskType(TaskType newType) {
+        this.taskType = newType;
     }
 
-    /**
-     * Tra ve ngay thuc hien cong viec.
-     */
-    public LocalDate getTaskDate() {
-        return this.taskDate;
+    // Lay ngay thuc hien
+    public LocalDate getDate() {
+        return this.date;
     }
 
-    /**
-     * Gan ngay thuc hien cong viec.
-     */
-    public void setTaskDate(LocalDate newTaskDate) {
-        // Luu ngay cong viec da phan tich.
-        this.taskDate = newTaskDate;
+    // Gan ngay thuc hien
+    public void setDate(LocalDate newDate) {
+        this.date = newDate;
     }
 
-    /**
-     * Tra ve gio bat dau du kien.
-     */
+    // Lay gio bat dau
     public double getPlanFrom() {
         return this.planFrom;
     }
 
-    /**
-     * Gan gio bat dau du kien.
-     */
-    public void setPlanFrom(double newPlanFrom) {
-        // Luu gio bat dau hop le.
-        this.planFrom = newPlanFrom;
+    // Gan gio bat dau
+    public void setPlanFrom(double newFrom) {
+        this.planFrom = newFrom;
     }
 
-    /**
-     * Tra ve gio ket thuc du kien.
-     */
+    // Lay gio ket thuc
     public double getPlanTo() {
         return this.planTo;
     }
 
-    /**
-     * Gan gio ket thuc du kien.
-     */
-    public void setPlanTo(double newPlanTo) {
-        // Luu gio ket thuc hop le.
-        this.planTo = newPlanTo;
+    // Gan gio ket thuc
+    public void setPlanTo(double newTo) {
+        this.planTo = newTo;
     }
 
-    /**
-     * Tra ve ten nguoi phu trach.
-     */
+    // Lay nguoi thuc hien
     public String getAssignee() {
         return this.assignee;
     }
 
-    /**
-     * Gan ten nguoi phu trach.
-     */
+    // Gan nguoi thuc hien
     public void setAssignee(String newAssignee) {
-        // Luu ten nguoi phu trach da chuan hoa.
         this.assignee = newAssignee;
     }
 
-    /**
-     * Tra ve ten nguoi kiem duyet.
-     */
+    // Lay nguoi kiem duyet
     public String getReviewer() {
         return this.reviewer;
     }
 
-    /**
-     * Gan ten nguoi kiem duyet.
-     */
+    // Gan nguoi kiem duyet
     public void setReviewer(String newReviewer) {
-        // Luu ten nguoi kiem duyet da chuan hoa.
         this.reviewer = newReviewer;
     }
 }

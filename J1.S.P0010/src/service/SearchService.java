@@ -4,82 +4,60 @@ import constants.Constants;
 import dto.SearchRequestDTO;
 import dto.SearchResponseDTO;
 import java.util.Random;
+import repository.ArrayRepository;
 import repository.IArrayRepository;
 
-public class SearchService implements ISearchService {
+public class SearchService {
 
+    // Phu thuoc vao interface IArrayRepository (D trong SOLID)
     private final IArrayRepository arrayRepository;
 
-    /**
-     * Khoi tao SearchService voi repository duoc truyen vao.
-     */
-    public SearchService(IArrayRepository newArrayRepository) {
-        // Luu tham chieu repository de tach logic tim kiem khoi tang luu tru.
-        this.arrayRepository = newArrayRepository;
+    // Khoi tao SearchService voi ArrayRepository mac dinh
+    public SearchService() {
+        this.arrayRepository = new ArrayRepository();
     }
 
-    /**
-     * Sinh mang ngau nhien, luu vao repository, tim kiem va tao response DTO.
-     */
-    @Override
-    public SearchResponseDTO processSearch(SearchRequestDTO requestDto) {
-        int [] generatedArray = new int [0];
-        int [] storedArray = new int [0];
+    // Sinh mang ngau nhien, luu vao repository va thuc hien Linear Search
+    public SearchResponseDTO executeSearch(SearchRequestDTO dto) {
+        int [] generatedArray = this.generateArray(dto.getArraySize());
+        int [] storedArray = null;
         int foundIndex = Constants.NOT_FOUND_INDEX;
 
-        // Sinh mang ngau nhien va luu tru thong qua repository.
-        generatedArray = this.generateRandomArray(requestDto.getArraySize());
-        this.arrayRepository.saveNumberArray(generatedArray);
-
-        // Lay mang da luu va thuc hien tim kiem tuyen tinh.
-        storedArray = this.arrayRepository.findNumberArray();
-        foundIndex = this.findFirstIndex(storedArray, requestDto.getSearchValue());
+        this.arrayRepository.save(generatedArray);
+        storedArray = this.arrayRepository.findArray();
+        foundIndex = this.linearSearch(storedArray, dto.getSearchValue());
 
         return new SearchResponseDTO(
                 storedArray,
-                requestDto.getSearchValue(),
+                dto.getSearchValue(),
                 foundIndex
         );
     }
 
-    /**
-     * Sinh mang so nguyen ngau nhien trong khoang [MIN_RANDOM_VALUE, arraySize].
-     */
-    @Override
-    public int [] generateRandomArray(int arraySize) {
-        int [] generatedArray = new int [arraySize];
-        Random randomGenerator = new Random();
-        int randomBound = 0;
+    // Sinh mang so nguyen ngau nhien trong pham vi [0, size - 1]
+    private int [] generateArray(int size) {
+        int [] randomArray = new int [size];
+        Random random = new Random();
 
-        // Tinh gioi han sinh so ngau nhien bao gom ca hai dau mut.
-        randomBound = (arraySize - Constants.MIN_RANDOM_VALUE) + 1;
-
-        // Gan mot so nguyen ngau nhien cho tung vi tri trong mang.
-        for (int index = 0; index < arraySize; index++) {
-            generatedArray[index] = randomGenerator.nextInt(randomBound)
-                    + Constants.MIN_RANDOM_VALUE;
+        // Gan gia tri ngau nhien cho tung phan tu trong mang
+        for (int index = 0; index < size; index++) {
+            randomArray[index] = random.nextInt(size);
         }
 
-        return generatedArray;
+        return randomArray;
     }
 
-    /**
-     * Thuc hien Linear Search va tra ve chi so khop dau tien hoac -1.
-     */
-    @Override
-    public int findFirstIndex(int [] sourceArray, int targetValue) {
-        int foundIndex = Constants.NOT_FOUND_INDEX;
-
-        // Duyet mang tuan tu tu dau den cuoi.
+    // Tim kiem tuyen tinh vi tri xuat hien dau tien cua target
+    private int linearSearch(int [] sourceArray, int target) {
+        // Duyet tuan tu tung phan tu tu dau den cuoi mang
         for (int index = 0; index < sourceArray.length; index++) {
 
-            // Dung ngay tai phan tu khop dau tien.
-            if (sourceArray[index] == targetValue) {
-                foundIndex = index;
-                break;
+            // Tra ve chi so ngay khi gap phan tu bang target
+            if (sourceArray[index] == target) {
+                return index;
             }
         }
 
-        return foundIndex;
+        return Constants.NOT_FOUND_INDEX;
     }
 }

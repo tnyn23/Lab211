@@ -2,44 +2,48 @@ package constants;
 
 public final class Message {
 
-    public static final String MAIN_MENU = "========= Task Program =========\n"
-            + "1. Add Task\n"
-            + "2. Delete Task\n"
-            + "3. Display Task\n"
-            + "4. Exit\n"
-            + "Choose an option (1-4):";
-    public static final String HEADER_ADD = "------------ Add Task ------------";
-    public static final String HEADER_DELETE = "----------- Delete Task -----------";
-    public static final String HEADER_LIST = "--------------------------------- Task "
-            + "---------------------------------\n"
-            + String.format(
-                    "%-4s %-18s %-10s %-12s %-6s %-14s %-14s",
-                    "Id", "Name", "Task Type", "Date", "Time", "Assignee", "Reviewer"
-            );
-    public static final String PROMPT_NAME = "Requirement Name:";
-    public static final String PROMPT_TYPE = "Task Type (1.Code, 2.Test, 3.Design, 4.Review):";
-    public static final String PROMPT_DATE = "Date (dd-MM-yyyy):";
-    public static final String PROMPT_FROM = "From (8.0 - 17.0, step 0.5):";
-    public static final String PROMPT_TO = "To (8.5 - 17.5, step 0.5):";
-    public static final String PROMPT_ASSIGNEE = "Assignee:";
-    public static final String PROMPT_REVIEWER = "Reviewer:";
-    public static final String PROMPT_DELETE_ID = "Enter Task Id to delete:";
-    public static final String ERROR_EMPTY = "Input cannot be empty.";
-    public static final String ERROR_INT = "Please enter a valid integer.";
-    public static final String ERROR_DOUBLE = "Please enter a valid number.";
-    public static final String ERROR_RANGE = "Value is out of allowed range.";
-    public static final String ERROR_TIME_STEP = "Time must be in 0.5 increments (8.0, 8.5...).";
-    public static final String ERROR_TIME_ORDER = "Plan From must be strictly less than Plan To.";
-    public static final String ERROR_DATE = "Invalid date. Use valid dd-MM-yyyy format.";
-    public static final String ERROR_OVERLAP = "Assignee already has an overlapping task.";
-    public static final String ERROR_NOT_FOUND = "Task Id not found.";
-    public static final String INFO_EMPTY_LIST = "Task list is currently empty.";
-    public static final String SUCCESS_ADD = "Task added successfully with Id: ";
-    public static final String SUCCESS_DELETE = "Task deleted successfully.";
-
-    /**
-     * Ngan khoi tao lop tien ich thong bao.
-     */
+    // Ngan khoi tao doi tuong Message
     private Message() {
     }
+
+    public static final String MENU = """
+            ========= Task Program =========
+            1. Add Task
+            2. Delete Task
+            3. Display Task
+            4. Exit""";
+
+    public static final String ENTER_CHOICE = "Enter your choice: ";
+    public static final String ENTER_NAME = "Requirement Name: ";
+    public static final String ENTER_TYPE = "Task Type (1-Code, 2-Test, 3-Design, 4-Review): ";
+    public static final String ENTER_DATE = "Date (dd-MM-yyyy): ";
+    public static final String ENTER_FROM = "From (8.0 - 17.5): ";
+    public static final String ENTER_TO = "To (8.0 - 17.5): ";
+    public static final String ENTER_ASSIGNEE = "Assignee: ";
+    public static final String ENTER_REVIEWER = "Reviewer: ";
+    public static final String ENTER_ID = "Enter Id: ";
+
+    public static final String TITLE_ADD = "------------ Add Task ------------";
+    public static final String TITLE_DELETE = "----------- Delete Task -----------";
+    public static final String TITLE_DISPLAY =
+            "------------------------ Task ------------------------";
+    public static final String TABLE_HEADER = String.format(
+            "%-5s %-16s %-10s %-12s %-6s %-12s %-12s",
+            "Id", "Name", "Task Type", "Date", "Time", "Assignee", "Reviewer"
+    );
+
+    public static final String ADD_SUCCESS = "Add task successful!";
+    public static final String DELETE_SUCCESS = "Delete task successful!";
+    public static final String EMPTY_LIST = "Task list is empty!";
+
+    public static final String EMPTY_INPUT = "Input cannot be empty!";
+    public static final String INVALID_RANGE = "Value must be from %d to %d!";
+    public static final String INVALID_NUMBER = "Invalid number!";
+    public static final String INVALID_DATE = "Invalid date! Use valid dd-MM-yyyy.";
+    public static final String INVALID_TIME =
+            "Plan time must be from 8.0 to 17.5 with step 0.5!";
+    public static final String INVALID_TIME_ORDER = "Plan From must be less than Plan To!";
+    public static final String OVERLAP_TASK =
+            "Assignee already has an overlapping task on this date!";
+    public static final String TASK_NOT_FOUND = "Task Id does not exist!";
 }

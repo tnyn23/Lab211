@@ -4,162 +4,118 @@ import constants.Constants;
 import constants.Message;
 import dto.CountryRequestDTO;
 import dto.CountryResponseDTO;
-import exception.CountryBusinessException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import model.EastAsiaCountries;
+import repository.CountryRepository;
 import repository.ICountryRepository;
 
-public class CountryService implements ICountryService {
+public class CountryService {
 
+    // Phu thuoc vao interface ICountryRepository (D trong SOLID)
     private final ICountryRepository countryRepository;
 
-    /**
-     * Khoi tao CountryService voi phu thuoc repository bat buoc.
-     */
-    public CountryService(ICountryRepository newCountryRepository) {
-        // Luu tham chieu repository duoc tiem vao.
-        this.countryRepository = newCountryRepository;
+    // Khoi tao CountryService voi CountryRepository mac dinh
+    public CountryService() {
+        this.countryRepository = new CountryRepository();
     }
 
-    /**
-     * Kiem tra gioi han, tinh duy nhat va quy tac truong truoc khi luu quoc gia moi.
-     */
-    @Override
-    public void addCountry(CountryRequestDTO requestDto) throws CountryBusinessException {
-        String trimmedCode = "";
-        String trimmedName = "";
-        String trimmedTerrain = "";
-        double areaValue = 0.0;
-        StringBuilder errorBuilder = new StringBuilder();
-        EastAsiaCountries newCountry = null;
-
-        // Chan du lieu yeu cau bi null.
-        if (requestDto == null) {
-            throw new CountryBusinessException(Message.ERROR_NULL_REQUEST);
+    // Kiem tra gioi han 11 nuoc, trung ma va luu quoc gia moi
+    public void addCountry(CountryRequestDTO dto) throws Exception {
+        // Chan nhap vuot qua 11 quoc gia Dong A
+        if (this.countryRepository.count() >= Constants.MAX_COUNTRIES) {
+            throw new Exception(Message.MAX_LIMIT);
         }
 
-        // Ap dung gioi han toi da 11 quoc gia Dong A.
-        if (this.countryRepository.countCountries() >= Constants.MAX_COUNTRIES) {
-            throw new CountryBusinessException(Message.ERROR_MAX_COUNTRIES);
+        // Chan trung ma quoc gia khong phan biet hoa thuong
+        if (this.countryRepository.existsByCode(dto.getCode())) {
+            throw new Exception(Message.DUPLICATE_CODE);
         }
 
-        // Kiem tra cac truong chuoi khong rong va dien tich lon hon 0.
-        trimmedCode = this.requireNonEmptyField(requestDto.getCountryCode());
-        trimmedName = this.requireNonEmptyField(requestDto.getCountryName());
-        trimmedTerrain = this.requireNonEmptyField(requestDto.getCountryTerrain());
-        areaValue = requestDto.getTotalArea();
-
-        if ((areaValue <= Constants.MIN_TOTAL_AREA)
-                || Double.isNaN(areaValue)
-                || Double.isInfinite(areaValue)) {
-            throw new CountryBusinessException(Message.ERROR_POSITIVE_AREA);
-        }
-
-        // Ngan trung ma quoc gia khong phan biet hoa thuong.
-        if (this.countryRepository.existsByCodeIgnoreCase(trimmedCode)) {
-            errorBuilder.append(Message.ERROR_DUPLICATE_CODE);
-            errorBuilder.append(trimmedCode);
-            throw new CountryBusinessException(errorBuilder.toString());
-        }
-
-        // Khoi tao doi tuong model va luu thong qua repository.
-        newCountry = new EastAsiaCountries(
-                trimmedCode,
-                trimmedName,
-                areaValue,
-                trimmedTerrain);
-        this.countryRepository.saveCountry(newCountry);
+        this.countryRepository.save(new EastAsiaCountries(
+                dto.getCode(),
+                dto.getName(),
+                dto.getArea(),
+                dto.getTerrain()
+        ));
     }
 
-    /**
-     * Lay tat ca quoc gia da luu theo thu tu nhap duoi dang danh sach ResponseDTO.
-     */
-    @Override
-    public List<CountryResponseDTO> getAllCountryList() {
-        List<EastAsiaCountries> storedCountryList = this.countryRepository.findAllCountryList();
-        List<CountryResponseDTO> responseList = this.convertToResponseList(storedCountryList);
+    // Lay quoc gia vua moi nhap gan nhat
+    public List<CountryResponseDTO> getRecentList() throws Exception {
+        List<EastAsiaCountries> storedList = null;
+        EastAsiaCountries latest = null;
+        List<CountryResponseDTO> resultList = new ArrayList<>();
 
-        // Tra ve danh sach DTO giu nguyen thu tu nhap trong repository.
-        return responseList;
+        // Bao loi neu chua nhap quoc gia nao
+        if (this.countryRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
+        }
+
+        storedList = this.countryRepository.findAll();
+        latest = storedList.get(storedList.size() - 1);
+        resultList.add(this.toResponseDto(latest));
+        return resultList;
     }
 
-    /**
-     * Tim kiem quoc gia theo ten chua tu khoa khong phan biet hoa thuong.
-     */
-    @Override
-    public List<CountryResponseDTO> searchCountryListByName(String rawKeyword)
-            throws CountryBusinessException {
-        String normalizedKeyword = "";
-        List<EastAsiaCountries> storedCountryList = null;
-        List<EastAsiaCountries> matchedCountryList = new ArrayList<>();
-        List<CountryResponseDTO> responseList = null;
+    // Tim kiem quoc gia theo ten khong phan biet hoa thuong
+    public List<CountryResponseDTO> searchByName(CountryRequestDTO dto)
+            throws Exception {
+        List<CountryResponseDTO> resultList = new ArrayList<>();
+        String keyword = dto.getName().toLowerCase(Locale.ROOT);
 
-        // Kiem tra tu khoa tim kiem khong null hoac rong.
-        normalizedKeyword = this.requireNonEmptyField(rawKeyword).toLowerCase(Locale.ROOT);
-        storedCountryList = this.countryRepository.findAllCountryList();
+        // Bao loi neu chua nhap quoc gia nao
+        if (this.countryRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
+        }
 
-        // Loc cac quoc gia co ten chua tu khoa da chuan hoa.
-        for (EastAsiaCountries currentCountry : storedCountryList) {
-            String normalizedName = currentCountry.getCountryName().toLowerCase(Locale.ROOT);
+        // Loc cac quoc gia co ten chua tu khoa tim kiem
+        for (EastAsiaCountries item : this.countryRepository.findAll()) {
+            String lowerName = item.getCountryName().toLowerCase(Locale.ROOT);
 
-            if (normalizedName.contains(normalizedKeyword)) {
-                matchedCountryList.add(currentCountry);
+            // Chuyen sang ResponseDTO khi ten quoc gia khop tu khoa
+            if (lowerName.contains(keyword)) {
+                resultList.add(this.toResponseDto(item));
             }
         }
 
-        responseList = this.convertToResponseList(matchedCountryList);
-        return responseList;
-    }
-
-    /**
-     * Tra ve tat ca quoc gia sap xep tang dan theo ten ma khong doi thu tu goc.
-     */
-    @Override
-    public List<CountryResponseDTO> getSortedCountryListByName() {
-        List<EastAsiaCountries> sortedCountryList = this.countryRepository.findAllCountryList();
-        List<CountryResponseDTO> responseList = null;
-
-        // Sap xep ban sao phong ve theo Comparable cua EastAsiaCountries.
-        Collections.sort(sortedCountryList);
-        responseList = this.convertToResponseList(sortedCountryList);
-        return responseList;
-    }
-
-    /**
-     * Dam bao truong chuoi bat buoc khong null hay rong va tra ve chuoi da cat khoang trang.
-     */
-    private String requireNonEmptyField(String rawField) throws CountryBusinessException {
-        String trimmedField = "";
-
-        // Tu choi chuoi bi null hoac chi gom khoang trang.
-        if ((rawField == null) || rawField.trim().isEmpty()) {
-            throw new CountryBusinessException(Message.ERROR_EMPTY);
+        // Bao loi neu khong tim thay quoc gia nao phu hop
+        if (resultList.isEmpty()) {
+            throw new Exception(Message.COUNTRY_NOT_FOUND);
         }
 
-        trimmedField = rawField.trim();
-        return trimmedField;
+        return resultList;
     }
 
-    /**
-     * Chuyen danh sach entity EastAsiaCountries sang danh sach CountryResponseDTO.
-     */
-    private List<CountryResponseDTO> convertToResponseList(
-            List<EastAsiaCountries> sourceCountryList) {
-        List<CountryResponseDTO> responseList = new ArrayList<>();
+    // Lay danh sach tat ca quoc gia sap xep tang dan theo ten
+    public List<CountryResponseDTO> getSortedList() throws Exception {
+        List<EastAsiaCountries> copyList = null;
+        List<CountryResponseDTO> resultList = new ArrayList<>();
 
-        // Anh xa tung doi tuong model sang ResponseDTO tach biet.
-        for (EastAsiaCountries currentCountry : sourceCountryList) {
-            CountryResponseDTO responseDto = new CountryResponseDTO(
-                    currentCountry.getCountryCode(),
-                    currentCountry.getCountryName(),
-                    currentCountry.getTotalArea(),
-                    currentCountry.getCountryTerrain());
-            responseList.add(responseDto);
+        // Bao loi neu chua nhap quoc gia nao
+        if (this.countryRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
         }
 
-        return responseList;
+        copyList = this.countryRepository.findAll();
+        Collections.sort(copyList);
+
+        // Chuyen danh sach da sap xep sang ResponseDTO
+        for (EastAsiaCountries item : copyList) {
+            resultList.add(this.toResponseDto(item));
+        }
+
+        return resultList;
+    }
+
+    // Chuyen mot doi tuong EastAsiaCountries sang CountryResponseDTO
+    private CountryResponseDTO toResponseDto(EastAsiaCountries item) {
+        return new CountryResponseDTO(
+                item.getCountryCode(),
+                item.getCountryName(),
+                item.getTotalArea(),
+                item.getCountryTerrain()
+        );
     }
 }
