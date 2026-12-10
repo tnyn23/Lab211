@@ -19,21 +19,25 @@ public class ExpenseService {
         this.expenseRepository = new ExpenseRepository();
     }
 
-    // Sinh Id tu tang va luu khoan chi phi moi
-    public void addExpense(ExpenseRequestDTO dto) {
-        int nextId = this.expenseRepository.generateNextId();
+    // Bao loi ngay neu kho chi phi dang trong
+    public void checkEmpty() throws Exception {
+        // Kiem tra trang thai rong cua repository
+        if (this.expenseRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_LIST);
+        }
+    }
 
-        this.expenseRepository.save(new Expense(
-                nextId,
-                dto.getDate(),
-                dto.getAmount(),
-                dto.getContent()
-        ));
+    // Day DTO sang repository xu ly sinh Id va luu khoan chi phi moi
+    public void addExpense(ExpenseRequestDTO dto) {
+        this.expenseRepository.save(dto);
     }
 
     // Xoa khoan chi phi theo Id hoac bao loi neu khong ton tai
     public void deleteExpense(ExpenseRequestDTO dto) throws Exception {
-        boolean isDeleted = this.expenseRepository.deleteById(dto.getId());
+        boolean isDeleted = false;
+
+        this.checkEmpty();
+        isDeleted = this.expenseRepository.deleteById(dto.getId());
 
         // Bao loi neu khong tim thay Id can xoa trong danh sach
         if (!isDeleted) {

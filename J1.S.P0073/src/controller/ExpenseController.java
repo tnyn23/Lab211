@@ -1,6 +1,5 @@
 package controller;
 
-import constants.Message;
 import dto.ExpenseRequestDTO;
 import dto.ExpenseResponseDTO;
 import java.util.List;
@@ -9,34 +8,36 @@ import view.ExpenseView;
 
 public class ExpenseController {
 
-    private final ExpenseService service = new ExpenseService();
-    private final ExpenseView view = new ExpenseView();
+    private final ExpenseService expenseService = new ExpenseService();
+    private final ExpenseView expenseView = new ExpenseView();
 
     // Khoi tao ExpenseController mac dinh
     public ExpenseController() {
     }
 
-    // Them khoan chi phi moi va bao thanh cong qua View
-    public void addExpense(ExpenseRequestDTO dto) {
-        this.service.addExpense(dto);
-        this.view.setMessage(Message.ADD_SUCCESS);
-        this.view.display();
+    // Kiem tra kho rong ngay dau chuc nang
+    public void checkEmpty() throws Exception {
+        this.expenseService.checkEmpty();
+    }
+
+    // Them khoan chi phi moi
+    public void addExpense(ExpenseRequestDTO expenseRequest) {
+        this.expenseService.addExpense(expenseRequest);
     }
 
     // Hien thi danh sach chi phi va tong tien qua View 1 lan
     public void displayExpenses() {
-        List<ExpenseResponseDTO> expenseList = this.service.getExpenseList();
-        double total = this.service.calculateTotal(expenseList);
+        List<ExpenseResponseDTO> expenseList =
+                this.expenseService.getExpenseList();
+        double totalAmount = this.expenseService.calculateTotal(expenseList);
 
-        this.view.setDataList(expenseList);
-        this.view.setTotalAmount(total);
-        this.view.display();
+        this.expenseView.setDataList(expenseList);
+        this.expenseView.setTotalAmount(totalAmount);
+        this.expenseView.display();
     }
 
-    // Xoa khoan chi phi theo Id va bao thanh cong qua View
-    public void deleteExpense(ExpenseRequestDTO dto) throws Exception {
-        this.service.deleteExpense(dto);
-        this.view.setMessage(Message.DELETE_SUCCESS);
-        this.view.display();
+    // Xoa khoan chi phi theo Id
+    public void deleteExpense(ExpenseRequestDTO expenseRequest) throws Exception {
+        this.expenseService.deleteExpense(expenseRequest);
     }
 }

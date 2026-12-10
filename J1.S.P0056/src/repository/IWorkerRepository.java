@@ -1,12 +1,13 @@
 package repository;
 
+import dto.WorkerRequestDTO;
 import java.util.List;
 import model.Worker;
 
 public interface IWorkerRepository {
 
-    // Luu doi tuong Worker vao kho du lieu
-    void save(Worker worker);
+    // Tao Worker tu DTO va luu vao kho du lieu
+    void save(WorkerRequestDTO dto);
 
     // Tim Worker theo ma Id
     Worker findById(String workerId);

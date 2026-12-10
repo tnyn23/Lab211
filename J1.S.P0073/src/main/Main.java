@@ -45,13 +45,15 @@ public class Main {
                             break;
 
                         case Constants.MENU_DISPLAY:
-                            // Hien thi bang danh sach chi phi kem tong tien
+                            // Check kho rong ngay truoc khi in bang chi phi
+                            controller.checkEmpty();
                             System.out.println(Message.TITLE_DISPLAY);
                             controller.displayExpenses();
                             break;
 
                         case Constants.MENU_DELETE:
-                            // Nhap ma Id can xoa va goi controller xu ly
+                            // Check kho rong ngay truoc khi hoi nhap Id can xoa
+                            controller.checkEmpty();
                             System.out.println(Message.TITLE_DELETE);
                             System.out.print(Message.ENTER_ID);
                             dto.setId(Validation.getInt(

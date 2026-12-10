@@ -23,20 +23,34 @@ public class WorkerService {
         this.workerRepository = new WorkerRepository();
     }
 
-    // Kiem tra trung ma va luu nhan vien moi
-    public void addWorker(WorkerRequestDTO dto) throws Exception {
-        // Bao loi neu ma Id da ton tai
-        if (this.workerRepository.exists(dto.getId())) {
+    // Bao loi ngay neu kho du lieu dang trong
+    public void checkEmpty() throws Exception {
+        // Kiem tra kho rong truoc khi thao tac
+        if (this.workerRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
+        }
+    }
+
+    // Bao loi ngay neu ma Id da ton tai
+    public void checkDuplicate(String id) throws Exception {
+        // Kiem tra trung ma Id trong kho
+        if (this.workerRepository.exists(id)) {
             throw new Exception(Message.DUPLICATE);
         }
+    }
 
-        this.workerRepository.save(new Worker(
-                dto.getId(),
-                dto.getName(),
-                dto.getAge(),
-                dto.getSalary(),
-                dto.getLocation()
-        ));
+    // Bao loi ngay neu ma Id khong ton tai
+    public void checkExists(String id) throws Exception {
+        // Kiem tra su ton tai cua ma Id trong kho
+        if (!this.workerRepository.exists(id)) {
+            throw new Exception(Message.WORKER_NULL);
+        }
+    }
+
+    // Kiem tra trung ma va day DTO sang repository xu ly
+    public void addWorker(WorkerRequestDTO dto) throws Exception {
+        this.checkDuplicate(dto.getId());
+        this.workerRepository.save(dto);
     }
 
     // Xu ly chung cho ca tang luong (UP) va giam luong (DOWN)
@@ -44,11 +58,7 @@ public class WorkerService {
         Worker worker = null;
         double newSalary = 0.0;
 
-        // Bao loi neu kho du lieu chua co nhan vien nao
-        if (this.workerRepository.isEmpty()) {
-            throw new Exception(Message.EMPTY_DATABASE);
-        }
-
+        this.checkEmpty();
         worker = this.workerRepository.findById(dto.getId());
 
         // Bao loi neu khong tim thay nhan vien theo Id
@@ -69,7 +79,6 @@ public class WorkerService {
             }
         }
 
-        worker.setCurrentSalary(newSalary);
         worker.addHistory(
                 new SalaryHistory(newSalary, dto.getStatus(), LocalDate.now())
         );

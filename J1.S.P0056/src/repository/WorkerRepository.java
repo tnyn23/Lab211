@@ -1,5 +1,6 @@
 package repository;
 
+import dto.WorkerRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,9 +17,17 @@ public class WorkerRepository implements IWorkerRepository {
     public WorkerRepository() {
     }
 
-    // Luu Worker vao workerMap theo khoa Id
+    // Tao Worker tu DTO va luu vao workerMap theo khoa Id
     @Override
-    public void save(Worker worker) {
+    public void save(WorkerRequestDTO dto) {
+        Worker worker = new Worker(
+                dto.getId(),
+                dto.getName(),
+                dto.getAge(),
+                dto.getSalary(),
+                dto.getLocation()
+        );
+
         this.workerMap.put(worker.getId(), worker);
     }
 
@@ -40,9 +49,11 @@ public class WorkerRepository implements IWorkerRepository {
         return this.workerMap.isEmpty();
     }
 
-    // Tra ve danh sach Worker da duoc TreeMap sap xep theo Id
+    // Dung interface List de chua va tra ve danh sach Worker
     @Override
     public List<Worker> findAll() {
-        return new ArrayList<>(this.workerMap.values());
+        List<Worker> workerList = new ArrayList<>(this.workerMap.values());
+
+        return workerList;
     }
 }

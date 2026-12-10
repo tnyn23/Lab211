@@ -1,15 +1,19 @@
 package repository;
 
+import dto.StudentRequestDTO;
 import java.util.List;
 import model.Student;
 
 public interface IStudentRepository {
 
-    // Luu ho so sinh vien vao kho du lieu
-    void save(Student student);
+    // Tao Student tu DTO va luu vao kho du lieu
+    void save(StudentRequestDTO dto);
 
     // Tim sinh vien theo ma Id khong phan biet hoa thuong
     Student findById(String studentId);
+
+    // Kiem tra ma Id da ton tai trong kho hay chua
+    boolean exists(String studentId);
 
     // Xoa sinh vien theo ma Id
     void deleteById(String studentId);

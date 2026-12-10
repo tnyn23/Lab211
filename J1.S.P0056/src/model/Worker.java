@@ -1,5 +1,7 @@
 package model;
 
+import constants.SalaryStatus;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,11 +10,10 @@ public class Worker {
     private final String id;
     private final String name;
     private final int age;
-    private double currentSalary = 0.0;
     private final String workLocation;
     private final List<SalaryHistory> historyList = new ArrayList<>();
 
-    // Khoi tao doi tuong Worker voi thong tin ban dau
+    // Khoi tao Worker va ghi nhan muc luong khoi diem vao historyList
     public Worker(
             String newId,
             String newName,
@@ -23,8 +24,10 @@ public class Worker {
         this.id = newId;
         this.name = newName;
         this.age = newAge;
-        this.currentSalary = newSalary;
         this.workLocation = newLocation;
+        this.historyList.add(
+                new SalaryHistory(newSalary, SalaryStatus.UP, LocalDate.now())
+        );
     }
 
     // Lay ma Id cong nhan
@@ -42,14 +45,11 @@ public class Worker {
         return this.age;
     }
 
-    // Lay muc luong hien tai
+    // Lay muc luong hien tai tu ban ghi moi nhat o cuoi historyList
     public double getCurrentSalary() {
-        return this.currentSalary;
-    }
+        SalaryHistory latest = this.historyList.get(this.historyList.size() - 1);
 
-    // Cap nhat muc luong hien tai
-    public void setCurrentSalary(double newSalary) {
-        this.currentSalary = newSalary;
+        return latest.getSalaryAfter();
     }
 
     // Lay noi lam viec cua cong nhan
@@ -59,7 +59,9 @@ public class Worker {
 
     // Lay ban sao danh sach lich su luong
     public List<SalaryHistory> getHistoryList() {
-        return new ArrayList<>(this.historyList);
+        List<SalaryHistory> copyHistoryList = new ArrayList<>(this.historyList);
+
+        return copyHistoryList;
     }
 
     // Them ban ghi lich su thay doi luong moi

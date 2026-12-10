@@ -1,5 +1,6 @@
 package repository;
 
+import dto.ExpenseRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import model.Expense;
@@ -13,16 +14,18 @@ public class ExpenseRepository implements IExpenseRepository {
     public ExpenseRepository() {
     }
 
-    // Tang bo dem de sinh ma Id moi khong bi trung khi da xoa
+    // Tu tang Id (khong dung lai Id da xoa), tao Expense tu DTO va luu vao kho
     @Override
-    public int generateNextId() {
-        this.lastId = (this.lastId + 1);
-        return this.lastId;
-    }
+    public void save(ExpenseRequestDTO dto) {
+        Expense expense = null;
 
-    // Them doi tuong Expense moi vao expenseList
-    @Override
-    public void save(Expense expense) {
+        this.lastId = (this.lastId + 1);
+        expense = new Expense(
+                this.lastId,
+                dto.getDate(),
+                dto.getAmount(),
+                dto.getContent()
+        );
         this.expenseList.add(expense);
     }
 
@@ -32,9 +35,17 @@ public class ExpenseRepository implements IExpenseRepository {
         return this.expenseList.removeIf(item -> (item.getId() == expenseId));
     }
 
-    // Tra ve ban sao danh sach toan bo khoan chi phi
+    // Kiem tra expenseList co dang trong khong
+    @Override
+    public boolean isEmpty() {
+        return this.expenseList.isEmpty();
+    }
+
+    // Dung interface List de chua va tra ve ban sao danh sach chi phi
     @Override
     public List<Expense> findAll() {
-        return new ArrayList<>(this.expenseList);
+        List<Expense> copyExpenseList = new ArrayList<>(this.expenseList);
+
+        return copyExpenseList;
     }
 }

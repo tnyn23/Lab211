@@ -27,8 +27,6 @@ public final class Message {
             "Id", "Date", "Amount", "Content"
     );
 
-    public static final String ADD_SUCCESS = "Add an expense successful!";
-    public static final String DELETE_SUCCESS = "Delete an expense successful!";
     public static final String EMPTY_LIST = "No expenses found!";
 
     public static final String EMPTY_INPUT = "Input cannot be empty!";

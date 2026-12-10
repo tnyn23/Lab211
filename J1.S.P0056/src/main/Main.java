@@ -34,10 +34,11 @@ public class Main {
                     // Xu ly chuc nang theo lua chon menu
                     switch (choice) {
                         case Constants.MENU_ADD:
-                            // Nhap thong tin cong nhan moi
+                            // Nhap Code va check trung ngay truoc khi nhap tiep
                             System.out.println(Message.TITLE_ADD_WORKER);
                             System.out.print(Message.ENTER_CODE);
                             dto.setId(Validation.getString(sc.nextLine()));
+                            controller.checkDuplicate(dto.getId());
                             System.out.print(Message.ENTER_NAME);
                             dto.setName(Validation.getString(sc.nextLine()));
                             System.out.print(Message.ENTER_AGE);
@@ -55,10 +56,12 @@ public class Main {
 
                         case Constants.MENU_UP_SALARY:
                         case Constants.MENU_DOWN_SALARY:
-                            // Dung chung luong nhap cho ca tang va giam luong
+                            // Check kho rong va Id ton tai ngay truoc khi nhap Salary
+                            controller.checkEmpty();
                             System.out.println(Message.TITLE_SALARY);
                             System.out.print(Message.ENTER_CODE);
                             dto.setId(Validation.getString(sc.nextLine()));
+                            controller.checkExists(dto.getId());
                             System.out.print(Message.ENTER_SALARY);
                             dto.setSalary(Validation.getPositiveDouble(sc.nextLine()));
 
@@ -74,7 +77,8 @@ public class Main {
                             break;
 
                         case Constants.MENU_DISPLAY:
-                            // Hien thi bang lich su thay doi luong
+                            // Check kho rong truoc khi hien thi bang lich su
+                            controller.checkEmpty();
                             System.out.println(Message.TITLE_DISPLAY);
                             controller.displaySalaryHistory();
                             break;

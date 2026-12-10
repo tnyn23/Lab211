@@ -1,6 +1,5 @@
 package controller;
 
-import constants.Constants;
 import constants.Message;
 import dto.StudentRequestDTO;
 import dto.StudentResponseDTO;
@@ -10,52 +9,57 @@ import view.StudentView;
 
 public class StudentController {
 
-    private final StudentService service = new StudentService();
-    private final StudentView view = new StudentView();
+    private final StudentService studentService = new StudentService();
+    private final StudentView studentView = new StudentView();
 
     // Khoi tao StudentController mac dinh
     public StudentController() {
     }
 
-    // Tao sinh vien, hien thi ket qua 1 lan va tra ve co du moc hoi Y/N chua
-    public boolean createStudent(StudentRequestDTO dto) throws Exception {
-        boolean reachedLimit = this.service.createStudent(dto);
+    // Kiem tra kho rong ngay dau chuc nang
+    public void checkEmpty() throws Exception {
+        this.studentService.checkEmpty();
+    }
 
-        this.view.setMessage(Message.CREATE_SUCCESS);
-        this.view.display();
-        return reachedLimit;
+    // Kiem tra ma Id ton tai ngay sau khi nhap Id
+    public void checkExists(String studentId) throws Exception {
+        this.studentService.checkExists(studentId);
+    }
+
+    // Kiem tra trung Id khac ten ngay sau khi nhap Name o chuc nang Create
+    public void checkIdMatchesName(StudentRequestDTO studentRequest)
+            throws Exception {
+        this.studentService.checkIdMatchesName(studentRequest);
+    }
+
+    // Tao sinh vien va tra ve co du moc so luong de hoi Y/N hay chua
+    public boolean createStudent(StudentRequestDTO studentRequest)
+            throws Exception {
+        return this.studentService.createStudent(studentRequest);
     }
 
     // Tim kiem va sap xep sinh vien theo ten, hien thi bang 1 lan
-    public void findAndSort(StudentRequestDTO dto) throws Exception {
-        List<StudentResponseDTO> resultList = this.service.findAndSort(dto);
+    public void findAndSort(StudentRequestDTO studentRequest) throws Exception {
+        List<StudentResponseDTO> resultList =
+                this.studentService.findAndSort(studentRequest);
 
-        this.view.setHeader(Message.HEADER_FIND_SORT);
-        this.view.setDataList(resultList);
-        this.view.display();
+        this.studentView.setHeader(Message.HEADER_FIND_SORT);
+        this.studentView.setDataList(resultList);
+        this.studentView.display();
     }
 
     // Cap nhat (them course moi) hoac xoa sinh vien theo Id
-    public void updateOrDelete(StudentRequestDTO dto) throws Exception {
-        this.service.updateOrDelete(dto);
-
-        // Chon thong bao phu hop voi thao tac U hoac D
-        if (Constants.ACTION_DELETE.equals(dto.getAction())) {
-            this.view.setMessage(Message.DELETE_SUCCESS);
-        } else {
-            // Hien thi thong bao cap nhat thanh cong khi chon U
-            this.view.setMessage(Message.UPDATE_SUCCESS);
-        }
-
-        this.view.display();
+    public void updateOrDelete(StudentRequestDTO studentRequest)
+            throws Exception {
+        this.studentService.updateOrDelete(studentRequest);
     }
 
     // Tong hop va hien thi bao cao so lan hoc tung mon 1 lan
     public void report() throws Exception {
-        List<StudentResponseDTO> reportList = this.service.getReportList();
+        List<StudentResponseDTO> reportList = this.studentService.getReportList();
 
-        this.view.setHeader(Message.HEADER_REPORT);
-        this.view.setDataList(reportList);
-        this.view.display();
+        this.studentView.setHeader(Message.HEADER_REPORT);
+        this.studentView.setDataList(reportList);
+        this.studentView.display();
     }
 }

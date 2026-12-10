@@ -31,10 +31,6 @@ public final class Message {
             Constants.ROW_FORMAT, "Student Name", "Course", "Total"
     );
 
-    public static final String CREATE_SUCCESS = "Create student course successful!";
-    public static final String UPDATE_SUCCESS = "Update student successful!";
-    public static final String DELETE_SUCCESS = "Delete student successful!";
-
     public static final String EMPTY_INPUT = "Input cannot be empty!";
     public static final String INVALID_RANGE = "Value must be from %d to %d!";
     public static final String INVALID_NUMBER = "Invalid number!";

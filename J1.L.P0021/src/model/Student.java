@@ -1,5 +1,6 @@
 package model;
 
+import constants.CourseType;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,10 +10,16 @@ public class Student {
     private String name = "";
     private final List<StudentCourse> courseList = new ArrayList<>();
 
-    // Khoi tao ho so sinh vien voi ma Id va ten ban dau
-    public Student(String newId, String newName) {
+    // Khoi tao Student va ghi nhan mon hoc dau tien vao courseList
+    public Student(
+            String newId,
+            String newName,
+            String newSemester,
+            CourseType newCourse
+    ) {
         this.id = newId;
         this.name = newName;
+        this.courseList.add(new StudentCourse(newSemester, newCourse));
     }
 
     // Lay ma Id sinh vien
@@ -32,7 +39,9 @@ public class Student {
 
     // Lay ban sao danh sach cac mon hoc da dang ky
     public List<StudentCourse> getCourseList() {
-        return new ArrayList<>(this.courseList);
+        List<StudentCourse> copyCourseList = new ArrayList<>(this.courseList);
+
+        return copyCourseList;
     }
 
     // Them mot mon hoc moi vao ho so sinh vien

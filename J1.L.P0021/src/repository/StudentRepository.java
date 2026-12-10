@@ -1,5 +1,6 @@
 package repository;
 
+import dto.StudentRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,9 +17,16 @@ public class StudentRepository implements IStudentRepository {
     public StudentRepository() {
     }
 
-    // Luu ho so Student vao studentMap
+    // Tao Student tu DTO va luu vao studentMap
     @Override
-    public void save(Student student) {
+    public void save(StudentRequestDTO dto) {
+        Student student = new Student(
+                dto.getId(),
+                dto.getName(),
+                dto.getSemester(),
+                dto.getCourse()
+        );
+
         this.studentMap.put(student.getId(), student);
     }
 
@@ -26,6 +34,12 @@ public class StudentRepository implements IStudentRepository {
     @Override
     public Student findById(String studentId) {
         return this.studentMap.get(studentId);
+    }
+
+    // Kiem tra ma Id da ton tai trong studentMap hay chua
+    @Override
+    public boolean exists(String studentId) {
+        return this.studentMap.containsKey(studentId);
     }
 
     // Xoa Student khoi studentMap theo ma Id
@@ -46,9 +60,11 @@ public class StudentRepository implements IStudentRepository {
         return this.studentMap.size();
     }
 
-    // Tra ve danh sach toan bo Student
+    // Dung interface List de chua va tra ve danh sach Student
     @Override
     public List<Student> findAll() {
-        return new ArrayList<>(this.studentMap.values());
+        List<Student> studentList = new ArrayList<>(this.studentMap.values());
+
+        return studentList;
     }
 }
