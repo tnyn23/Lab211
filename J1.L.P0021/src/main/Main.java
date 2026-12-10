@@ -21,7 +21,7 @@ public class Main {
                 System.out.println(Message.MENU);
                 System.out.print(Message.ENTER_CHOICE);
 
-                // Bat va in thong bao ngoai le ngay tai buoc phat sinh loi
+                // Bat va in thong bao ngoai le tu Validation hoac Service
                 try {
                     int choice = Validation.getInt(
                             sc.nextLine(),
@@ -42,7 +42,6 @@ public class Main {
                                 dto.setId(Validation.getString(sc.nextLine()));
                                 System.out.print(Message.ENTER_NAME);
                                 dto.setName(Validation.getString(sc.nextLine()));
-                                controller.checkIdMatchesName(dto);
                                 System.out.print(Message.ENTER_SEMESTER);
                                 dto.setSemester(Validation.getString(sc.nextLine()));
                                 System.out.print(Message.ENTER_COURSE);
@@ -68,8 +67,7 @@ public class Main {
                             break;
 
                         case Constants.MENU_FIND_SORT:
-                            // Check kho rong ngay truoc khi nhap tu khoa tim kiem
-                            controller.checkEmpty();
+                            // Nhap tu khoa ten va goi controller tim kiem sap xep 1 lan
                             dto = new StudentRequestDTO();
                             System.out.print(Message.ENTER_SEARCH_NAME);
                             dto.setKeyword(Validation.getString(sc.nextLine()));
@@ -77,12 +75,10 @@ public class Main {
                             break;
 
                         case Constants.MENU_UPDATE_DELETE:
-                            // Check kho rong va Id ton tai ngay truoc khi hoi U/D
-                            controller.checkEmpty();
+                            // Nhap Id va lua chon U (them course moi) hoac D (xoa)
                             dto = new StudentRequestDTO();
                             System.out.print(Message.ENTER_ID);
                             dto.setId(Validation.getString(sc.nextLine()));
-                            controller.checkExists(dto.getId());
                             System.out.print(Message.ASK_UPDATE_DELETE);
                             dto.setAction(Validation.getTwoOption(
                                     sc.nextLine(),
@@ -105,8 +101,7 @@ public class Main {
                             break;
 
                         case Constants.MENU_REPORT:
-                            // Check kho rong va hien thi bang bao cao tong hop
-                            controller.checkEmpty();
+                            // Goi controller hien thi bang bao cao tong hop 1 lan
                             controller.report();
                             break;
 

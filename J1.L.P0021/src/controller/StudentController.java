@@ -16,22 +16,6 @@ public class StudentController {
     public StudentController() {
     }
 
-    // Kiem tra kho rong ngay dau chuc nang
-    public void checkEmpty() throws Exception {
-        this.studentService.checkEmpty();
-    }
-
-    // Kiem tra ma Id ton tai ngay sau khi nhap Id
-    public void checkExists(String studentId) throws Exception {
-        this.studentService.checkExists(studentId);
-    }
-
-    // Kiem tra trung Id khac ten ngay sau khi nhap Name o chuc nang Create
-    public void checkIdMatchesName(StudentRequestDTO studentRequest)
-            throws Exception {
-        this.studentService.checkIdMatchesName(studentRequest);
-    }
-
     // Tao sinh vien va tra ve co du moc so luong de hoi Y/N hay chua
     public boolean createStudent(StudentRequestDTO studentRequest)
             throws Exception {

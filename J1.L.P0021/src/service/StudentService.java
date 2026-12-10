@@ -26,42 +26,19 @@ public class StudentService {
         this.studentRepository = new StudentRepository();
     }
 
-    // Bao loi ngay neu kho du lieu dang trong
-    public void checkEmpty() throws Exception {
-        // Kiem tra trang thai rong cua repository
-        if (this.studentRepository.isEmpty()) {
-            throw new Exception(Message.EMPTY_DATABASE);
-        }
-    }
-
-    // Bao loi ngay neu ma Id sinh vien khong ton tai
-    public void checkExists(String studentId) throws Exception {
-        // Kiem tra su ton tai cua ma Id trong repository
-        if (!this.studentRepository.exists(studentId)) {
-            throw new Exception(Message.STUDENT_NOT_FOUND);
-        }
-    }
-
-    // Bao loi ngay sau khi nhap Name neu trung Id nhung lech ten cu
-    public void checkIdMatchesName(StudentRequestDTO dto) throws Exception {
-        Student existing = this.studentRepository.findById(dto.getId());
-
-        // Neu Id da ton tai ma ten khac ho so cu thi chan ngay lap tuc
-        if ((existing != null) && !existing.getName().equalsIgnoreCase(dto.getName())) {
-            throw new Exception(Message.DUPLICATE_ID);
-        }
-    }
-
     // Tao sinh vien hoac them mon moi, tra ve true khi du moc hoi Y/N
     public boolean createStudent(StudentRequestDTO dto) throws Exception {
         Student student = this.studentRepository.findById(dto.getId());
 
-        // Day DTO sang Repo tao moi neu chua co, nguoc lai them mon vao ho so cu
+        // Day DTO sang Repo tao moi neu chua co, nguoc lai kiem tra trung va them mon
         if (student == null) {
             this.studentRepository.save(dto);
         } else {
-            // Kiem tra khong trung ten va khong trung cap (Semester, Course)
-            this.checkIdMatchesName(dto);
+            // Bao loi neu trung Id nhung nhap ten khac ho so cu
+            if (!student.getName().equalsIgnoreCase(dto.getName())) {
+                throw new Exception(Message.DUPLICATE_ID);
+            }
+
             this.checkDuplicateCourse(student, dto);
             student.addCourse(new StudentCourse(dto.getSemester(), dto.getCourse()));
         }
@@ -73,7 +50,11 @@ public class StudentService {
     public void updateOrDelete(StudentRequestDTO dto) throws Exception {
         Student student = null;
 
-        this.checkEmpty();
+        // Bao loi neu kho du lieu dang trong
+        if (this.studentRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
+        }
+
         student = this.studentRepository.findById(dto.getId());
 
         // Bao loi neu khong tim thay sinh vien theo Id
@@ -99,7 +80,10 @@ public class StudentService {
         List<StudentResponseDTO> resultList = new ArrayList<>();
         String searchKey = dto.getKeyword().toLowerCase(Locale.ROOT);
 
-        this.checkEmpty();
+        // Bao loi neu kho du lieu dang trong
+        if (this.studentRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
+        }
 
         // Loc cac sinh vien co ten chua tu khoa tim kiem
         for (Student item : this.studentRepository.findAll()) {
@@ -140,7 +124,10 @@ public class StudentService {
     public List<StudentResponseDTO> getReportList() throws Exception {
         List<StudentResponseDTO> resultList = new ArrayList<>();
 
-        this.checkEmpty();
+        // Bao loi neu kho du lieu dang trong
+        if (this.studentRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
+        }
 
         // Dem so lan hoc moi CourseType tren tung sinh vien bang EnumMap
         for (Student student : this.studentRepository.findAll()) {

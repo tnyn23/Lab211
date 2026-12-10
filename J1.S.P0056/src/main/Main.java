@@ -38,7 +38,6 @@ public class Main {
                             System.out.println(Message.TITLE_ADD_WORKER);
                             System.out.print(Message.ENTER_CODE);
                             dto.setId(Validation.getString(sc.nextLine()));
-                            controller.checkDuplicate(dto.getId());
                             System.out.print(Message.ENTER_NAME);
                             dto.setName(Validation.getString(sc.nextLine()));
                             System.out.print(Message.ENTER_AGE);
@@ -57,11 +56,9 @@ public class Main {
                         case Constants.MENU_UP_SALARY:
                         case Constants.MENU_DOWN_SALARY:
                             // Check kho rong va Id ton tai ngay truoc khi nhap Salary
-                            controller.checkEmpty();
                             System.out.println(Message.TITLE_SALARY);
                             System.out.print(Message.ENTER_CODE);
                             dto.setId(Validation.getString(sc.nextLine()));
-                            controller.checkExists(dto.getId());
                             System.out.print(Message.ENTER_SALARY);
                             dto.setSalary(Validation.getPositiveDouble(sc.nextLine()));
 
@@ -78,7 +75,6 @@ public class Main {
 
                         case Constants.MENU_DISPLAY:
                             // Check kho rong truoc khi hien thi bang lich su
-                            controller.checkEmpty();
                             System.out.println(Message.TITLE_DISPLAY);
                             controller.displaySalaryHistory();
                             break;

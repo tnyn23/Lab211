@@ -19,24 +19,20 @@ public class ExpenseService {
         this.expenseRepository = new ExpenseRepository();
     }
 
-    // Bao loi ngay neu kho chi phi dang trong
-    public void checkEmpty() throws Exception {
-        // Kiem tra trang thai rong cua repository
-        if (this.expenseRepository.isEmpty()) {
-            throw new Exception(Message.EMPTY_LIST);
-        }
-    }
-
     // Day DTO sang repository xu ly sinh Id va luu khoan chi phi moi
     public void addExpense(ExpenseRequestDTO dto) {
         this.expenseRepository.save(dto);
     }
 
-    // Xoa khoan chi phi theo Id hoac bao loi neu khong ton tai
+    // Xoa khoan chi phi theo Id hoac bao loi neu kho rong / khong ton tai
     public void deleteExpense(ExpenseRequestDTO dto) throws Exception {
         boolean isDeleted = false;
 
-        this.checkEmpty();
+        // Bao loi neu danh sach chi phi dang trong
+        if (this.expenseRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_LIST);
+        }
+
         isDeleted = this.expenseRepository.deleteById(dto.getId());
 
         // Bao loi neu khong tim thay Id can xoa trong danh sach
@@ -46,9 +42,16 @@ public class ExpenseService {
     }
 
     // Chuyen danh sach Expense trong kho sang ResponseDTO
-    public List<ExpenseResponseDTO> getExpenseList() {
+    public List<ExpenseResponseDTO> getExpenseList() throws Exception {
         List<ExpenseResponseDTO> resultList = new ArrayList<>();
-        List<Expense> storedList = this.expenseRepository.findAll();
+        List<Expense> storedList = null;
+
+        // Bao loi neu danh sach chi phi dang trong
+        if (this.expenseRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_LIST);
+        }
+
+        storedList = this.expenseRepository.findAll();
 
         // Map tung doi tuong Expense sang ExpenseResponseDTO
         for (Expense item : storedList) {

@@ -10,10 +10,11 @@ public class Worker {
     private final String id;
     private final String name;
     private final int age;
+    private double salary = 0.0;
     private final String workLocation;
     private final List<SalaryHistory> historyList = new ArrayList<>();
 
-    // Khoi tao Worker va ghi nhan muc luong khoi diem vao historyList
+    // Khoi tao Worker va ghi nhan muc luong START vao historyList
     public Worker(
             String newId,
             String newName,
@@ -24,9 +25,10 @@ public class Worker {
         this.id = newId;
         this.name = newName;
         this.age = newAge;
+        this.salary = newSalary;
         this.workLocation = newLocation;
         this.historyList.add(
-                new SalaryHistory(newSalary, SalaryStatus.UP, LocalDate.now())
+                new SalaryHistory(newSalary, SalaryStatus.START, LocalDate.now())
         );
     }
 
@@ -45,11 +47,14 @@ public class Worker {
         return this.age;
     }
 
-    // Lay muc luong hien tai tu ban ghi moi nhat o cuoi historyList
-    public double getCurrentSalary() {
-        SalaryHistory latest = this.historyList.get(this.historyList.size() - 1);
+    // Lay muc luong cua cong nhan
+    public double getSalary() {
+        return this.salary;
+    }
 
-        return latest.getSalaryAfter();
+    // Cap nhat muc luong cua cong nhan
+    public void setSalary(double newSalary) {
+        this.salary = newSalary;
     }
 
     // Lay noi lam viec cua cong nhan

@@ -23,33 +23,13 @@ public class WorkerService {
         this.workerRepository = new WorkerRepository();
     }
 
-    // Bao loi ngay neu kho du lieu dang trong
-    public void checkEmpty() throws Exception {
-        // Kiem tra kho rong truoc khi thao tac
-        if (this.workerRepository.isEmpty()) {
-            throw new Exception(Message.EMPTY_DATABASE);
-        }
-    }
-
-    // Bao loi ngay neu ma Id da ton tai
-    public void checkDuplicate(String id) throws Exception {
-        // Kiem tra trung ma Id trong kho
-        if (this.workerRepository.exists(id)) {
-            throw new Exception(Message.DUPLICATE);
-        }
-    }
-
-    // Bao loi ngay neu ma Id khong ton tai
-    public void checkExists(String id) throws Exception {
-        // Kiem tra su ton tai cua ma Id trong kho
-        if (!this.workerRepository.exists(id)) {
-            throw new Exception(Message.WORKER_NULL);
-        }
-    }
-
     // Kiem tra trung ma va day DTO sang repository xu ly
     public void addWorker(WorkerRequestDTO dto) throws Exception {
-        this.checkDuplicate(dto.getId());
+        // Bao loi neu ma Id da ton tai trong kho
+        if (this.workerRepository.exists(dto.getId())) {
+            throw new Exception(Message.DUPLICATE);
+        }
+
         this.workerRepository.save(dto);
     }
 
@@ -58,7 +38,11 @@ public class WorkerService {
         Worker worker = null;
         double newSalary = 0.0;
 
-        this.checkEmpty();
+        // Bao loi neu kho du lieu dang trong
+        if (this.workerRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
+        }
+
         worker = this.workerRepository.findById(dto.getId());
 
         // Bao loi neu khong tim thay nhan vien theo Id
@@ -68,10 +52,10 @@ public class WorkerService {
 
         // Tinh luong moi dua theo trang thai UP hoac DOWN
         if (dto.getStatus() == SalaryStatus.UP) {
-            newSalary = (worker.getCurrentSalary() + dto.getSalary());
+            newSalary = (worker.getSalary() + dto.getSalary());
         } else {
-            // Tru luong hien tai khi o che do giam luong
-            newSalary = (worker.getCurrentSalary() - dto.getSalary());
+            // Tru luong khi o che do giam luong
+            newSalary = (worker.getSalary() - dto.getSalary());
 
             // Bao loi neu luong sau khi giam nho hon hoac bang 0
             if (newSalary <= Constants.MIN_SALARY) {
@@ -79,15 +63,23 @@ public class WorkerService {
             }
         }
 
+        worker.setSalary(newSalary);
         worker.addHistory(
                 new SalaryHistory(newSalary, dto.getStatus(), LocalDate.now())
         );
     }
 
     // Chuyen toan bo lich su luong sang danh sach ResponseDTO
-    public List<SalaryHistoryResponseDTO> getSalaryHistory() {
+    public List<SalaryHistoryResponseDTO> getSalaryHistory() throws Exception {
         List<SalaryHistoryResponseDTO> resultList = new ArrayList<>();
-        List<Worker> workerList = this.workerRepository.findAll();
+        List<Worker> workerList = null;
+
+        // Bao loi neu kho du lieu dang trong
+        if (this.workerRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
+        }
+
+        workerList = this.workerRepository.findAll();
 
         // Duyet tung Worker theo thu tu Id tang dan tu TreeMap
         for (Worker worker : workerList) {

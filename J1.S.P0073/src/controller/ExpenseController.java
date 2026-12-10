@@ -15,18 +15,13 @@ public class ExpenseController {
     public ExpenseController() {
     }
 
-    // Kiem tra kho rong ngay dau chuc nang
-    public void checkEmpty() throws Exception {
-        this.expenseService.checkEmpty();
-    }
-
     // Them khoan chi phi moi
     public void addExpense(ExpenseRequestDTO expenseRequest) {
         this.expenseService.addExpense(expenseRequest);
     }
 
     // Hien thi danh sach chi phi va tong tien qua View 1 lan
-    public void displayExpenses() {
+    public void displayExpenses() throws Exception {
         List<ExpenseResponseDTO> expenseList =
                 this.expenseService.getExpenseList();
         double totalAmount = this.expenseService.calculateTotal(expenseList);

@@ -15,21 +15,6 @@ public class WorkerController {
     public WorkerController() {
     }
 
-    // Kiem tra kho rong ngay dau chuc nang
-    public void checkEmpty() throws Exception {
-        this.workerService.checkEmpty();
-    }
-
-    // Kiem tra trung ma Id ngay sau khi nhap Code
-    public void checkDuplicate(String workerId) throws Exception {
-        this.workerService.checkDuplicate(workerId);
-    }
-
-    // Kiem tra ma Id ton tai ngay sau khi nhap Code
-    public void checkExists(String workerId) throws Exception {
-        this.workerService.checkExists(workerId);
-    }
-
     // Them nhan vien moi
     public void addWorker(WorkerRequestDTO workerRequest) throws Exception {
         this.workerService.addWorker(workerRequest);
@@ -41,9 +26,9 @@ public class WorkerController {
     }
 
     // Lay lich su luong va day sang View render 1 lan
-    public void displaySalaryHistory() {
-        List<SalaryHistoryResponseDTO> historyList =
-                this.workerService.getSalaryHistory();
+    public void displaySalaryHistory() throws Exception {
+        List<SalaryHistoryResponseDTO> historyList
+                = this.workerService.getSalaryHistory();
 
         this.workerView.setDataList(historyList);
         this.workerView.display();
