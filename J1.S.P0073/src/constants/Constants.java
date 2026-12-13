@@ -9,7 +9,10 @@ public final class Constants {
 
     public static final int MIN_ID = 1;
     public static final double MIN_AMOUNT = 0.0;
+    public static final int EXPECTED_COLUMNS = 3;
+    public static final int SPLIT_LIMIT = -1;
 
+    public static final String FILE_DELIMITER = ",";
     public static final String DATE_PARSE_PATTERN = "dd-MM-uuuu";
     public static final String DATE_DISPLAY_PATTERN = "dd-MMM-yyyy";
     public static final String ROW_FORMAT = "%-6d %-14s %-14.2f %s";

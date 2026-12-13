@@ -8,6 +8,7 @@ public class ExpenseRequestDTO {
     private LocalDate date = LocalDate.now();
     private double amount = 0.0;
     private String content = "";
+    private String filePath = "";
 
     // Khoi tao ExpenseRequestDTO rong
     public ExpenseRequestDTO() {
@@ -51,5 +52,15 @@ public class ExpenseRequestDTO {
     // Gan noi dung chi tieu
     public void setContent(String newContent) {
         this.content = newContent;
+    }
+
+    // Lay duong dan file du lieu
+    public String getFilePath() {
+        return this.filePath;
+    }
+
+    // Gan duong dan file du lieu
+    public void setFilePath(String newFilePath) {
+        this.filePath = newFilePath;
     }
 }

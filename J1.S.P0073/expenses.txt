@@ -1,0 +1,13 @@
+11-04-2026, 150.5, Tien an trua
+29-02-2024, 320, Mua sach Java nam nhuan
+15-05-2026, 200, Dong tien dien
+
+12-04-2026, 100
+12-04-2026, 100, Mua but, Cot thua
+30-02-2026, 100, Sai ngay lich khong ton tai
+2026-04-11, 100, Sai dinh dang ngay
+   , 100, Bo trong cot ngay
+16-05-2026, -50, So tien bi am
+16-05-2026, 0, So tien bang khong
+16-05-2026, abc, So tien nhap chu
+16-05-2026, 120,    

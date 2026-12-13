@@ -15,8 +15,8 @@ public class ExpenseController {
     public ExpenseController() {
     }
 
-    // Them khoan chi phi moi
-    public void addExpense(ExpenseRequestDTO expenseRequest) {
+    // Them danh sach chi phi doc tu file
+    public void addExpense(ExpenseRequestDTO expenseRequest) throws Exception {
         this.expenseService.addExpense(expenseRequest);
     }
 

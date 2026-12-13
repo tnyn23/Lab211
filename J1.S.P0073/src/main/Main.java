@@ -33,14 +33,10 @@ public class Main {
                     // Xu ly chuc nang tuong ung voi lua chon menu
                     switch (choice) {
                         case Constants.MENU_ADD:
-                            // Nhap ngay, so tien va noi dung khoan chi phi moi
+                            // Nhap duong dan file va goi controller doc chi phi 1 lan
                             System.out.println(Message.TITLE_ADD);
-                            System.out.print(Message.ENTER_DATE);
-                            dto.setDate(Validation.getStrictDate(sc.nextLine()));
-                            System.out.print(Message.ENTER_AMOUNT);
-                            dto.setAmount(Validation.getPositiveDouble(sc.nextLine()));
-                            System.out.print(Message.ENTER_CONTENT);
-                            dto.setContent(Validation.getString(sc.nextLine()));
+                            System.out.print(Message.ENTER_FILE_PATH);
+                            dto.setFilePath(Validation.getString(sc.nextLine()));
                             controller.addExpense(dto);
                             break;
 
