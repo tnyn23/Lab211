@@ -3,6 +3,7 @@ package dto;
 import constants.Constants;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class ExpenseResponseDTO {
 
@@ -33,7 +34,7 @@ public class ExpenseResponseDTO {
     @Override
     public String toString() {
         String formattedDate = this.date.format(
-                DateTimeFormatter.ofPattern(Constants.DATE_DISPLAY_PATTERN)
+                DateTimeFormatter.ofPattern(Constants.DATE_DISPLAY_PATTERN, Locale.ENGLISH)
         );
 
         return String.format(

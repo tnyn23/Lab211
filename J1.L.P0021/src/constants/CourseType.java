@@ -20,18 +20,17 @@ public enum CourseType {
 
     // Chuyen chuoi nguoi dung nhap thanh CourseType khong phan biet hoa thuong
     public static CourseType fromInput(String input) throws Exception {
-        // So khop voi mon Java
-        if ("JAVA".equalsIgnoreCase(input)) {
-            return CourseType.JAVA;
+        // Duyet qua danh sach mon hoc de so khop theo ten hien thi
+        for (CourseType item : CourseType.values()) {
+
+            // Tra ve hang so mon hoc khi khop ten khong phan biet hoa thuong
+            if (item.displayName.equalsIgnoreCase(input)) {
+                return item;
+            }
         }
 
-        // So khop voi mon .Net
-        if (".NET".equalsIgnoreCase(input)) {
-            return CourseType.DOT_NET;
-        }
-
-        // Chap nhan ca hai cach go C/C++ hoac C++
-        if ("C/C++".equalsIgnoreCase(input) || "C++".equalsIgnoreCase(input)) {
+        // Chap nhan them cach go tat C++ cho mon C/C++
+        if (Constants.COURSE_CPP_ALIAS.equalsIgnoreCase(input)) {
             return CourseType.C_CPP;
         }
 

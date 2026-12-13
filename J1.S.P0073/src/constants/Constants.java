@@ -11,7 +11,7 @@ public final class Constants {
     public static final double MIN_AMOUNT = 0.0;
 
     public static final String DATE_PARSE_PATTERN = "dd-MM-uuuu";
-    public static final String DATE_DISPLAY_PATTERN = "dd-MM-yyyy";
+    public static final String DATE_DISPLAY_PATTERN = "dd-MMM-yyyy";
     public static final String ROW_FORMAT = "%-6d %-14s %-14.2f %s";
     public static final String TOTAL_FORMAT = "Total: %.2f";
 

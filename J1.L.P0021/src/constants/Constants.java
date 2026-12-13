@@ -15,6 +15,7 @@ public final class Constants {
     public static final String ACTION_DELETE = "D";
     public static final String OPTION_YES = "Y";
     public static final String OPTION_NO = "N";
+    public static final String COURSE_CPP_ALIAS = "C++";
 
     public static final String ROW_FORMAT = "%-18s | %-10s | %s";
 
