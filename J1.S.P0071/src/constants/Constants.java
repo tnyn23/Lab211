@@ -10,6 +10,15 @@ public final class Constants {
     public static final int MIN_ID = 1;
     public static final int MIN_TYPE_ID = 1;
     public static final int MAX_TYPE_ID = 4;
+    public static final int TYPE_CODE_ID = 1;
+    public static final int TYPE_TEST_ID = 2;
+    public static final int TYPE_DESIGN_ID = 3;
+    public static final int TYPE_REVIEW_ID = 4;
+
+    public static final String TASK_TYPE_CODE = "Code";
+    public static final String TASK_TYPE_TEST = "Test";
+    public static final String TASK_TYPE_DESIGN = "Design";
+    public static final String TASK_TYPE_REVIEW = "Review";
 
     public static final double MIN_TIME = 8.0;
     public static final double MAX_TIME = 17.5;

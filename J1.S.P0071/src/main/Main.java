@@ -2,7 +2,6 @@ package main;
 
 import constants.Constants;
 import constants.Message;
-import constants.TaskType;
 import controller.TaskController;
 import dto.TaskRequestDTO;
 import java.util.Scanner;
@@ -30,7 +29,6 @@ public class Main {
                             Constants.MENU_EXIT
                     );
                     TaskRequestDTO dto = new TaskRequestDTO();
-                    int typeId = 0;
 
                     // Xu ly chuc nang tuong ung voi lua chon menu
                     switch (choice) {
@@ -40,12 +38,7 @@ public class Main {
                             System.out.print(Message.ENTER_NAME);
                             dto.setRequirementName(Validation.getString(sc.nextLine()));
                             System.out.print(Message.ENTER_TYPE);
-                            typeId = Validation.getInt(
-                                    sc.nextLine(),
-                                    Constants.MIN_TYPE_ID,
-                                    Constants.MAX_TYPE_ID
-                            );
-                            dto.setTaskType(TaskType.fromId(typeId));
+                            dto.setTaskType(Validation.getTaskType(sc.nextLine()));
                             System.out.print(Message.ENTER_DATE);
                             dto.setDate(Validation.getStrictDate(sc.nextLine()));
                             System.out.print(Message.ENTER_FROM);

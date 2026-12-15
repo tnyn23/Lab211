@@ -1,6 +1,8 @@
 package service;
 
+import constants.Constants;
 import constants.Message;
+import constants.TaskType;
 import dto.TaskRequestDTO;
 import dto.TaskResponseDTO;
 import java.util.ArrayList;
@@ -19,10 +21,8 @@ public class TaskService {
         this.taskRepository = new TaskRepository();
     }
 
-    // Kiem tra thu tu gio, trung lich va luu cong viec moi
+    // Kiem tra thu tu gio, trung lich va day DTO sang Repository tao moi
     public void addTask(TaskRequestDTO dto) throws Exception {
-        int nextId = 0;
-
         // Bao loi neu gio bat dau lon hon hoac bang gio ket thuc
         if (dto.getPlanFrom() >= dto.getPlanTo()) {
             throw new Exception(Message.INVALID_TIME_ORDER);
@@ -33,27 +33,22 @@ public class TaskService {
             throw new Exception(Message.OVERLAP_TASK);
         }
 
-        nextId = this.taskRepository.generateNextId();
-        this.taskRepository.save(new Task(
-                nextId,
-                dto.getRequirementName(),
-                dto.getTaskType(),
-                dto.getDate(),
-                dto.getPlanFrom(),
-                dto.getPlanTo(),
-                dto.getAssignee(),
-                dto.getReviewer()
-        ));
+        this.taskRepository.save(dto);
     }
 
-    // Xoa cong viec theo Id hoac bao loi neu khong ton tai
+    // Kiem tra ton tai qua Repository va xoa cong viec theo Id
     public void deleteTask(TaskRequestDTO dto) throws Exception {
-        boolean isDeleted = this.taskRepository.deleteById(dto.getId());
+        // Bao loi neu kho cong viec dang trong
+        if (this.taskRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_LIST);
+        }
 
-        // Bao loi neu khong tim thay Id can xoa
-        if (!isDeleted) {
+        // Bao loi neu khong tim thay Id can xoa trong kho
+        if (!this.taskRepository.existsById(dto.getId())) {
             throw new Exception(Message.TASK_NOT_FOUND);
         }
+
+        this.taskRepository.deleteById(dto.getId());
     }
 
     // Tinh thoi luong (planTo - planFrom) va chuyen sang ResponseDTO
@@ -68,7 +63,7 @@ public class TaskService {
             resultList.add(new TaskResponseDTO(
                     item.getId(),
                     item.getRequirementName(),
-                    item.getTaskType().getTypeName(),
+                    this.formatTaskType(item.getTaskType()),
                     item.getDate(),
                     duration,
                     item.getAssignee(),
@@ -77,6 +72,27 @@ public class TaskService {
         }
 
         return resultList;
+    }
+
+    // Chuyen hang so TaskType sang ten loai cong viec chuan de hien thi
+    private String formatTaskType(TaskType taskType) {
+        // Anh xa tung gia tri enum TaskType ve chuoi hien thi tu Constants
+        switch (taskType) {
+            case CODE:
+                return Constants.TASK_TYPE_CODE;
+
+            case TEST:
+                return Constants.TASK_TYPE_TEST;
+
+            case DESIGN:
+                return Constants.TASK_TYPE_DESIGN;
+
+            case REVIEW:
+                return Constants.TASK_TYPE_REVIEW;
+
+            default:
+                return "";
+        }
     }
 
     // Kiem tra trung lich cung Assignee trong cung ngay

@@ -1,5 +1,6 @@
 package repository;
 
+import dto.TaskRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import model.Task;
@@ -13,28 +14,61 @@ public class TaskRepository implements ITaskRepository {
     public TaskRepository() {
     }
 
-    // Tang bo dem de sinh ma Id moi khong bi trung khi da xoa
+    // Tao Task voi Id tu tang tu DTO va luu vao taskList
     @Override
-    public int generateNextId() {
-        this.lastId = (this.lastId + 1);
-        return this.lastId;
+    public void save(TaskRequestDTO dto) {
+        int nextId = this.generateNextId();
+        Task task = new Task(
+                nextId,
+                dto.getRequirementName(),
+                dto.getTaskType(),
+                dto.getDate(),
+                dto.getPlanFrom(),
+                dto.getPlanTo(),
+                dto.getAssignee(),
+                dto.getReviewer()
+        );
+
+        this.taskList.add(task);
     }
 
-    // Them doi tuong Task moi vao taskList
+    // Kiem tra ma Id cong viec da ton tai trong taskList hay chua
     @Override
-    public void save(Task task) {
-        this.taskList.add(task);
+    public boolean existsById(int taskId) {
+        // Duyet danh sach cong viec de tim phan tu khop Id
+        for (Task item : this.taskList) {
+
+            // Tra ve true ngay khi tim thay Id trung khop
+            if (item.getId() == taskId) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Xoa cong viec co ma Id trung khop
     @Override
-    public boolean deleteById(int taskId) {
-        return this.taskList.removeIf(item -> (item.getId() == taskId));
+    public void deleteById(int taskId) {
+        this.taskList.removeIf(item -> (item.getId() == taskId));
+    }
+
+    // Kiem tra kho taskList co dang rong khong
+    @Override
+    public boolean isEmpty() {
+        return this.taskList.isEmpty();
     }
 
     // Tra ve ban sao danh sach toan bo cong viec
     @Override
     public List<Task> findAll() {
         return new ArrayList<>(this.taskList);
+    }
+
+    // Tang bo dem de sinh ma Id moi khong bi trung khi da xoa
+    private int generateNextId() {
+        this.lastId = (this.lastId + 1);
+
+        return this.lastId;
     }
 }

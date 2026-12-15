@@ -1,18 +1,22 @@
 package repository;
 
+import dto.TaskRequestDTO;
 import java.util.List;
 import model.Task;
 
 public interface ITaskRepository {
 
-    // Sinh ma Id tu tang duy nhat khong tai su dung
-    int generateNextId();
+    // Tao Task tu DTO va luu vao kho du lieu
+    void save(TaskRequestDTO dto);
 
-    // Luu cong viec moi vao kho du lieu
-    void save(Task task);
+    // Kiem tra ma Id cong viec da ton tai trong kho hay chua
+    boolean existsById(int taskId);
 
     // Xoa cong viec theo ma Id
-    boolean deleteById(int taskId);
+    void deleteById(int taskId);
+
+    // Kiem tra kho du lieu co dang trong khong
+    boolean isEmpty();
 
     // Lay danh sach toan bo cong viec
     List<Task> findAll();

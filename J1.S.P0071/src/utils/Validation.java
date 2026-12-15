@@ -2,6 +2,7 @@ package utils;
 
 import constants.Constants;
 import constants.Message;
+import constants.TaskType;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -41,6 +42,33 @@ public final class Validation {
         } catch (NumberFormatException e) {
             // Bao loi khi nhap chu thay vi so nguyen
             throw new Exception(Message.INVALID_NUMBER);
+        }
+    }
+
+    // Kiem tra ma loai cong viec [1, 4] va anh xa sang enum TaskType
+    public static TaskType getTaskType(String input) throws Exception {
+        int typeId = Validation.getInt(
+                input,
+                Constants.MIN_TYPE_ID,
+                Constants.MAX_TYPE_ID
+        );
+
+        // Chuyen ma so sang hang so TaskType tuong ung
+        switch (typeId) {
+            case Constants.TYPE_CODE_ID:
+                return TaskType.CODE;
+
+            case Constants.TYPE_TEST_ID:
+                return TaskType.TEST;
+
+            case Constants.TYPE_DESIGN_ID:
+                return TaskType.DESIGN;
+
+            case Constants.TYPE_REVIEW_ID:
+                return TaskType.REVIEW;
+
+            default:
+                return TaskType.CODE;
         }
     }
 
