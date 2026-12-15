@@ -31,6 +31,7 @@ public class Main {
                     StudentRequestDTO dto = null;
                     boolean shouldAsk = false;
                     String confirm = "";
+                    String action = "";
 
                     // Dieu huong chuc nang theo lua chon menu
                     switch (choice) {
@@ -75,29 +76,31 @@ public class Main {
                             break;
 
                         case Constants.MENU_UPDATE_DELETE:
-                            // Nhap Id va lua chon U (them course moi) hoac D (xoa)
+                            // Nhap Id va lua chon U (cap nhat) hoac D (xoa)
                             dto = new StudentRequestDTO();
                             System.out.print(Message.ENTER_ID);
                             dto.setId(Validation.getString(sc.nextLine()));
                             System.out.print(Message.ASK_UPDATE_DELETE);
-                            dto.setAction(Validation.getTwoOption(
+                            action = Validation.getTwoOption(
                                     sc.nextLine(),
                                     Constants.ACTION_UPDATE,
                                     Constants.ACTION_DELETE,
                                     Message.INVALID_UD
-                            ));
+                            );
 
-                            // Chi nhap ten va mon moi khi nguoi dung chon Update (U)
-                            if (Constants.ACTION_UPDATE.equals(dto.getAction())) {
+                            // Goi rieng tung workflow update hoac delete trong Controller
+                            if (Constants.ACTION_UPDATE.equals(action)) {
                                 System.out.print(Message.ENTER_NAME);
                                 dto.setName(Validation.getString(sc.nextLine()));
                                 System.out.print(Message.ENTER_SEMESTER);
                                 dto.setSemester(Validation.getString(sc.nextLine()));
                                 System.out.print(Message.ENTER_COURSE);
                                 dto.setCourse(Validation.getCourse(sc.nextLine()));
+                                controller.updateStudent(dto);
+                            } else {
+                                // Thuc hien xoa sinh vien theo Id da nhap
+                                controller.deleteStudent(dto);
                             }
-
-                            controller.updateOrDelete(dto);
                             break;
 
                         case Constants.MENU_REPORT:

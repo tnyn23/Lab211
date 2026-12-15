@@ -32,10 +32,16 @@ public class StudentController {
         this.studentView.display();
     }
 
-    // Cap nhat (them course moi) hoac xoa sinh vien theo Id
-    public void updateOrDelete(StudentRequestDTO studentRequest)
+    // Cap nhat ten va them mon hoc moi cho sinh vien theo Id
+    public void updateStudent(StudentRequestDTO studentRequest)
             throws Exception {
-        this.studentService.updateOrDelete(studentRequest);
+        this.studentService.updateStudent(studentRequest);
+    }
+
+    // Xoa sinh vien theo ma Id
+    public void deleteStudent(StudentRequestDTO studentRequest)
+            throws Exception {
+        this.studentService.deleteStudent(studentRequest);
     }
 
     // Tong hop va hien thi bao cao so lan hoc tung mon 1 lan

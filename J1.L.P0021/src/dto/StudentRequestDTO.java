@@ -8,7 +8,6 @@ public class StudentRequestDTO {
     private String name = "";
     private String semester = "";
     private CourseType course = CourseType.JAVA;
-    private String action = "";
     private String keyword = "";
 
     // Khoi tao StudentRequestDTO rong
@@ -53,16 +52,6 @@ public class StudentRequestDTO {
     // Gan mon hoc
     public void setCourse(CourseType newCourse) {
         this.course = newCourse;
-    }
-
-    // Lay thao tac U (Update) hoac D (Delete)
-    public String getAction() {
-        return this.action;
-    }
-
-    // Gan thao tac U (Update) hoac D (Delete)
-    public void setAction(String newAction) {
-        this.action = newAction;
     }
 
     // Lay tu khoa tim kiem ten sinh vien

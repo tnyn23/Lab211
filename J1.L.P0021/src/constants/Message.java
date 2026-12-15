@@ -40,8 +40,7 @@ public final class Message {
     public static final String INVALID_UD = "Please enter U or D!";
     public static final String EMPTY_DATABASE = "Database is empty!";
     public static final String STUDENT_NOT_FOUND = "Student does not exist!";
-    public static final String DUPLICATE_ID =
-            "Student Id already exists with a different name!";
+    public static final String DUPLICATE_ID = "Student Id already exists!";
     public static final String DUPLICATE_COURSE =
             "Student already registered this course in this semester!";
 }

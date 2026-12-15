@@ -36,6 +36,12 @@ public class StudentRepository implements IStudentRepository {
         return this.studentMap.get(studentId);
     }
 
+    // Kiem tra ma Id sinh vien da ton tai trong studentMap hay chua
+    @Override
+    public boolean existsById(String studentId) {
+        return this.studentMap.containsKey(studentId);
+    }
+
     // Xoa Student khoi studentMap theo ma Id
     @Override
     public void deleteById(String studentId) {

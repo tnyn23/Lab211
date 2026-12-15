@@ -1,5 +1,6 @@
 package utils;
 
+import constants.Constants;
 import constants.CourseType;
 import constants.Message;
 import java.util.Locale;
@@ -41,11 +42,27 @@ public final class Validation {
         }
     }
 
-    // Kiem tra ten mon hoc hop le (Java, .Net, C/C++)
+    // Kiem tra ten mon hoc hop le (Java, .Net, C/C++) va chuyen sang CourseType
     public static CourseType getCourse(String input) throws Exception {
         String trimmed = Validation.getString(input);
 
-        return CourseType.fromInput(trimmed);
+        // Anh xa chuoi mon hoc khong phan biet hoa thuong sang enum CourseType
+        if (Constants.COURSE_JAVA.equalsIgnoreCase(trimmed)) {
+            return CourseType.JAVA;
+        }
+
+        // Kiem tra mon .Net
+        if (Constants.COURSE_DOT_NET.equalsIgnoreCase(trimmed)) {
+            return CourseType.DOT_NET;
+        }
+
+        // Chap nhan ca C/C++ va cach go tat C++
+        if (Constants.COURSE_CPP.equalsIgnoreCase(trimmed)
+                || Constants.COURSE_CPP_ALIAS.equalsIgnoreCase(trimmed)) {
+            return CourseType.C_CPP;
+        }
+
+        throw new Exception(Message.INVALID_COURSE);
     }
 
     // Dung chung cho kiem tra lua chon 2 ky tu nhu Y/N hoac U/D

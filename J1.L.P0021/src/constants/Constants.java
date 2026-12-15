@@ -9,12 +9,15 @@ public final class Constants {
     public static final int MENU_EXIT = 5;
 
     // De bai yeu cau 10 (khi demo tren lop co the doi thanh 2 de test nhanh)
-    public static final int MIN_CREATE_COUNT = 10;
+    public static final int MIN_CREATE_COUNT = 2;
 
     public static final String ACTION_UPDATE = "U";
     public static final String ACTION_DELETE = "D";
     public static final String OPTION_YES = "Y";
     public static final String OPTION_NO = "N";
+    public static final String COURSE_JAVA = "Java";
+    public static final String COURSE_DOT_NET = ".Net";
+    public static final String COURSE_CPP = "C/C++";
     public static final String COURSE_CPP_ALIAS = "C++";
 
     public static final String ROW_FORMAT = "%-18s | %-10s | %s";

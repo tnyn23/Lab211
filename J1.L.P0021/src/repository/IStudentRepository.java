@@ -12,6 +12,9 @@ public interface IStudentRepository {
     // Tim sinh vien theo ma Id khong phan biet hoa thuong
     Student findById(String studentId);
 
+    // Kiem tra ma Id sinh vien da ton tai trong kho hay chua
+    boolean existsById(String studentId);
+
     // Xoa sinh vien theo ma Id
     void deleteById(String studentId);
 

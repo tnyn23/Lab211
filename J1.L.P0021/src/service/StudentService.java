@@ -26,28 +26,20 @@ public class StudentService {
         this.studentRepository = new StudentRepository();
     }
 
-    // Tao sinh vien hoac them mon moi, tra ve true khi du moc hoi Y/N
+    // Kiem tra ton tai qua Repository va chi tao moi sinh vien
     public boolean createStudent(StudentRequestDTO dto) throws Exception {
-        Student student = this.studentRepository.findById(dto.getId());
-
-        // Day DTO sang Repo tao moi neu chua co, nguoc lai kiem tra trung va them mon
-        if (student == null) {
-            this.studentRepository.save(dto);
-        } else {
-            // Bao loi neu trung Id nhung nhap ten khac ho so cu
-            if (!student.getName().equalsIgnoreCase(dto.getName())) {
-                throw new Exception(Message.DUPLICATE_ID);
-            }
-
-            this.checkDuplicateCourse(student, dto);
-            student.addCourse(new StudentCourse(dto.getSemester(), dto.getCourse()));
+        // Bao loi neu ma Id sinh vien da ton tai trong kho du lieu
+        if (this.studentRepository.existsById(dto.getId())) {
+            throw new Exception(Message.DUPLICATE_ID);
         }
+
+        this.studentRepository.save(dto);
 
         return (this.studentRepository.count() >= Constants.MIN_CREATE_COUNT);
     }
 
-    // Xu ly Update (cap nhat ten va them course moi) hoac Delete theo Id
-    public void updateOrDelete(StudentRequestDTO dto) throws Exception {
+    // Cap nhat ten va them mon hoc moi cho sinh vien da ton tai
+    public void updateStudent(StudentRequestDTO dto) throws Exception {
         Student student = null;
 
         // Bao loi neu kho du lieu dang trong
@@ -55,22 +47,30 @@ public class StudentService {
             throw new Exception(Message.EMPTY_DATABASE);
         }
 
-        student = this.studentRepository.findById(dto.getId());
-
-        // Bao loi neu khong tim thay sinh vien theo Id
-        if (student == null) {
+        // Bao loi neu sinh vien khong ton tai theo Id trong kho
+        if (!this.studentRepository.existsById(dto.getId())) {
             throw new Exception(Message.STUDENT_NOT_FOUND);
         }
 
-        // Thuc hien xoa hoac cap nhat ten kem them mon hoc moi
-        if (Constants.ACTION_DELETE.equals(dto.getAction())) {
-            this.studentRepository.deleteById(dto.getId());
-        } else {
-            // Kiem tra trung mon truoc khi doi ten va them course moi
-            this.checkDuplicateCourse(student, dto);
-            student.setName(dto.getName());
-            student.addCourse(new StudentCourse(dto.getSemester(), dto.getCourse()));
+        student = this.studentRepository.findById(dto.getId());
+        this.checkDuplicateCourse(student, dto);
+        student.setName(dto.getName());
+        student.addCourse(new StudentCourse(dto.getSemester(), dto.getCourse()));
+    }
+
+    // Xoa sinh vien theo ma Id qua Repository
+    public void deleteStudent(StudentRequestDTO dto) throws Exception {
+        // Bao loi neu kho du lieu dang trong
+        if (this.studentRepository.isEmpty()) {
+            throw new Exception(Message.EMPTY_DATABASE);
         }
+
+        // Bao loi neu sinh vien khong ton tai theo Id trong kho
+        if (!this.studentRepository.existsById(dto.getId())) {
+            throw new Exception(Message.STUDENT_NOT_FOUND);
+        }
+
+        this.studentRepository.deleteById(dto.getId());
     }
 
     // Tim kiem gan dung theo ten va sap xep tang dan theo ten sinh vien
@@ -112,7 +112,7 @@ public class StudentService {
                 resultList.add(new StudentResponseDTO(
                         student.getName(),
                         courseItem.getSemester(),
-                        courseItem.getCourse().getDisplayName()
+                        this.formatCourseName(courseItem.getCourse())
                 ));
             }
         }
@@ -145,13 +145,31 @@ public class StudentService {
             for (Map.Entry<CourseType, Integer> entry : countMap.entrySet()) {
                 resultList.add(new StudentResponseDTO(
                         student.getName(),
-                        entry.getKey().getDisplayName(),
+                        this.formatCourseName(entry.getKey()),
                         String.valueOf(entry.getValue())
                 ));
             }
         }
 
         return resultList;
+    }
+
+    // Chuyen hang so CourseType sang ten mon hoc chuan de hien thi
+    private String formatCourseName(CourseType courseType) {
+        // Anh xa tung gia tri enum CourseType ve chuoi hien thi tu Constants
+        switch (courseType) {
+            case JAVA:
+                return Constants.COURSE_JAVA;
+
+            case DOT_NET:
+                return Constants.COURSE_DOT_NET;
+
+            case C_CPP:
+                return Constants.COURSE_CPP;
+
+            default:
+                return "";
+        }
     }
 
     // Chan viec dang ky trung cung mot mon trong cung mot hoc ky
