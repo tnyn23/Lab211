@@ -4,7 +4,9 @@ import constants.Constants;
 import constants.Message;
 import controller.ExpenseController;
 import dto.ExpenseRequestDTO;
+import java.util.List;
 import java.util.Scanner;
+import utils.FileUtils;
 import utils.Validation;
 
 public class Main {
@@ -29,6 +31,9 @@ public class Main {
                             Constants.MENU_QUIT
                     );
                     ExpenseRequestDTO dto = new ExpenseRequestDTO();
+                    StringBuilder errorBuilder = new StringBuilder();
+                    List<ExpenseRequestDTO> importList = null;
+                    String filePath = "";
 
                     // Xu ly chuc nang tuong ung voi lua chon menu
                     switch (choice) {
@@ -36,8 +41,14 @@ public class Main {
                             // Nhap duong dan file va goi controller doc chi phi 1 lan
                             System.out.println(Message.TITLE_ADD);
                             System.out.print(Message.ENTER_FILE_PATH);
-                            dto.setFilePath(Validation.getString(sc.nextLine()));
-                            controller.addExpense(dto);
+                            filePath = Validation.getString(sc.nextLine());
+                            importList = FileUtils.readExpenseList(filePath, errorBuilder);
+                            controller.addExpenses(importList);
+
+                            // In danh sach loi tung dong neu file co dong khong hop le
+                            if (errorBuilder.length() > 0) {
+                                System.out.println(errorBuilder.toString());
+                            }
                             break;
 
                         case Constants.MENU_DISPLAY:

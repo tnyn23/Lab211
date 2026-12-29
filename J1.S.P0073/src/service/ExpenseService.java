@@ -1,20 +1,13 @@
 package service;
 
-import constants.Constants;
 import constants.Message;
 import dto.ExpenseRequestDTO;
 import dto.ExpenseResponseDTO;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import model.Expense;
 import repository.ExpenseRepository;
 import repository.IExpenseRepository;
-import utils.Validation;
 
 public class ExpenseService {
 
@@ -26,80 +19,11 @@ public class ExpenseService {
         this.expenseRepository = new ExpenseRepository();
     }
 
-    // Doc chi phi tu file, luu cac dong hop le va tong hop toan bo dong loi
-    public void addExpense(ExpenseRequestDTO dto) throws Exception {
-        File file = new File(dto.getFilePath());
-        List<ExpenseRequestDTO> validList = new ArrayList<>();
-        StringBuilder errorBuilder = new StringBuilder();
-
-        // Bao loi neu duong dan khong ton tai hoac la thu muc
-        if (!file.exists() || !file.isFile()) {
-            throw new Exception(Message.FILE_NOT_FOUND);
-        }
-
-        // Mo va tu dong dong file an toan bang try-with-resources
-        try (BufferedReader reader = new BufferedReader(
-                new FileReader(file, StandardCharsets.UTF_8))) {
-            String line = "";
-            int lineNumber = 0;
-
-            // Doc va kiem tra tung dong trong file
-            while ((line = reader.readLine()) != null) {
-                lineNumber = (lineNumber + 1);
-
-                // Bo qua cac dong chi chua khoang trang
-                if (line.trim().isEmpty()) {
-                    continue;
-                }
-
-                // Tach cot va kiem tra du lieu cua dong hien tai
-                try {
-                    String [] partArray = line.split(
-                            Constants.FILE_DELIMITER,
-                            Constants.SPLIT_LIMIT
-                    );
-                    ExpenseRequestDTO itemDto = new ExpenseRequestDTO();
-
-                    // Bao loi neu dong thieu hoac thua 3 cot Date, Amount, Content
-                    if (partArray.length != Constants.EXPECTED_COLUMNS) {
-                        throw new Exception(Message.INVALID_LINE_FORMAT);
-                    }
-
-                    itemDto.setDate(Validation.getStrictDate(partArray[0]));
-                    itemDto.setAmount(Validation.getPositiveDouble(partArray[1]));
-                    itemDto.setContent(Validation.getString(partArray[2]));
-                    validList.add(itemDto);
-                } catch (Exception e) {
-                    // Xuong dong giua cac thong bao loi trong StringBuilder
-                    if (errorBuilder.length() > 0) {
-                        errorBuilder.append("\n");
-                    }
-
-                    errorBuilder.append(String.format(
-                            Message.FILE_LINE_ERROR,
-                            lineNumber,
-                            e.getMessage()
-                    ));
-                }
-            }
-        } catch (IOException e) {
-            // Bao loi neu qua trinh doc file gap su co I/O
-            throw new Exception(Message.FILE_READ_ERROR);
-        }
-
-        // Bao loi neu file rong hoac chi toan dong trang
-        if (validList.isEmpty() && (errorBuilder.length() == 0)) {
-            throw new Exception(Message.EMPTY_FILE);
-        }
-
-        // Luu cac dong Happy Case hop le vao repository ngay trong 1 lan doc
-        for (ExpenseRequestDTO item : validList) {
+    // Luu danh sach cac khoan chi phi hop le vao repository
+    public void addExpenses(List<ExpenseRequestDTO> expenseRequestList) {
+        // Duyet tung DTO va day xuong repository luu tru
+        for (ExpenseRequestDTO item : expenseRequestList) {
             this.expenseRepository.save(item);
-        }
-
-        // In toan bo danh sach cac dong bi loi ra man hinh
-        if (errorBuilder.length() > 0) {
-            throw new Exception(errorBuilder.toString());
         }
     }
 

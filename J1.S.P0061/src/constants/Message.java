@@ -16,7 +16,6 @@ public final class Message {
     public static final String ERROR_POSITIVE = "Value must be greater than 0. Please try again.";
     public static final String ERROR_INVALID_TRIANGLE =
             "Invalid triangle: sum of any two sides must exceed the third side.";
-    public static final String ERROR_NULL_REQUEST = "Shape input data cannot be null.";
 
     public static final String INFO_NO_SHAPES = "No shapes available to display.";
     public static final String STATUS_CALCULATION_SUCCESS =

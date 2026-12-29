@@ -15,15 +15,15 @@ public class ExpenseController {
     public ExpenseController() {
     }
 
-    // Them danh sach chi phi doc tu file
-    public void addExpense(ExpenseRequestDTO expenseRequest) throws Exception {
-        this.expenseService.addExpense(expenseRequest);
+    // Them danh sach khoan chi phi hop le doc tu file
+    public void addExpenses(List<ExpenseRequestDTO> expenseRequestList) {
+        this.expenseService.addExpenses(expenseRequestList);
     }
 
     // Hien thi danh sach chi phi va tong tien qua View 1 lan
     public void displayExpenses() throws Exception {
-        List<ExpenseResponseDTO> expenseList =
-                this.expenseService.getExpenseList();
+        List<ExpenseResponseDTO> expenseList
+                = this.expenseService.getExpenseList();
         double totalAmount = this.expenseService.calculateTotal(expenseList);
 
         this.expenseView.setDataList(expenseList);

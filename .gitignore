@@ -4,7 +4,8 @@ build/
 dist/
 .idea/
 *.iml
-nbproject/private/
+**/nbproject/private/
+**/nbproject/genfiles.properties
+*~
 .DS_Store
 Thumbs.db
-/J1.S.P0061/nbproject/private/
